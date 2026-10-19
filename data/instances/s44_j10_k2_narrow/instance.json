@@ -1,0 +1,40 @@
+{
+  "conflicts": 0,
+  "crew_weeks_available": 312,
+  "crew_weeks_required": 20,
+  "crews_per_area": 2,
+  "deadline_convention": "inclusive_completion_week",
+  "eligible_starts": 55,
+  "files": {
+    "branch_big_m.csv": "21f762875e0552d1cb4b6d4cb5e9b8785dd3501607d67204400fdfc1b14028c7",
+    "conflicts.csv": "0301e2e976a10ab608a9133a7f911825196309bf4b9550141f7cb4fa9546104a",
+    "crews.csv": "7faf7f28d9b64acf933d54ad8b4fb3c37c0b5632a1e122390a3cba2b6b0ffd0f",
+    "eligible_starts.csv": "1c93ecbc94bb2c2d2fba3a8665111508d49ceba4cd4a00b32e8f282445f37f65",
+    "feasible_calendar.csv": "32d144ae1f0e5af61da84785ad51340baed7d9438722e1625e7ffbc90c1bcc2c",
+    "interaction_candidates.csv": "b62ce5651e690022fbc91efc8cc6d0489ea8950502df6330b256f1ccdc8174a1",
+    "jobs.csv": "a83719dea999fabbdefcd05700b591733b341ec34c33426cd9bac3642c749fc2"
+  },
+  "instance_id": "s44_j10_k2_narrow",
+  "intentionally_excludes_islanding": true,
+  "n_jobs": 10,
+  "parallel_pairs_permitted_to_overlap": 3,
+  "processed_manifest_sha256": "2ae72c91cd94cb763d4cc830fa1455fa3119aba7d6a04ad13c090cb7735a8839",
+  "scheduling_feasibility_witness": "feasible_calendar.csv",
+  "schema_version": 1,
+  "seed": 44,
+  "selection": "nested_topology_stratified_connected_fixed_network_no_dispatch_costs",
+  "synthetic_fields": [
+    "job_selection",
+    "duration_weeks",
+    "crew_area",
+    "release_week",
+    "deadline_week",
+    "crew_capacities",
+    "work_access_conflicts"
+  ],
+  "weeks": 52,
+  "window_generation": "constructive_single_crew_calendar_then_random_slack_no_dispatch_costs",
+  "window_type": "narrow",
+  "witness_is_optimal": false,
+  "zero_load_shedding_verified": false
+}

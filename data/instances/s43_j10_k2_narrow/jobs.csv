@@ -1,0 +1,11 @@
+job_id,branch_id,crew_area,duration_weeks,crew_demand,duration_origin,release_week,deadline_week
+J001,A32-1,1,2,1,synthetic_transformer_3w_other_lines_uniform_1_2_2w,12,16
+J002,A32-2,1,1,1,synthetic_transformer_3w_other_lines_uniform_1_2_2w,15,18
+J003,B32-1,2,2,1,synthetic_transformer_3w_other_lines_uniform_1_2_2w,12,16
+J004,B32-2,2,1,1,synthetic_transformer_3w_other_lines_uniform_1_2_2w,15,17
+J005,C25-1,3,1,1,synthetic_transformer_3w_other_lines_uniform_1_2_2w,13,17
+J006,C25-2,3,2,1,synthetic_transformer_3w_other_lines_uniform_1_2_2w,14,17
+J007,A15,1,3,1,synthetic_transformer_3w_other_lines_uniform_1_2_2w,14,22
+J008,A16,1,3,1,synthetic_transformer_3w_other_lines_uniform_1_2_2w,18,23
+J009,CB-1,2,2,1,synthetic_transformer_3w_other_lines_uniform_1_2_2w,15,20
+J010,AB3,2,1,1,synthetic_transformer_3w_other_lines_uniform_1_2_2w,18,20

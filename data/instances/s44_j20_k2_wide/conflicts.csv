@@ -1,0 +1,3 @@
+job_1,job_2,reason,origin
+J016,J019,synthetic_shared_substation_work_access_exclusion,synthetic_policy_not_inferred_safety_requirement
+J008,J016,synthetic_shared_substation_work_access_exclusion,synthetic_policy_not_inferred_safety_requirement

@@ -1,0 +1,21 @@
+name: Validate scientific inputs
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python -m rts_maintenance fetch
+      - run: python -m rts_maintenance prepare
+      - run: python -m rts_maintenance suite
+      - run: python -m rts_maintenance smoke
+      - run: python -m rts_maintenance screen
+      - run: python -m rts_maintenance export-opl
+      - run: python -m unittest discover -s tests -v

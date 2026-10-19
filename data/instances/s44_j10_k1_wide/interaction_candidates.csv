@@ -1,0 +1,4 @@
+job_1,job_2,branch_1,branch_2,can_overlap_under_scheduling_constraints,cost_interaction_verified,basis
+J001,J002,A31-1,A31-2,0,0,parallel_circuits_topological_candidate_only
+J003,J004,B32-1,B32-2,0,0,parallel_circuits_topological_candidate_only
+J005,J006,C31-1,C31-2,0,0,parallel_circuits_topological_candidate_only
