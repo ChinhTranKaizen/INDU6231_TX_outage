@@ -26,11 +26,11 @@ Instance: `s42_j10_k2_narrow`.
 
 The signed interaction in that observation is $2,424.29/hour. It measures joint cost minus the two individual costs plus the intact-network cost. This is a pair-only electrical-state comparison, not a claimed saving from an optimized calendar. No artificial financial penalty was added to manufacture this interaction.
 
-## Still to validate
+## Work following the initial data-stage validation
 
-- The maintenance scheduling MILP and its incumbent/bound reporting.
+- The maintenance scheduling MILPs, incumbent/bound reporting and all-hour replays are now completed for the first case; see optimization_results.md and formulation.md.
 - An executable CPLEX `.mod` model. The exported `.dat` is generated from checked arrays but has not been compiled in OPL.
-- Complete optimized schedules on all 8,736 modeled hours.
+- Larger-instance optimization and improved temporal representation remain future work.
 - N-1 security, storage, unit commitment and islanding, which are outside the baseline assumptions.
 - Independent operational realism of the synthetic maintenance durations and windows.
 

@@ -1,0 +1,8 @@
+{
+  "baseline_cost_usd": 452382544.4739125,
+  "incremental_cost_usd": -140618.02506361285,
+  "network_feasible": true,
+  "resolution": "156_representative_hours",
+  "shed_mwh": 0.0,
+  "total_cost_usd": 452241926.44884884
+}

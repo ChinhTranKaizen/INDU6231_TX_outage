@@ -77,7 +77,7 @@ class Dispatch:
         self._matrices[key] = matrix
         return matrix
 
-    def solve(self, hour, outages=()):
+    def solve(self, hour, outages=(), allow_shedding=True):
         if not 0 <= hour < len(self.demand):
             raise ValueError("Hour index outside modeled horizon")
         outages = frozenset(outages)
@@ -86,7 +86,7 @@ class Dispatch:
         bounds += [(0, 0) if b["branch_id"] in outages else (-float(b["rating_mw"]), float(b["rating_mw"])) for b in self.branches]
         bounds += [(-float(b["capacity_mw"]), float(b["capacity_mw"])) for b in self.dc]
         bounds += [(None, None)] * self.nn
-        bounds += [(0, float(v)) for v in self.demand[hour]]
+        bounds += [(0, float(v) if allow_shedding else 0) for v in self.demand[hour]]
         rhs = np.r_[self.demand[hour], np.zeros(matrix.shape[0] - self.nn)]
         result = linprog(self.objective, A_eq=matrix, b_eq=rhs, bounds=bounds, method="highs")
         if not result.success:

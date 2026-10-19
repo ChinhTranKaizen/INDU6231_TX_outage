@@ -42,6 +42,26 @@ def main():
     command.add_argument("--processed", default="data/processed")
     command.add_argument("--screening", default="data/screening/core10")
     command.add_argument("--output", default="data/opl/core10.dat")
+    command = commands.add_parser("optimize", help="Solve separable and network-coupled maintenance MILPs with SciPy")
+    command.add_argument("--instance", default="data/instances/s42_j10_k2_narrow")
+    command.add_argument("--processed", default="data/processed")
+    command.add_argument("--screening", default="data/screening/core10")
+    command.add_argument("--output", default="results/core10")
+    command.add_argument("--time-limit", type=float, default=120)
+    command.add_argument("--relative-gap", type=float, default=1e-6)
+    command.add_argument("--allow-shedding", action="store_true")
+    command.add_argument("--full-hours", action="store_true")
+    command.add_argument("--disp", action="store_true")
+    command = commands.add_parser("optimize-configurations", help="Solve the exact joint-configuration reformulation for a small case")
+    command.add_argument("--instance", default="data/instances/s42_j10_k2_narrow")
+    command.add_argument("--processed", default="data/processed")
+    command.add_argument("--screening", default="data/screening/core10")
+    command.add_argument("--output", default="results/core10_configuration")
+    command.add_argument("--time-limit", type=float, default=120)
+    command.add_argument("--relative-gap", type=float, default=1e-6)
+    command.add_argument("--allow-shedding", action="store_true")
+    command.add_argument("--full-hours", action="store_true")
+    command.add_argument("--disp", action="store_true")
     args = parser.parse_args()
     if args.command == "fetch":
         result = fetch(args.raw, args.lock)
@@ -56,6 +76,14 @@ def main():
     elif args.command == "export-opl":
         from .opl import export_opl
         result = export_opl(args.instance, args.processed, args.screening, args.output)
+    elif args.command == "optimize":
+        from .scheduling import optimize
+        result = optimize(args.instance, args.processed, args.screening, args.output,
+                          args.time_limit, args.relative_gap, args.allow_shedding, args.full_hours, args.disp)
+    elif args.command == "optimize-configurations":
+        from .configuration import optimize_configuration
+        result = optimize_configuration(args.instance, args.processed, args.screening, args.output,
+                                        args.time_limit, args.relative_gap, args.allow_shedding, args.full_hours, args.disp)
     else:
         from .power import screen, smoke
         if args.command == "smoke":

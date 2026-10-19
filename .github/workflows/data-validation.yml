@@ -18,4 +18,5 @@ jobs:
       - run: python -m rts_maintenance smoke
       - run: python -m rts_maintenance screen
       - run: python -m rts_maintenance export-opl
+      - run: python -m rts_maintenance optimize-configurations --time-limit 30
       - run: python -m unittest discover -s tests -v

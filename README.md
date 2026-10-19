@@ -2,7 +2,7 @@
 
 This INDU 6231 project studies when pricing transmission outages individually gives a different maintenance schedule from accounting for simultaneous outages in a DC dispatch model.
 
-The first implementation prepares the data. It does not yet optimize the maintenance calendar. The scheduling MILP, greedy scheduling heuristic, and full-hour evaluation of optimized schedules are next steps.
+The implementation prepares the data and solves a 10-job maintenance calendar with SciPy/HiGHS. It compares individual-outage costing with a network-coupled MILP, verifies an exact weekly-configuration reformulation, and evaluates both calendars on all 8,736 modeled hours. A greedy scheduling heuristic remains a possible extension.
 
 ## What is ready
 
@@ -13,6 +13,8 @@ The first implementation prepares the data. It does not yet optimize the mainten
 - A feasible maintenance calendar and valid path-based big-M bounds for every instance.
 - A fixed-outage DC dispatch LP for checking inputs and deriving individual-outage costs.
 - Screened costs and an OPL `.dat` export for `s42_j10_k2_narrow`.
+- Direct and exact-configuration network scheduling MILPs, with hard load service by default.
+- Optimal 10-job calendars, solver bounds and full-hour comparisons in `results/`.
 
 The grid and profiles come from RTS-GMLC. Maintenance jobs, durations, windows, crew allocations, and work-access exclusions are synthetic. None are historical outage records. Financial figures are simulated operating costs under the simplified model.
 
@@ -33,6 +35,20 @@ python -m rts_maintenance export-opl
 python -m unittest discover -s tests -v
 ```
 
+Solve the core case (the direct MILP took about 109 seconds in the recorded run):
+
+```bash
+python -m rts_maintenance optimize --time-limit 120 --full-hours
+```
+
+The exactly equivalent weekly-configuration reformulation was much faster for this small case:
+
+```bash
+python -m rts_maintenance optimize-configurations --time-limit 120 --full-hours
+```
+
+Both commands require the preceding data preparation and screening. They prohibit load shedding unless `--allow-shedding` is explicitly set. The default time limit applies to each MILP solve, not preprocessing or full-hour validation. The OPL export remains data only; no CPLEX `.mod` is implemented.
+
 `fetch` requires internet access. Later commands use local source files. Source files and processed hourly arrays are regenerated rather than committed. Generated maintenance instances and core screening results are included for inspection.
 
 To validate an instance:
@@ -48,12 +64,14 @@ To derive coefficients for another case, run `screen --instance PATH --output NE
 - [Data design and assumptions](docs/data_design.md)
 - [Data dictionary and model mapping](docs/data_dictionary.md)
 - [Validation results](docs/validation_results.md)
+- [Scheduling formulation and decisions](docs/formulation.md)
+- [First optimization results](docs/optimization_results.md)
 - [Instance index](data/instances/index.csv)
 - [Core 10-job inputs](data/instances/s42_j10_k2_narrow/jobs.csv)
 - [Upstream notice and attribution](THIRD_PARTY_RTS_GMLC_NOTICE.md)
 
 ## Interpretation limits
 
-A feasible reference calendar proves scheduling feasibility, not optimality, zero shedding, or N-1 security. Core cases preserve a connected AC network even if all selected jobs are out; islanding studies are a separate extension. The three-hour weekly approximation must be checked against all modeled hours after schedules are optimized.
+A feasible reference calendar proves scheduling feasibility, not optimality, zero shedding, or N-1 security. Core cases preserve a connected AC network even if all selected jobs are out; islanding studies are a separate extension. The first optimized calendars both serve load in every modeled hour. Their optimality certificates apply to the representative-hour model, not the full-hour objective. The three-hour approximation materially misestimates absolute maintenance cost in the first run; see the optimization results before using its cost estimates.
 
 This is an educational implementation. The source documentation and the explicit assumptions in `docs/data_design.md` define its scope.
