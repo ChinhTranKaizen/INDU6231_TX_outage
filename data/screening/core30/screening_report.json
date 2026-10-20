@@ -1,0 +1,13 @@
+{
+  "dispatch_lp_count": 4872,
+  "instance_id": "s42_j30_k2_narrow",
+  "instance_manifest_sha256": "ca0f6992ab80f5228fdfb70aadab85ea34ca5a940176159d396cf1ca713f9259",
+  "max_absolute_pair_interaction_usd_per_hour": 2424.285348126885,
+  "max_equality_residual": 8.107079452202015e-10,
+  "nonzero_pair_observations_above_1_dollar_per_hour": 28,
+  "pair_screen_observations": 36,
+  "processed_manifest_sha256": "2ae72c91cd94cb763d4cc830fa1455fa3119aba7d6a04ad13c090cb7735a8839",
+  "scope": "representative_hour_screening_not_full_hour_validation_or_schedule_optimization",
+  "start_cost_rows": 147,
+  "weekly_single_outage_rows": 1560
+}

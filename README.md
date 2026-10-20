@@ -49,6 +49,14 @@ python -m rts_maintenance optimize-configurations --time-limit 120 --full-hours
 
 Both commands require the preceding data preparation and screening. They prohibit load shedding unless `--allow-shedding` is explicitly set. The default time limit applies to each MILP solve, not preprocessing or full-hour validation. The OPL export remains data only; no CPLEX `.mod` is implemented.
 
+Run the same exact formulation on the larger nested cases, including full-hour line-limit audits:
+
+```bash
+python -m rts_maintenance benchmark-sizes --jobs 20 30 --time-limit 120
+```
+
+This command prepares missing screening coefficients, solves both calendar methods, and replays their schedules on every modeled hour. The 20-job coefficients can be filtered exactly from the verified unchanged 30-job prefix. The MILP time limit does not include the joint-dispatch preprocessing or replay.
+
 `fetch` requires internet access. Later commands use local source files. Source files and processed hourly arrays are regenerated rather than committed. Generated maintenance instances and core screening results are included for inspection.
 
 To validate an instance:
@@ -66,6 +74,7 @@ To derive coefficients for another case, run `screen --instance PATH --output NE
 - [Validation results](docs/validation_results.md)
 - [Scheduling formulation and decisions](docs/formulation.md)
 - [First optimization results](docs/optimization_results.md)
+- [Larger-case benchmarks and flow-limit checks](docs/larger_cases.md)
 - [Instance index](data/instances/index.csv)
 - [Core 10-job inputs](data/instances/s42_j10_k2_narrow/jobs.csv)
 - [Upstream notice and attribution](THIRD_PARTY_RTS_GMLC_NOTICE.md)

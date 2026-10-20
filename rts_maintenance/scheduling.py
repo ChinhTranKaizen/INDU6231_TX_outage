@@ -250,10 +250,18 @@ class ScheduleModel:
                          for h in range(len(self.d.demand))] if full_hours else self.d.reps)
         weekly = {t: {"week": t, "cost_usd": 0.0, "baseline_usd": 0.0,
                       "incremental_usd": 0.0, "shed_mwh": 0.0} for t in range(1, 53)}
+        audit = {"max_ac_flow_limit_violation_mw": 0.0, "max_dc_flow_limit_violation_mw": 0.0,
+                 "max_outaged_branch_flow_mw": 0.0, "max_ac_loading_ratio": 0.0,
+                 "max_dc_loading_ratio": 0.0, "max_equality_residual": 0.0}
+        worst_hour, worst_branch = None, None
         for count, rep in enumerate(observations, 1):
             hour, t, weight = int(rep["hour_index"]), int(rep["week"]), int(rep["weight_hours"])
             base = self.dispatch(hour)
             out = self.dispatch(hour, active[t])
+            if out["max_ac_loading_ratio"] > audit["max_ac_loading_ratio"]:
+                worst_hour, worst_branch = hour, out["most_loaded_ac_branch"]
+            for field in audit:
+                audit[field] = max(audit[field], out[field])
             weekly[t]["cost_usd"] += weight * out["objective_usd_per_hour"]
             weekly[t]["baseline_usd"] += weight * base["objective_usd_per_hour"]
             weekly[t]["incremental_usd"] += weight * (out["objective_usd_per_hour"] - base["objective_usd_per_hour"])
@@ -266,6 +274,7 @@ class ScheduleModel:
                 "baseline_cost_usd": sum(r["baseline_usd"] for r in weekly.values()),
                 "incremental_cost_usd": sum(r["incremental_usd"] for r in weekly.values()),
                 "shed_mwh": sum(r["shed_mwh"] for r in weekly.values()),
+                "flow_audit": dict(audit, most_loaded_ac_branch=worst_branch, most_loaded_ac_hour_index=worst_hour),
                 "weekly": list(weekly.values())}
 
 

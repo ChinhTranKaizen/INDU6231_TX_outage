@@ -52,6 +52,12 @@ def main():
     command.add_argument("--allow-shedding", action="store_true")
     command.add_argument("--full-hours", action="store_true")
     command.add_argument("--disp", action="store_true")
+    command = commands.add_parser("benchmark-sizes", help="Solve and audit larger nested cases with exact joint configurations")
+    command.add_argument("--jobs", nargs="+", type=int, choices=[10, 20, 30], default=[20, 30])
+    command.add_argument("--processed", default="data/processed")
+    command.add_argument("--time-limit", type=float, default=120)
+    command.add_argument("--representative-only", action="store_true")
+    command.add_argument("--disp", action="store_true")
     command = commands.add_parser("optimize-configurations", help="Solve the exact joint-configuration reformulation for a small case")
     command.add_argument("--instance", default="data/instances/s42_j10_k2_narrow")
     command.add_argument("--processed", default="data/processed")
@@ -84,6 +90,9 @@ def main():
         from .configuration import optimize_configuration
         result = optimize_configuration(args.instance, args.processed, args.screening, args.output,
                                         args.time_limit, args.relative_gap, args.allow_shedding, args.full_hours, args.disp)
+    elif args.command == "benchmark-sizes":
+        from .benchmarks import benchmark_sizes
+        result = benchmark_sizes(args.jobs, args.processed, args.time_limit, not args.representative_only, args.disp)
     else:
         from .power import screen, smoke
         if args.command == "smoke":

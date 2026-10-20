@@ -80,6 +80,14 @@ When y=0, the branch has its ordinary flow equation and rating. When y=1, its fl
 
 The lossless controllable HVDC transfer satisfies $-100\le q_h\le100$ and enters the two endpoint balances with opposite signs. It has no AC angle equation. One AC bus angle is fixed at zero per modeled hour.
 
+### Flow redistribution and LODFs
+
+No explicit line outage distribution factor (LODF) matrix is used. The direct model changes branch status and solves the remaining DC equations, while the configuration model solves a fixed-outage DC optimal power flow for each whole outage set. These calculations determine redistribution and generator redispatch directly.
+
+For a non-islanding single outage k with injections held fixed, an LODF represents the relation `post_flow[l] = pre_flow[l] + LODF[l,k] * pre_flow[k]`. LODFs provide another representation of the DC response. Several simultaneous outages require a suitable multiple-outage formulation or recomputation; simply adding intact-network single-outage impacts does not in general reproduce the changed network. The current topology-based calculations already handle the modeled concurrent outages without that approximation.
+
+Reference: MATPOWER manual, Linear Shift Factors, https://matpower.app/manual/matpower/LinearShiftFactors.html . Random unplanned outage probabilities are outside the deterministic scheduling model.
+
 ## Valid angle and big-M bounds
 
 All selected job branches can be removed while leaving a connected permanently available AC subnetwork. On any fixed path, sum $F_\ell/B_\ell$ to bound the magnitude of its endpoint angle difference. Shortest paths through fixed lines give valid bounds for each scheduled branch. Multiply by that branch's B to obtain M. Shortest paths from the reference bus also bound each individual angle.
@@ -119,5 +127,7 @@ Both MILPs use scipy.optimize.milp with sparse matrices and the HiGHS backend. T
 Validate every returned calendar against job windows, durations, crews and conflict pairs. Re-solve fixed-outage dispatch LPs without switching inequalities and compare their weighted costs to the MILP objective. Finally replay both optimized calendars on all 8,736 actual modeled hours. This validates their realized DC feasibility and cost, but does not establish optimality for the full-hour objective.
 
 Additional tests compare both formulations against exhaustive enumeration of a two-job case, compare a fixed ten-job calendar against the independent dispatch oracle, and verify hard-service infeasibility after disabling all generation.
+
+The dispatch oracle also explicitly audits absolute flow against each AC branch's continuous rating, zero flow on maintained branches, and the separate assumed 100-MW HVDC transfer limit. A flow violation above 1e-5 MW raises an error. Calendar evaluations record maximum AC/DC loading ratios and violations, the largest flow on an open branch, and the most loaded AC branch/hour. These checks concern the planned network state; they do not add an N-1 contingency analysis.
 
 SciPy reference: https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.milp.html

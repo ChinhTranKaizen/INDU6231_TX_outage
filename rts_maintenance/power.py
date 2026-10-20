@@ -94,9 +94,26 @@ class Dispatch:
         residual = float(np.max(np.abs(matrix @ result.x - rhs)))
         if residual > 1e-5:
             raise RuntimeError(f"Dispatch equality residual too large: {residual}")
+        flows = result.x[self.flow_offset:self.dc_offset]
+        ratings = np.array([float(b["rating_mw"]) for b in self.branches])
+        allowed = np.array([0.0 if b["branch_id"] in outages else float(b["rating_mw"]) for b in self.branches])
+        violation = float(np.maximum(np.abs(flows) - allowed, 0).max(initial=0))
+        outaged_flow = max((abs(float(flows[i])) for i, b in enumerate(self.branches) if b["branch_id"] in outages), default=0.0)
+        loading = np.abs(flows) / ratings
+        worst = int(loading.argmax())
+        dc_flows = result.x[self.dc_offset:self.angle_offset]
+        dc_caps = np.array([float(b["capacity_mw"]) for b in self.dc])
+        dc_violation = float(np.maximum(np.abs(dc_flows) - dc_caps, 0).max(initial=0))
+        if max(violation, dc_violation) > 1e-5:
+            raise RuntimeError(f"Dispatch flow-limit violation: AC={violation}, DC={dc_violation}")
         return {"hour_index": int(hour), "objective_usd_per_hour": float(result.fun),
                 "generation_cost_usd_per_hour": float(self.costs @ result.x[:self.ng]),
-                "shed_mw": float(result.x[self.shed_offset:].sum()), "max_equality_residual": residual}
+                "shed_mw": float(result.x[self.shed_offset:].sum()), "max_equality_residual": residual,
+                "max_ac_flow_limit_violation_mw": violation, "max_dc_flow_limit_violation_mw": dc_violation,
+                "max_outaged_branch_flow_mw": outaged_flow,
+                "max_ac_loading_ratio": float(loading[worst]),
+                "most_loaded_ac_branch": self.branches[worst]["branch_id"],
+                "max_dc_loading_ratio": float((np.abs(dc_flows) / dc_caps).max(initial=0))}
 
 
 def smoke(processed="data/processed", output="reports/dispatch_smoke.json"):

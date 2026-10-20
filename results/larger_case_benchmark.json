@@ -1,0 +1,31 @@
+{
+  "allow_shedding": false,
+  "cases": [
+    {
+      "configuration_preparation_seconds": 38.62170332599999,
+      "full_hour_cost_saving_usd": 23517.68372505041,
+      "has_incumbent": true,
+      "jobs": 20,
+      "milp_solve_seconds": 0.05377001299996209,
+      "mip_gap": 0.0,
+      "representative_incremental_usd": -206513.04059536106,
+      "start_binaries": 99,
+      "status": 0,
+      "weekly_configurations": 3126
+    },
+    {
+      "configuration_preparation_seconds": 73.942123788,
+      "full_hour_cost_saving_usd": 34150.940512803616,
+      "has_incumbent": true,
+      "jobs": 30,
+      "milp_solve_seconds": 0.10544312500002206,
+      "mip_gap": 0.0,
+      "representative_incremental_usd": -189161.70763850957,
+      "start_binaries": 147,
+      "status": 0,
+      "weekly_configurations": 5809
+    }
+  ],
+  "method": "exact_weekly_configuration_MILP_with_SciPy_HiGHS",
+  "milp_time_limit_seconds": 120.0
+}

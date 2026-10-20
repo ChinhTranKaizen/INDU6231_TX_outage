@@ -131,6 +131,16 @@ class IntegrationTests(unittest.TestCase):
         self.assertAlmostEqual(result["shed_mw"], total_load, places=5)
         self.assertAlmostEqual(result["objective_usd_per_hour"], total_load * 10000, places=3)
 
+    def test_ac_dc_limits_and_open_branch_zero_flow_are_audited(self):
+        from rts_maintenance.power import Dispatch
+        dispatch = Dispatch()
+        result = dispatch.solve(0, ["A32-1", "A32-2"], allow_shedding=False)
+        self.assertLessEqual(result["max_ac_flow_limit_violation_mw"], 1e-5)
+        self.assertLessEqual(result["max_dc_flow_limit_violation_mw"], 1e-5)
+        self.assertLessEqual(result["max_outaged_branch_flow_mw"], 1e-8)
+        self.assertLessEqual(result["max_ac_loading_ratio"], 1 + 1e-8)
+        self.assertLessEqual(result["max_dc_loading_ratio"], 1 + 1e-8)
+
     def test_multiweek_start_cost_uses_every_occupied_week(self):
         root = Path("data/screening/core10")
         if not root.is_dir():
