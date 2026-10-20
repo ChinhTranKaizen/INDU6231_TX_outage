@@ -1,8 +1,8 @@
 """Preventive DC N-1 dispatch, with topology-specific LODFs and bridge balance.
 
 One dispatch (including HVDC setpoints) serves the base and every AC-branch
-contingency. Constraint generation is exact: termination checks every monitored
-branch under every contingency, not a preselected contingency list.
+included contingency. Constraint generation checks every monitored branch under
+every included contingency. B11/C11 are explicit project-scope exceptions.
 """
 from collections import OrderedDict
 from pathlib import Path
@@ -17,14 +17,21 @@ from scipy.sparse.csgraph import connected_components
 from .power import Dispatch
 from .io import digest, read_csv, write_json
 
+DEFAULT_CONTINGENCY_EXCEPTIONS = ("B11", "C11")
+
 
 class SecurityDispatch(Dispatch):
-    def __init__(self, processed="data/processed", cache_size=128):
+    def __init__(self, processed="data/processed", cache_size=128, contingency_exceptions=None):
         super().__init__(processed)
         self.cache_size = cache_size
         self.lp_solves = 0
         self.topologies = OrderedDict()
         self.ids = [b["branch_id"] for b in self.branches]
+        exceptions = (set(DEFAULT_CONTINGENCY_EXCEPTIONS) & set(self.ids)
+                      if contingency_exceptions is None else set(contingency_exceptions))
+        if not exceptions <= set(self.ids):
+            raise ValueError("Unknown contingency exception branch")
+        self.contingency_exceptions = frozenset(exceptions)
         self.ratings = np.array([float(b["rating_mw"]) for b in self.branches])
         self.incidence = np.zeros((self.nl, self.nn))
         for k, b in enumerate(self.branches):
@@ -64,7 +71,10 @@ class SecurityDispatch(Dispatch):
                 raise RuntimeError("Ill-conditioned non-islanding contingency")
             lodf[:, col] = endpoint_ptdf[:, col] / denominator
             lodf[col, col] = -1
+        contingencies = [c for c, k in enumerate(active) if self.ids[k] not in self.contingency_exceptions]
+        checked_bridges = [c for c in bridges if c in contingencies]
         item = {"active": active, "lodf": lodf, "bridges": bridges,
+                "contingencies": contingencies, "checked_bridges": checked_bridges,
                 "ordinary": ordinary, "cuts": set(), "base_components": ncomp}
         self.topologies[key] = item
         while len(self.topologies) > self.cache_size:
@@ -90,12 +100,13 @@ class SecurityDispatch(Dispatch):
         outages = frozenset(outages)
         top = self.topology(outages)
         active, lodf = top["active"], top["lodf"]
+        contingencies = top["contingencies"]
         matrix = self.matrix(outages)
         rhs = np.r_[self.demand[hour], np.zeros(matrix.shape[0] - self.nn)]
         bounds = self.bounds(hour, outages, False)
         # Loss of a bridge is survivable at fixed injections iff its pre-outage
         # flow is zero. The remaining base flows then satisfy each island's KCL.
-        for col in top["bridges"]:
+        for col in top["checked_bridges"]:
             bounds[self.flow_offset + int(active[col])] = (0, 0)
         iterations = 0
         while True:
@@ -108,15 +119,15 @@ class SecurityDispatch(Dispatch):
             if not result.success:
                 raise RuntimeError(f"N-1 dispatch LP failed at hour {hour}, planned outages {sorted(outages)}: {result.message}")
             f = result.x[self.flow_offset:self.dc_offset][active]
-            post = f[:, None] + lodf * f[None, :]
+            post = f[:, None] + lodf[:, contingencies] * f[contingencies][None, :]
             # Bridge columns are represented separately by the zero-flow bound.
             # f remains valid on the other branches; the failed branch is zero.
-            post[np.arange(len(active)), np.arange(len(active))] = 0
+            post[contingencies, np.arange(len(contingencies))] = 0
             violation = np.abs(post) - self.ratings[active, None]
             bad_i, bad_k = np.where(violation > 1e-6)
             if not len(bad_i):
                 break
-            cuts = {(int(i), int(k), 1 if post[i, k] > 0 else -1) for i, k in zip(bad_i, bad_k)}
+            cuts = {(int(i), int(contingencies[k]), 1 if post[i, k] > 0 else -1) for i, k in zip(bad_i, bad_k)}
             new = cuts - top["cuts"]
             if not new:
                 raise RuntimeError("N-1 constraint generation stalled above tolerance")
@@ -125,27 +136,29 @@ class SecurityDispatch(Dispatch):
         loading = np.abs(post) / self.ratings[active, None]
         i, k = np.unravel_index(loading.argmax(), loading.shape) if loading.size else (0, 0)
         summary["security_audit"] = {
-            "mode": "preventive_ac_branch_n_minus_1", "contingencies_checked": len(active),
-            "islanding_contingencies_checked": len(top["bridges"]),
+            "mode": "preventive_ac_branch_n_minus_1", "contingencies_checked": len(contingencies),
+            "contingency_exceptions": sorted(self.contingency_exceptions),
+            "islanding_contingencies_checked": len(top["checked_bridges"]),
             "base_ac_components": top["base_components"],
             "max_post_contingency_overload_mw": float(np.maximum(violation, 0).max(initial=0)),
             "max_post_contingency_loading_ratio": float(loading.max(initial=0)),
-            "max_bridge_flow_mw": float(np.abs(f[top["bridges"]]).max(initial=0)),
-            "worst_contingency_branch": self.ids[active[k]] if len(active) else None,
-            "worst_monitored_branch": self.ids[active[i]] if len(active) else None,
+            "max_bridge_flow_mw": float(np.abs(f[top["checked_bridges"]]).max(initial=0)),
+            "worst_contingency_branch": self.ids[active[contingencies[k]]] if len(contingencies) else None,
+            "worst_monitored_branch": self.ids[active[i]] if len(contingencies) else None,
             "constraint_generation_lp_solves": iterations,
             "generated_thermal_inequalities": len(top["cuts"]),
         }
         if return_state:
             summary["state"] = result.x
             summary["post_contingency_ac_flows_mw"] = post
+            summary["contingency_branches"] = [self.ids[active[c]] for c in contingencies]
         return summary
 
     def island_supply_witnesses(self, hour, outages=()):
         """Necessary island-capacity inequalities, independent of LODF calculations."""
         top = self.topology(outages)
         witnesses = []
-        for col in top["bridges"]:
+        for col in top["checked_bridges"]:
             failed = int(top["active"][col])
             other = np.delete(self.incidence[top["active"]], col, axis=0)
             count, labels = connected_components(coo_matrix(np.abs(other).T @ np.abs(other)), directed=False)
@@ -166,10 +179,10 @@ class SecurityDispatch(Dispatch):
         return witnesses
 
 
-def audit_security(processed="data/processed", output="results/n_minus_one/baseline_audit.json", full_hours=False):
+def audit_security(processed="data/processed", output=None, full_hours=False, strict_contingencies=False):
     """Check the intact network before interpreting a security-constrained schedule."""
     started = time.perf_counter()
-    d = SecurityDispatch(processed)
+    d = SecurityDispatch(processed, contingency_exceptions=() if strict_contingencies else None)
     hours = read_csv(Path(processed) / "hours.csv")
     selected = range(len(d.demand)) if full_hours else [int(r["hour_index"]) for r in d.reps]
     failures, max_loading, checks, max_violation = [], 0.0, 0, 0.0
@@ -191,7 +204,9 @@ def audit_security(processed="data/processed", output="results/n_minus_one/basel
         "scope": "all_8736_hours" if full_hours else "156_representative_hours",
         "hours_checked": len(selected), "feasible_hours": len(selected) - len(failures),
         "infeasible_hours": len(failures), "security_feasible": not failures,
-        "contingencies_per_hour": d.nl, "successfully_audited_hour_contingency_pairs": checks,
+        "contingencies_per_hour": d.nl - len(d.contingency_exceptions),
+        "contingency_exceptions": sorted(d.contingency_exceptions),
+        "successfully_audited_hour_contingency_pairs": checks,
         "max_loading_ratio_on_feasible_hours": max_loading,
         "max_overload_mw_on_feasible_hours": max_violation,
         "failed_hours": failures, "elapsed_seconds": time.perf_counter() - started,
@@ -200,5 +215,7 @@ def audit_security(processed="data/processed", output="results/n_minus_one/basel
         "processed_manifest_sha256": digest(Path(processed) / "manifest.json"),
         "zero_shedding": True, "emergency_redispatch": False,
         "ratings": "source_continuous_ratings", "generator_and_hvdc_contingencies": False}
-    write_json(output, report)
+    destination = output or ("results/n_minus_one/baseline_audit.json" if strict_contingencies else
+                            "results/n_minus_one_exceptions/baseline_audit.json")
+    write_json(destination, report)
     return report

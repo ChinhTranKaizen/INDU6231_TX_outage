@@ -1,0 +1,770 @@
+{
+  "contingency_exceptions": [
+    "B11",
+    "C11"
+  ],
+  "failed_hour_count": 20,
+  "hours": [
+    {
+      "hour_index": 4790,
+      "independent_capacity_cut_certificates": [
+        {
+          "available_local_generation_mw": 110.0,
+          "bus_subset": [
+            "207",
+            "208"
+          ],
+          "contingency_branch": "B12-1",
+          "demand_mw": 286.6815678119298,
+          "maximum_remaining_boundary_import_mw": 175.0,
+          "supply_shortfall_lower_bound_mw": 1.681567811929824
+        },
+        {
+          "available_local_generation_mw": 110.0,
+          "bus_subset": [
+            "207",
+            "208"
+          ],
+          "contingency_branch": "B13-2",
+          "demand_mw": 286.6815678119298,
+          "maximum_remaining_boundary_import_mw": 175.0,
+          "supply_shortfall_lower_bound_mw": 1.681567811929824
+        }
+      ],
+      "individually_infeasible_contingencies_even_with_unrestricted_redispatch": [
+        {
+          "branch": "B12-1",
+          "minimum_cost_dispatch_shed_mw": 1.681567811929824
+        },
+        {
+          "branch": "B13-2",
+          "minimum_cost_dispatch_shed_mw": 1.681567811929824
+        }
+      ],
+      "timestamp": "2020-07-18T14:00:00"
+    },
+    {
+      "hour_index": 4791,
+      "independent_capacity_cut_certificates": [
+        {
+          "available_local_generation_mw": 110.0,
+          "bus_subset": [
+            "207",
+            "208"
+          ],
+          "contingency_branch": "B12-1",
+          "demand_mw": 290.17597981754386,
+          "maximum_remaining_boundary_import_mw": 175.0,
+          "supply_shortfall_lower_bound_mw": 5.175979817543862
+        },
+        {
+          "available_local_generation_mw": 110.0,
+          "bus_subset": [
+            "207",
+            "208"
+          ],
+          "contingency_branch": "B13-2",
+          "demand_mw": 290.17597981754386,
+          "maximum_remaining_boundary_import_mw": 175.0,
+          "supply_shortfall_lower_bound_mw": 5.175979817543862
+        }
+      ],
+      "individually_infeasible_contingencies_even_with_unrestricted_redispatch": [
+        {
+          "branch": "B12-1",
+          "minimum_cost_dispatch_shed_mw": 5.175979817543833
+        },
+        {
+          "branch": "B13-2",
+          "minimum_cost_dispatch_shed_mw": 5.175979817543833
+        }
+      ],
+      "timestamp": "2020-07-18T15:00:00"
+    },
+    {
+      "hour_index": 4792,
+      "independent_capacity_cut_certificates": [
+        {
+          "available_local_generation_mw": 110.0,
+          "bus_subset": [
+            "207",
+            "208"
+          ],
+          "contingency_branch": "B12-1",
+          "demand_mw": 289.0111757810526,
+          "maximum_remaining_boundary_import_mw": 175.0,
+          "supply_shortfall_lower_bound_mw": 4.0111757810526
+        },
+        {
+          "available_local_generation_mw": 110.0,
+          "bus_subset": [
+            "207",
+            "208"
+          ],
+          "contingency_branch": "B13-2",
+          "demand_mw": 289.0111757810526,
+          "maximum_remaining_boundary_import_mw": 175.0,
+          "supply_shortfall_lower_bound_mw": 4.0111757810526
+        }
+      ],
+      "individually_infeasible_contingencies_even_with_unrestricted_redispatch": [
+        {
+          "branch": "B12-1",
+          "minimum_cost_dispatch_shed_mw": 4.011175781052614
+        },
+        {
+          "branch": "B13-2",
+          "minimum_cost_dispatch_shed_mw": 4.011175781052614
+        }
+      ],
+      "timestamp": "2020-07-18T16:00:00"
+    },
+    {
+      "hour_index": 4814,
+      "independent_capacity_cut_certificates": [
+        {
+          "available_local_generation_mw": 110.0,
+          "bus_subset": [
+            "207",
+            "208"
+          ],
+          "contingency_branch": "B12-1",
+          "demand_mw": 286.8679363705263,
+          "maximum_remaining_boundary_import_mw": 175.0,
+          "supply_shortfall_lower_bound_mw": 1.8679363705263086
+        },
+        {
+          "available_local_generation_mw": 110.0,
+          "bus_subset": [
+            "207",
+            "208"
+          ],
+          "contingency_branch": "B13-2",
+          "demand_mw": 286.8679363705263,
+          "maximum_remaining_boundary_import_mw": 175.0,
+          "supply_shortfall_lower_bound_mw": 1.8679363705263086
+        }
+      ],
+      "individually_infeasible_contingencies_even_with_unrestricted_redispatch": [
+        {
+          "branch": "B12-1",
+          "minimum_cost_dispatch_shed_mw": 1.8679363705262801
+        },
+        {
+          "branch": "B13-2",
+          "minimum_cost_dispatch_shed_mw": 1.8679363705262801
+        }
+      ],
+      "timestamp": "2020-07-19T14:00:00"
+    },
+    {
+      "hour_index": 4815,
+      "independent_capacity_cut_certificates": [
+        {
+          "available_local_generation_mw": 110.0,
+          "bus_subset": [
+            "207",
+            "208"
+          ],
+          "contingency_branch": "B12-1",
+          "demand_mw": 290.54871714245616,
+          "maximum_remaining_boundary_import_mw": 175.0,
+          "supply_shortfall_lower_bound_mw": 5.548717142456155
+        },
+        {
+          "available_local_generation_mw": 110.0,
+          "bus_subset": [
+            "207",
+            "208"
+          ],
+          "contingency_branch": "B13-2",
+          "demand_mw": 290.54871714245616,
+          "maximum_remaining_boundary_import_mw": 175.0,
+          "supply_shortfall_lower_bound_mw": 5.548717142456155
+        }
+      ],
+      "individually_infeasible_contingencies_even_with_unrestricted_redispatch": [
+        {
+          "branch": "B12-1",
+          "minimum_cost_dispatch_shed_mw": 5.548717142456169
+        },
+        {
+          "branch": "B13-2",
+          "minimum_cost_dispatch_shed_mw": 5.548717142456169
+        }
+      ],
+      "timestamp": "2020-07-19T15:00:00"
+    },
+    {
+      "hour_index": 4816,
+      "independent_capacity_cut_certificates": [
+        {
+          "available_local_generation_mw": 110.0,
+          "bus_subset": [
+            "207",
+            "208"
+          ],
+          "contingency_branch": "B12-1",
+          "demand_mw": 289.3839131059649,
+          "maximum_remaining_boundary_import_mw": 175.0,
+          "supply_shortfall_lower_bound_mw": 4.3839131059648935
+        },
+        {
+          "available_local_generation_mw": 110.0,
+          "bus_subset": [
+            "207",
+            "208"
+          ],
+          "contingency_branch": "B13-2",
+          "demand_mw": 289.3839131059649,
+          "maximum_remaining_boundary_import_mw": 175.0,
+          "supply_shortfall_lower_bound_mw": 4.3839131059648935
+        }
+      ],
+      "individually_infeasible_contingencies_even_with_unrestricted_redispatch": [
+        {
+          "branch": "B12-1",
+          "minimum_cost_dispatch_shed_mw": 4.383913105964908
+        },
+        {
+          "branch": "B13-2",
+          "minimum_cost_dispatch_shed_mw": 4.383913105964908
+        }
+      ],
+      "timestamp": "2020-07-19T16:00:00"
+    },
+    {
+      "hour_index": 4837,
+      "independent_capacity_cut_certificates": [
+        {
+          "available_local_generation_mw": 110.0,
+          "bus_subset": [
+            "207",
+            "208"
+          ],
+          "contingency_branch": "B12-1",
+          "demand_mw": 285.65654016842103,
+          "maximum_remaining_boundary_import_mw": 175.0,
+          "supply_shortfall_lower_bound_mw": 0.6565401684210315
+        },
+        {
+          "available_local_generation_mw": 110.0,
+          "bus_subset": [
+            "207",
+            "208"
+          ],
+          "contingency_branch": "B13-2",
+          "demand_mw": 285.65654016842103,
+          "maximum_remaining_boundary_import_mw": 175.0,
+          "supply_shortfall_lower_bound_mw": 0.6565401684210315
+        }
+      ],
+      "individually_infeasible_contingencies_even_with_unrestricted_redispatch": [
+        {
+          "branch": "B12-1",
+          "minimum_cost_dispatch_shed_mw": 0.6565401684210457
+        },
+        {
+          "branch": "B13-2",
+          "minimum_cost_dispatch_shed_mw": 0.6565401684210457
+        }
+      ],
+      "timestamp": "2020-07-20T13:00:00"
+    },
+    {
+      "hour_index": 4838,
+      "independent_capacity_cut_certificates": [
+        {
+          "available_local_generation_mw": 110.0,
+          "bus_subset": [
+            "207",
+            "208"
+          ],
+          "contingency_branch": "B12-1",
+          "demand_mw": 292.78514088421053,
+          "maximum_remaining_boundary_import_mw": 175.0,
+          "supply_shortfall_lower_bound_mw": 7.785140884210534
+        },
+        {
+          "available_local_generation_mw": 110.0,
+          "bus_subset": [
+            "207",
+            "208"
+          ],
+          "contingency_branch": "B13-2",
+          "demand_mw": 292.78514088421053,
+          "maximum_remaining_boundary_import_mw": 175.0,
+          "supply_shortfall_lower_bound_mw": 7.785140884210534
+        }
+      ],
+      "individually_infeasible_contingencies_even_with_unrestricted_redispatch": [
+        {
+          "branch": "B12-1",
+          "minimum_cost_dispatch_shed_mw": 7.785140884210534
+        },
+        {
+          "branch": "B13-2",
+          "minimum_cost_dispatch_shed_mw": 7.785140884210534
+        }
+      ],
+      "timestamp": "2020-07-20T14:00:00"
+    },
+    {
+      "hour_index": 4839,
+      "independent_capacity_cut_certificates": [
+        {
+          "available_local_generation_mw": 110.0,
+          "bus_subset": [
+            "207",
+            "208"
+          ],
+          "contingency_branch": "B12-1",
+          "demand_mw": 296.0,
+          "maximum_remaining_boundary_import_mw": 175.0,
+          "supply_shortfall_lower_bound_mw": 11.0
+        },
+        {
+          "available_local_generation_mw": 110.0,
+          "bus_subset": [
+            "207",
+            "208"
+          ],
+          "contingency_branch": "B13-2",
+          "demand_mw": 296.0,
+          "maximum_remaining_boundary_import_mw": 175.0,
+          "supply_shortfall_lower_bound_mw": 11.0
+        }
+      ],
+      "individually_infeasible_contingencies_even_with_unrestricted_redispatch": [
+        {
+          "branch": "B12-1",
+          "minimum_cost_dispatch_shed_mw": 11.0
+        },
+        {
+          "branch": "B13-2",
+          "minimum_cost_dispatch_shed_mw": 11.0
+        }
+      ],
+      "timestamp": "2020-07-20T15:00:00"
+    },
+    {
+      "hour_index": 4840,
+      "independent_capacity_cut_certificates": [
+        {
+          "available_local_generation_mw": 110.0,
+          "bus_subset": [
+            "207",
+            "208"
+          ],
+          "contingency_branch": "B12-1",
+          "demand_mw": 292.17944273122805,
+          "maximum_remaining_boundary_import_mw": 175.0,
+          "supply_shortfall_lower_bound_mw": 7.17944273122805
+        },
+        {
+          "available_local_generation_mw": 110.0,
+          "bus_subset": [
+            "207",
+            "208"
+          ],
+          "contingency_branch": "B13-2",
+          "demand_mw": 292.17944273122805,
+          "maximum_remaining_boundary_import_mw": 175.0,
+          "supply_shortfall_lower_bound_mw": 7.17944273122805
+        }
+      ],
+      "individually_infeasible_contingencies_even_with_unrestricted_redispatch": [
+        {
+          "branch": "B12-1",
+          "minimum_cost_dispatch_shed_mw": 7.179442731228079
+        },
+        {
+          "branch": "B13-2",
+          "minimum_cost_dispatch_shed_mw": 7.179442731228079
+        }
+      ],
+      "timestamp": "2020-07-20T16:00:00"
+    },
+    {
+      "hour_index": 4841,
+      "independent_capacity_cut_certificates": [
+        {
+          "available_local_generation_mw": 110.0,
+          "bus_subset": [
+            "207",
+            "208"
+          ],
+          "contingency_branch": "B12-1",
+          "demand_mw": 285.56335594105263,
+          "maximum_remaining_boundary_import_mw": 175.0,
+          "supply_shortfall_lower_bound_mw": 0.5633559410526345
+        },
+        {
+          "available_local_generation_mw": 110.0,
+          "bus_subset": [
+            "207",
+            "208"
+          ],
+          "contingency_branch": "B13-2",
+          "demand_mw": 285.56335594105263,
+          "maximum_remaining_boundary_import_mw": 175.0,
+          "supply_shortfall_lower_bound_mw": 0.5633559410526345
+        }
+      ],
+      "individually_infeasible_contingencies_even_with_unrestricted_redispatch": [
+        {
+          "branch": "B12-1",
+          "minimum_cost_dispatch_shed_mw": 0.5633559410526345
+        },
+        {
+          "branch": "B13-2",
+          "minimum_cost_dispatch_shed_mw": 0.5633559410526345
+        }
+      ],
+      "timestamp": "2020-07-20T17:00:00"
+    },
+    {
+      "hour_index": 4935,
+      "independent_capacity_cut_certificates": [
+        {
+          "available_local_generation_mw": 110.0,
+          "bus_subset": [
+            "207",
+            "208"
+          ],
+          "contingency_branch": "B12-1",
+          "demand_mw": 287.5668188547369,
+          "maximum_remaining_boundary_import_mw": 175.0,
+          "supply_shortfall_lower_bound_mw": 2.56681885473688
+        },
+        {
+          "available_local_generation_mw": 110.0,
+          "bus_subset": [
+            "207",
+            "208"
+          ],
+          "contingency_branch": "B13-2",
+          "demand_mw": 287.5668188547369,
+          "maximum_remaining_boundary_import_mw": 175.0,
+          "supply_shortfall_lower_bound_mw": 2.56681885473688
+        }
+      ],
+      "individually_infeasible_contingencies_even_with_unrestricted_redispatch": [
+        {
+          "branch": "B12-1",
+          "minimum_cost_dispatch_shed_mw": 2.5668188547368516
+        },
+        {
+          "branch": "B13-2",
+          "minimum_cost_dispatch_shed_mw": 2.5668188547368516
+        }
+      ],
+      "timestamp": "2020-07-24T15:00:00"
+    },
+    {
+      "hour_index": 4936,
+      "independent_capacity_cut_certificates": [
+        {
+          "available_local_generation_mw": 110.0,
+          "bus_subset": [
+            "207",
+            "208"
+          ],
+          "contingency_branch": "B12-1",
+          "demand_mw": 286.1224618245614,
+          "maximum_remaining_boundary_import_mw": 175.0,
+          "supply_shortfall_lower_bound_mw": 1.1224618245614124
+        },
+        {
+          "available_local_generation_mw": 110.0,
+          "bus_subset": [
+            "207",
+            "208"
+          ],
+          "contingency_branch": "B13-2",
+          "demand_mw": 286.1224618245614,
+          "maximum_remaining_boundary_import_mw": 175.0,
+          "supply_shortfall_lower_bound_mw": 1.1224618245614124
+        }
+      ],
+      "individually_infeasible_contingencies_even_with_unrestricted_redispatch": [
+        {
+          "branch": "B12-1",
+          "minimum_cost_dispatch_shed_mw": 1.1224618245614266
+        },
+        {
+          "branch": "B13-2",
+          "minimum_cost_dispatch_shed_mw": 1.1224618245614266
+        }
+      ],
+      "timestamp": "2020-07-24T16:00:00"
+    },
+    {
+      "hour_index": 4983,
+      "independent_capacity_cut_certificates": [
+        {
+          "available_local_generation_mw": 110.0,
+          "bus_subset": [
+            "207",
+            "208"
+          ],
+          "contingency_branch": "B12-1",
+          "demand_mw": 285.79631666526313,
+          "maximum_remaining_boundary_import_mw": 175.0,
+          "supply_shortfall_lower_bound_mw": 0.7963166652631344
+        },
+        {
+          "available_local_generation_mw": 110.0,
+          "bus_subset": [
+            "207",
+            "208"
+          ],
+          "contingency_branch": "B13-2",
+          "demand_mw": 285.79631666526313,
+          "maximum_remaining_boundary_import_mw": 175.0,
+          "supply_shortfall_lower_bound_mw": 0.7963166652631344
+        }
+      ],
+      "individually_infeasible_contingencies_even_with_unrestricted_redispatch": [
+        {
+          "branch": "B12-1",
+          "minimum_cost_dispatch_shed_mw": 0.7963166652631628
+        },
+        {
+          "branch": "B13-2",
+          "minimum_cost_dispatch_shed_mw": 0.7963166652631628
+        }
+      ],
+      "timestamp": "2020-07-26T15:00:00"
+    },
+    {
+      "hour_index": 5005,
+      "independent_capacity_cut_certificates": [
+        {
+          "available_local_generation_mw": 110.0,
+          "bus_subset": [
+            "207",
+            "208"
+          ],
+          "contingency_branch": "B12-1",
+          "demand_mw": 290.59530930807017,
+          "maximum_remaining_boundary_import_mw": 175.0,
+          "supply_shortfall_lower_bound_mw": 5.595309308070171
+        },
+        {
+          "available_local_generation_mw": 110.0,
+          "bus_subset": [
+            "207",
+            "208"
+          ],
+          "contingency_branch": "B13-2",
+          "demand_mw": 290.59530930807017,
+          "maximum_remaining_boundary_import_mw": 175.0,
+          "supply_shortfall_lower_bound_mw": 5.595309308070171
+        }
+      ],
+      "individually_infeasible_contingencies_even_with_unrestricted_redispatch": [
+        {
+          "branch": "B12-1",
+          "minimum_cost_dispatch_shed_mw": 5.595309308070171
+        },
+        {
+          "branch": "B13-2",
+          "minimum_cost_dispatch_shed_mw": 5.595309308070171
+        }
+      ],
+      "timestamp": "2020-07-27T13:00:00"
+    },
+    {
+      "hour_index": 5006,
+      "independent_capacity_cut_certificates": [
+        {
+          "available_local_generation_mw": 110.0,
+          "bus_subset": [
+            "207",
+            "208"
+          ],
+          "contingency_branch": "B12-1",
+          "demand_mw": 286.6815678119298,
+          "maximum_remaining_boundary_import_mw": 175.0,
+          "supply_shortfall_lower_bound_mw": 1.681567811929824
+        },
+        {
+          "available_local_generation_mw": 110.0,
+          "bus_subset": [
+            "207",
+            "208"
+          ],
+          "contingency_branch": "B13-2",
+          "demand_mw": 286.6815678119298,
+          "maximum_remaining_boundary_import_mw": 175.0,
+          "supply_shortfall_lower_bound_mw": 1.681567811929824
+        }
+      ],
+      "individually_infeasible_contingencies_even_with_unrestricted_redispatch": [
+        {
+          "branch": "B12-1",
+          "minimum_cost_dispatch_shed_mw": 1.681567811929824
+        },
+        {
+          "branch": "B13-2",
+          "minimum_cost_dispatch_shed_mw": 1.681567811929824
+        }
+      ],
+      "timestamp": "2020-07-27T14:00:00"
+    },
+    {
+      "hour_index": 5102,
+      "independent_capacity_cut_certificates": [
+        {
+          "available_local_generation_mw": 110.0,
+          "bus_subset": [
+            "207",
+            "208"
+          ],
+          "contingency_branch": "B12-1",
+          "demand_mw": 285.0508421192983,
+          "maximum_remaining_boundary_import_mw": 175.0,
+          "supply_shortfall_lower_bound_mw": 0.050842119298295074
+        },
+        {
+          "available_local_generation_mw": 110.0,
+          "bus_subset": [
+            "207",
+            "208"
+          ],
+          "contingency_branch": "B13-2",
+          "demand_mw": 285.0508421192983,
+          "maximum_remaining_boundary_import_mw": 175.0,
+          "supply_shortfall_lower_bound_mw": 0.050842119298295074
+        }
+      ],
+      "individually_infeasible_contingencies_even_with_unrestricted_redispatch": [
+        {
+          "branch": "B12-1",
+          "minimum_cost_dispatch_shed_mw": 0.05084211929826665
+        },
+        {
+          "branch": "B13-2",
+          "minimum_cost_dispatch_shed_mw": 0.05084211929826665
+        }
+      ],
+      "timestamp": "2020-07-31T14:00:00"
+    },
+    {
+      "hour_index": 5103,
+      "independent_capacity_cut_certificates": [
+        {
+          "available_local_generation_mw": 110.0,
+          "bus_subset": [
+            "207",
+            "208"
+          ],
+          "contingency_branch": "B12-1",
+          "demand_mw": 287.1474893642105,
+          "maximum_remaining_boundary_import_mw": 175.0,
+          "supply_shortfall_lower_bound_mw": 2.1474893642105144
+        },
+        {
+          "available_local_generation_mw": 110.0,
+          "bus_subset": [
+            "207",
+            "208"
+          ],
+          "contingency_branch": "B13-2",
+          "demand_mw": 287.1474893642105,
+          "maximum_remaining_boundary_import_mw": 175.0,
+          "supply_shortfall_lower_bound_mw": 2.1474893642105144
+        }
+      ],
+      "individually_infeasible_contingencies_even_with_unrestricted_redispatch": [
+        {
+          "branch": "B12-1",
+          "minimum_cost_dispatch_shed_mw": 2.1474893642105286
+        },
+        {
+          "branch": "B13-2",
+          "minimum_cost_dispatch_shed_mw": 2.1474893642105286
+        }
+      ],
+      "timestamp": "2020-07-31T15:00:00"
+    },
+    {
+      "hour_index": 5703,
+      "independent_capacity_cut_certificates": [
+        {
+          "available_local_generation_mw": 110.0,
+          "bus_subset": [
+            "207",
+            "208"
+          ],
+          "contingency_branch": "B12-1",
+          "demand_mw": 285.8895009964912,
+          "maximum_remaining_boundary_import_mw": 175.0,
+          "supply_shortfall_lower_bound_mw": 0.8895009964912219
+        },
+        {
+          "available_local_generation_mw": 110.0,
+          "bus_subset": [
+            "207",
+            "208"
+          ],
+          "contingency_branch": "B13-2",
+          "demand_mw": 285.8895009964912,
+          "maximum_remaining_boundary_import_mw": 175.0,
+          "supply_shortfall_lower_bound_mw": 0.8895009964912219
+        }
+      ],
+      "individually_infeasible_contingencies_even_with_unrestricted_redispatch": [
+        {
+          "branch": "B12-1",
+          "minimum_cost_dispatch_shed_mw": 0.8895009964912219
+        },
+        {
+          "branch": "B13-2",
+          "minimum_cost_dispatch_shed_mw": 0.8895009964912219
+        }
+      ],
+      "timestamp": "2020-08-25T15:00:00"
+    },
+    {
+      "hour_index": 5727,
+      "independent_capacity_cut_certificates": [
+        {
+          "available_local_generation_mw": 110.0,
+          "bus_subset": [
+            "207",
+            "208"
+          ],
+          "contingency_branch": "B12-1",
+          "demand_mw": 285.19061861614034,
+          "maximum_remaining_boundary_import_mw": 175.0,
+          "supply_shortfall_lower_bound_mw": 0.19061861614034115
+        },
+        {
+          "available_local_generation_mw": 110.0,
+          "bus_subset": [
+            "207",
+            "208"
+          ],
+          "contingency_branch": "B13-2",
+          "demand_mw": 285.19061861614034,
+          "maximum_remaining_boundary_import_mw": 175.0,
+          "supply_shortfall_lower_bound_mw": 0.19061861614034115
+        }
+      ],
+      "individually_infeasible_contingencies_even_with_unrestricted_redispatch": [
+        {
+          "branch": "B12-1",
+          "minimum_cost_dispatch_shed_mw": 0.19061861614035536
+        },
+        {
+          "branch": "B13-2",
+          "minimum_cost_dispatch_shed_mw": 0.19061861614035536
+        }
+      ],
+      "timestamp": "2020-08-26T15:00:00"
+    }
+  ],
+  "scope": "diagnostic_independent_contingency_redispatch_not_preventive_security"
+}

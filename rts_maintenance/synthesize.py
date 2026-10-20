@@ -263,6 +263,8 @@ def create_instance(processed, output, seed, n_jobs, crews_per_area, window):
 def validate_instance(path, processed="data/processed"):
     path = Path(path)
     info = json.loads((path / "instance.json").read_text())
+    if info.get("schema_version") == "daily_geometric_v1":
+        raise ValueError("Daily geometric jobs require a daily scheduling model; this validator and solver use weeks")
     if info["processed_manifest_sha256"] != digest(Path(processed) / "manifest.json"):
         raise ValueError("Instance belongs to a different processed dataset")
     for name, expected in info["files"].items():

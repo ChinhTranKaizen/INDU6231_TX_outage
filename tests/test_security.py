@@ -84,7 +84,8 @@ class SecurityTests(unittest.TestCase):
         for planned in [(), ("A32-1",)]:
             secure = d.solve(0, planned, return_state=True)
             active = d.topology(planned)["active"]
-            for col, k in enumerate(active):
+            for col, local_k in enumerate(d.topology(planned)["contingencies"]):
+                k = active[local_k]
                 outages = set(planned) | {d.ids[k]}
                 matrix = d.matrix(outages)
                 bounds = d.bounds(0, outages, False)
@@ -101,11 +102,38 @@ class SecurityTests(unittest.TestCase):
     @unittest.skipUnless(Path("data/processed/manifest.json").is_file(), "Run fetch and prepare")
     def test_fixed_week_security_failure_proves_calendar_infeasibility(self):
         from rts_maintenance.configuration import ConfigurationModel
-        model = ConfigurationModel(n_minus_one=True)
+        model = ConfigurationModel(n_minus_one=True, strict_contingencies=True)
         report, starts = model.solve(time_limit=10)
         self.assertEqual(report["status"], 2)
         self.assertIsNone(starts)
         self.assertEqual({r["hour_index"] for r in model.fixed_week_security_failures}, {4866, 4985, 5414})
+
+    def test_exception_changes_contingency_scope_but_keeps_planned_outage_physics(self):
+        d = SecurityDispatch(self.root, contingency_exceptions=["bridge"])
+        d.capacity[0, 2] = 0
+        secure = d.solve(0, return_state=True)
+        self.assertEqual(secure["security_audit"]["contingencies_checked"], 3)
+        self.assertNotIn("bridge", secure["contingency_branches"])
+        self.assertAlmostEqual(secure["state"][d.flow_offset + 3], 10)
+        with self.assertRaisesRegex(RuntimeError, "infeasible"):
+            d.solve(0, ["bridge"])
+        # Excluding the failure does not waive the branch's normal rating.
+        d.branches[3]["rating_mw"] = 5
+        d.ratings[3] = 5
+        with self.assertRaisesRegex(RuntimeError, "infeasible"):
+            d.solve(0)
+
+    @unittest.skipUnless(Path("data/processed/manifest.json").is_file(), "Run fetch and prepare")
+    def test_named_exceptions_resolve_peak_baseline_failure(self):
+        d = SecurityDispatch()
+        secure = d.solve(5726)
+        self.assertEqual(secure["security_audit"]["contingencies_checked"], 118)
+        self.assertEqual(secure["security_audit"]["contingency_exceptions"], ["B11", "C11"])
+        self.assertLessEqual(secure["security_audit"]["max_post_contingency_overload_mw"], 1e-6)
+        with self.assertRaisesRegex(RuntimeError, "infeasible"):
+            SecurityDispatch(contingency_exceptions=()).solve(5726)
+        with self.assertRaisesRegex(RuntimeError, "infeasible"):
+            d.solve(5726, ["B11"])
 
 
 if __name__ == "__main__":

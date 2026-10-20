@@ -1,8 +1,8 @@
 {
-  "elapsed_seconds": 6.034516390999897,
+  "elapsed_seconds": 5.137067243000274,
   "errors": 0,
   "failures": 0,
   "skipped": 0,
   "success": true,
-  "tests_run": 25
+  "tests_run": 32
 }

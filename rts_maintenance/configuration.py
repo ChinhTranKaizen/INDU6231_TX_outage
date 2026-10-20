@@ -22,10 +22,10 @@ class ConfigurationModel(ScheduleModel):
         pass
 
     def __init__(self, instance="data/instances/s42_j10_k2_narrow", processed="data/processed",
-                 screening="data/screening/core10", allow_shedding=False, n_minus_one=False):
+                 screening="data/screening/core10", allow_shedding=False, n_minus_one=False, strict_contingencies=False):
         started = time.perf_counter()
         super().__init__(instance, processed, screening, network=False, allow_shedding=allow_shedding,
-                         n_minus_one=n_minus_one)
+                         n_minus_one=n_minus_one, strict_contingencies=strict_contingencies)
         self.model_label = "preventive_n_minus_1_configuration" if n_minus_one else "network_coupled_configuration"
         self.network = True
         self.configurations = []
@@ -107,10 +107,11 @@ class ConfigurationModel(ScheduleModel):
 def optimize_configuration(instance="data/instances/s42_j10_k2_narrow", processed="data/processed",
                            screening="data/screening/core10", output=None,
                            time_limit=120, relative_gap=1e-6, allow_shedding=False, full_hours=False, disp=False,
-                           n_minus_one=False):
-    path = Path(output or ("results/n_minus_one/core10" if n_minus_one else "results/core10_configuration"))
+                           n_minus_one=False, strict_contingencies=False):
+    secure_output = "results/n_minus_one/core10" if strict_contingencies else "results/n_minus_one_exceptions/core10"
+    path = Path(output or (secure_output if n_minus_one else "results/core10_configuration"))
     path.mkdir(parents=True, exist_ok=True)
-    model = ConfigurationModel(instance, processed, screening, allow_shedding, n_minus_one)
+    model = ConfigurationModel(instance, processed, screening, allow_shedding, n_minus_one, strict_contingencies)
     write_csv(path / "configuration_costs.csv", [{"week": c["week"], "outage_branches": " ".join(c["branches"]),
                "cost_usd": c["cost_usd"], "incremental_usd": c["incremental_usd"]} for c in model.configurations],
                ["week", "outage_branches", "cost_usd", "incremental_usd"])
@@ -125,6 +126,7 @@ def optimize_configuration(instance="data/instances/s42_j10_k2_narrow", processe
                   preprocessing_dispatch_lps=(model.d.lp_solves + len(model.baseline_cache)) if n_minus_one else len(model.oracle_cache))
     if n_minus_one:
         report["security_policy"] = {"contingencies": "each_additional_in_service_AC_branch",
+            "contingency_exceptions": sorted(model.d.contingency_exceptions),
             "include_islanding": True, "emergency_redispatch": False,
             "allow_shedding": False, "ratings": "source_continuous",
             "objective_baseline": "ordinary_intact_network"}

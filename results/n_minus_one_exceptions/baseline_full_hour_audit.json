@@ -1,0 +1,167 @@
+{
+  "contingencies_per_hour": 118,
+  "contingency_exceptions": [
+    "B11",
+    "C11"
+  ],
+  "elapsed_seconds": 43.617618037000284,
+  "emergency_redispatch": false,
+  "failed_hours": [
+    {
+      "hour_index": 4790,
+      "island_supply_witnesses": [],
+      "reason": "N-1 dispatch LP failed at hour 4790, planned outages []: The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+      "timestamp": "2020-07-18T14:00:00",
+      "week": 29
+    },
+    {
+      "hour_index": 4791,
+      "island_supply_witnesses": [],
+      "reason": "N-1 dispatch LP failed at hour 4791, planned outages []: The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+      "timestamp": "2020-07-18T15:00:00",
+      "week": 29
+    },
+    {
+      "hour_index": 4792,
+      "island_supply_witnesses": [],
+      "reason": "N-1 dispatch LP failed at hour 4792, planned outages []: The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+      "timestamp": "2020-07-18T16:00:00",
+      "week": 29
+    },
+    {
+      "hour_index": 4814,
+      "island_supply_witnesses": [],
+      "reason": "N-1 dispatch LP failed at hour 4814, planned outages []: The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+      "timestamp": "2020-07-19T14:00:00",
+      "week": 29
+    },
+    {
+      "hour_index": 4815,
+      "island_supply_witnesses": [],
+      "reason": "N-1 dispatch LP failed at hour 4815, planned outages []: The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+      "timestamp": "2020-07-19T15:00:00",
+      "week": 29
+    },
+    {
+      "hour_index": 4816,
+      "island_supply_witnesses": [],
+      "reason": "N-1 dispatch LP failed at hour 4816, planned outages []: The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+      "timestamp": "2020-07-19T16:00:00",
+      "week": 29
+    },
+    {
+      "hour_index": 4837,
+      "island_supply_witnesses": [],
+      "reason": "N-1 dispatch LP failed at hour 4837, planned outages []: The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+      "timestamp": "2020-07-20T13:00:00",
+      "week": 29
+    },
+    {
+      "hour_index": 4838,
+      "island_supply_witnesses": [],
+      "reason": "N-1 dispatch LP failed at hour 4838, planned outages []: The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+      "timestamp": "2020-07-20T14:00:00",
+      "week": 29
+    },
+    {
+      "hour_index": 4839,
+      "island_supply_witnesses": [],
+      "reason": "N-1 dispatch LP failed at hour 4839, planned outages []: The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+      "timestamp": "2020-07-20T15:00:00",
+      "week": 29
+    },
+    {
+      "hour_index": 4840,
+      "island_supply_witnesses": [],
+      "reason": "N-1 dispatch LP failed at hour 4840, planned outages []: The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+      "timestamp": "2020-07-20T16:00:00",
+      "week": 29
+    },
+    {
+      "hour_index": 4841,
+      "island_supply_witnesses": [],
+      "reason": "N-1 dispatch LP failed at hour 4841, planned outages []: The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+      "timestamp": "2020-07-20T17:00:00",
+      "week": 29
+    },
+    {
+      "hour_index": 4935,
+      "island_supply_witnesses": [],
+      "reason": "N-1 dispatch LP failed at hour 4935, planned outages []: The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+      "timestamp": "2020-07-24T15:00:00",
+      "week": 30
+    },
+    {
+      "hour_index": 4936,
+      "island_supply_witnesses": [],
+      "reason": "N-1 dispatch LP failed at hour 4936, planned outages []: The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+      "timestamp": "2020-07-24T16:00:00",
+      "week": 30
+    },
+    {
+      "hour_index": 4983,
+      "island_supply_witnesses": [],
+      "reason": "N-1 dispatch LP failed at hour 4983, planned outages []: The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+      "timestamp": "2020-07-26T15:00:00",
+      "week": 30
+    },
+    {
+      "hour_index": 5005,
+      "island_supply_witnesses": [],
+      "reason": "N-1 dispatch LP failed at hour 5005, planned outages []: The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+      "timestamp": "2020-07-27T13:00:00",
+      "week": 30
+    },
+    {
+      "hour_index": 5006,
+      "island_supply_witnesses": [],
+      "reason": "N-1 dispatch LP failed at hour 5006, planned outages []: The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+      "timestamp": "2020-07-27T14:00:00",
+      "week": 30
+    },
+    {
+      "hour_index": 5102,
+      "island_supply_witnesses": [],
+      "reason": "N-1 dispatch LP failed at hour 5102, planned outages []: The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+      "timestamp": "2020-07-31T14:00:00",
+      "week": 31
+    },
+    {
+      "hour_index": 5103,
+      "island_supply_witnesses": [],
+      "reason": "N-1 dispatch LP failed at hour 5103, planned outages []: The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+      "timestamp": "2020-07-31T15:00:00",
+      "week": 31
+    },
+    {
+      "hour_index": 5703,
+      "island_supply_witnesses": [],
+      "reason": "N-1 dispatch LP failed at hour 5703, planned outages []: The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+      "timestamp": "2020-08-25T15:00:00",
+      "week": 34
+    },
+    {
+      "hour_index": 5727,
+      "island_supply_witnesses": [],
+      "reason": "N-1 dispatch LP failed at hour 5727, planned outages []: The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+      "timestamp": "2020-08-26T15:00:00",
+      "week": 35
+    }
+  ],
+  "feasible_hours": 8716,
+  "generator_and_hvdc_contingencies": false,
+  "hours_checked": 8736,
+  "infeasible_hours": 20,
+  "max_loading_ratio_on_feasible_hours": 1.0000000000000016,
+  "max_overload_mw_on_feasible_hours": 7.958078640513122e-13,
+  "mode": "preventive_ac_branch_n_minus_1",
+  "planned_outages": [],
+  "processed_manifest_sha256": "2ae72c91cd94cb763d4cc830fa1455fa3119aba7d6a04ad13c090cb7735a8839",
+  "ratings": "source_continuous_ratings",
+  "scope": "all_8736_hours",
+  "security_dispatch_lp_solves": 8754,
+  "security_feasible": false,
+  "source_revision": "3ece0d3725c844056132393ee252b3083dd4eab4",
+  "successfully_audited_hour_contingency_pairs": 1028488,
+  "zero_shedding": true
+}

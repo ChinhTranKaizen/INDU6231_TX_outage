@@ -27,6 +27,19 @@ def main():
     command.add_argument("--jobs", type=int, choices=[10, 20, 30], default=10)
     command.add_argument("--crews", type=int, choices=[1, 2], default=2)
     command.add_argument("--window", choices=["narrow", "wide"], default="narrow")
+    command = commands.add_parser("generate-daily", help="Generate one random daily geometric workload without conditioning on feasibility")
+    command.add_argument("--output", required=True)
+    command.add_argument("--processed", default="data/processed")
+    command.add_argument("--seed", type=int, default=42)
+    command.add_argument("--jobs", type=int, choices=range(1, 21), default=10)
+    command.add_argument("--mean-days", type=float, default=9)
+    command.add_argument("--seasonal-percent", type=int, choices=[15, 30, 45], default=30)
+    command.add_argument("--horizon-days", type=int, default=364)
+    command.add_argument("--window-days", type=int, default=90)
+    command.add_argument("--crews", type=int, default=2)
+    command = commands.add_parser("experiment-grid", help="Write the 660-cell agreed parameter grid, without running simulations")
+    command.add_argument("--config", default="configs/feasibility_study.json")
+    command.add_argument("--output", default="data/experiments/grid.csv")
     command = commands.add_parser("validate", help="Validate a maintenance instance and witness")
     command.add_argument("instance")
     command.add_argument("--processed", default="data/processed")
@@ -34,8 +47,9 @@ def main():
     command.add_argument("--processed", default="data/processed")
     command.add_argument("--output", default="reports/dispatch_smoke.json")
     command = commands.add_parser("audit-security", help="Audit intact-network preventive AC-branch N-1 feasibility")
+    command.add_argument("--strict-contingencies", action="store_true", help="Include B11 and C11 instead of the documented exceptions")
     command.add_argument("--processed", default="data/processed")
-    command.add_argument("--output", default="results/n_minus_one/baseline_audit.json")
+    command.add_argument("--output")
     command.add_argument("--full-hours", action="store_true")
     command = commands.add_parser("screen", help="Build weighted single-outage and start costs")
     command.add_argument("--instance", default="data/instances/s42_j10_k2_narrow")
@@ -63,11 +77,12 @@ def main():
     command.add_argument("--representative-only", action="store_true")
     command.add_argument("--disp", action="store_true")
     command = commands.add_parser("optimize-configurations", help="Solve the exact joint-configuration reformulation for a small case")
+    command.add_argument("--strict-contingencies", action="store_true", help="Include B11 and C11 in N-1 checks")
     command.add_argument("--n-minus-one", action="store_true", help="Require preventive security for every additional in-service AC branch loss")
     command.add_argument("--instance", default="data/instances/s42_j10_k2_narrow")
     command.add_argument("--processed", default="data/processed")
     command.add_argument("--screening", default="data/screening/core10")
-    command.add_argument("--output", help="Defaults to results/n_minus_one/core10 with N-1, otherwise results/core10_configuration")
+    command.add_argument("--output", help="Defaults to a separate result folder for each security policy")
     command.add_argument("--time-limit", type=float, default=120)
     command.add_argument("--relative-gap", type=float, default=1e-6)
     command.add_argument("--allow-shedding", action="store_true")
@@ -82,11 +97,18 @@ def main():
         result = suite(args.processed, args.output)
     elif args.command == "generate":
         result = create_instance(args.processed, args.output, args.seed, args.jobs, args.crews, args.window)
+    elif args.command == "generate-daily":
+        from .experiments import generate_daily
+        result = generate_daily(args.output, args.jobs, args.mean_days, args.seasonal_percent,
+                                args.seed, args.processed, args.horizon_days, args.window_days, args.crews)
+    elif args.command == "experiment-grid":
+        from .experiments import experiment_grid
+        result = experiment_grid(args.config, args.output)
     elif args.command == "validate":
         result = validate_instance(args.instance, args.processed)
     elif args.command == "audit-security":
         from .security import audit_security
-        result = audit_security(args.processed, args.output, args.full_hours)
+        result = audit_security(args.processed, args.output, args.full_hours, args.strict_contingencies)
     elif args.command == "export-opl":
         from .opl import export_opl
         result = export_opl(args.instance, args.processed, args.screening, args.output)
@@ -98,7 +120,7 @@ def main():
         from .configuration import optimize_configuration
         result = optimize_configuration(args.instance, args.processed, args.screening, args.output,
                                         args.time_limit, args.relative_gap, args.allow_shedding, args.full_hours, args.disp,
-                                        args.n_minus_one)
+                                        args.n_minus_one, args.strict_contingencies)
     elif args.command == "benchmark-sizes":
         from .benchmarks import benchmark_sizes
         result = benchmark_sizes(args.jobs, args.processed, args.time_limit, not args.representative_only, args.disp)

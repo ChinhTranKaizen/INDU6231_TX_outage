@@ -1,0 +1,26 @@
+{
+  "contingencies_per_hour": 118,
+  "contingency_exceptions": [
+    "B11",
+    "C11"
+  ],
+  "elapsed_seconds": 1.0206864609999684,
+  "emergency_redispatch": false,
+  "failed_hours": [],
+  "feasible_hours": 156,
+  "generator_and_hvdc_contingencies": false,
+  "hours_checked": 156,
+  "infeasible_hours": 0,
+  "max_loading_ratio_on_feasible_hours": 1.0000000000000016,
+  "max_overload_mw_on_feasible_hours": 7.958078640513122e-13,
+  "mode": "preventive_ac_branch_n_minus_1",
+  "planned_outages": [],
+  "processed_manifest_sha256": "2ae72c91cd94cb763d4cc830fa1455fa3119aba7d6a04ad13c090cb7735a8839",
+  "ratings": "source_continuous_ratings",
+  "scope": "156_representative_hours",
+  "security_dispatch_lp_solves": 163,
+  "security_feasible": true,
+  "source_revision": "3ece0d3725c844056132393ee252b3083dd4eab4",
+  "successfully_audited_hour_contingency_pairs": 18408,
+  "zero_shedding": true
+}

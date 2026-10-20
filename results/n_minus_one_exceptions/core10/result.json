@@ -1,0 +1,96 @@
+{
+  "representative_evaluation": {
+    "baseline_cost_usd": 452382544.4739125,
+    "flow_audit": {
+      "max_ac_flow_limit_violation_mw": 0.0,
+      "max_ac_loading_ratio": 0.8576550266058586,
+      "max_dc_flow_limit_violation_mw": 0.0,
+      "max_dc_loading_ratio": 1.0,
+      "max_equality_residual": 1.3235990081739146e-10,
+      "max_outaged_branch_flow_mw": 0.0,
+      "most_loaded_ac_branch": "C29",
+      "most_loaded_ac_hour_index": 900
+    },
+    "incremental_cost_usd": 26447610.64245533,
+    "network_feasible": true,
+    "resolution": "156_representative_hours",
+    "security_audit": {
+      "contingency_exceptions": [
+        "B11",
+        "C11"
+      ],
+      "hour_contingency_checks": 18345,
+      "islanding_hour_contingency_checks": 12,
+      "max_bridge_flow_mw": 0.0,
+      "max_post_contingency_loading_ratio": 1.0000000000000084,
+      "max_post_contingency_overload_mw": 4.206412995699793e-12,
+      "mode": "preventive_ac_branch_n_minus_1"
+    },
+    "shed_mwh": 0.0,
+    "total_cost_usd": 478830155.11636776
+  },
+  "solver": {
+    "active_weeks": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "activity_variables": 130,
+    "allow_shedding": false,
+    "configuration_enumeration_skipped": false,
+    "constraints": 322,
+    "continuous_variables": 591,
+    "excluded_electrically_infeasible_configurations": 126,
+    "feasible_weekly_configurations": 460,
+    "fixed_week_security_failures": [],
+    "fixed_week_security_increment_usd": 18757921.79787505,
+    "has_incumbent": true,
+    "incumbent_incremental_usd": 26447610.64245533,
+    "instance_manifest_sha256": "eb6fc5ae0ad29307d0c60d4d74f1f9e6272e760dab7919bba1cc541beac0f784",
+    "lower_bound_incremental_usd": 26447610.64245533,
+    "max_binary_fractionality": 0.0,
+    "max_bound_violation": 0.0,
+    "max_row_violation": 0.0,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "mip_nodes": 1,
+    "model": "preventive_n_minus_1_configuration",
+    "n_minus_one": true,
+    "numpy_version": "2.3.5",
+    "objective_unit": "USD_above_intact_network_baseline",
+    "preprocessing_dispatch_lps": 2587,
+    "preprocessing_dispatch_states_cached": 1497,
+    "preprocessing_seconds": 19.356737131000045,
+    "reported_mip_gap": 0.0,
+    "representative_hours_optimized": 39,
+    "requested_relative_gap": 1e-06,
+    "scipy_version": "1.17.0",
+    "security_policy": {
+      "allow_shedding": false,
+      "contingencies": "each_additional_in_service_AC_branch",
+      "contingency_exceptions": [
+        "B11",
+        "C11"
+      ],
+      "emergency_redispatch": false,
+      "include_islanding": true,
+      "objective_baseline": "ordinary_intact_network",
+      "ratings": "source_continuous"
+    },
+    "solve_seconds": 0.008539254999959667,
+    "source_revision": "3ece0d3725c844056132393ee252b3083dd4eab4",
+    "start_binaries": 46,
+    "status": 0,
+    "success": true,
+    "time_limit_seconds": 30.0
+  }
+}

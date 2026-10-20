@@ -63,7 +63,7 @@ def angle_bounds(branches, job_branches, nn):
 class ScheduleModel:
     def __init__(self, instance="data/instances/s42_j10_k2_narrow", processed="data/processed",
                  screening="data/screening/core10", network=True, allow_shedding=False,
-                 n_minus_one=False):
+                 n_minus_one=False, strict_contingencies=False):
         if n_minus_one and (network or allow_shedding):
             raise ValueError("N-1 requires the configuration formulation and zero shedding")
         validate_instance(instance, processed)
@@ -71,7 +71,7 @@ class ScheduleModel:
         self.n_minus_one = n_minus_one
         if n_minus_one:
             from .security import SecurityDispatch
-            self.d = SecurityDispatch(processed)
+            self.d = SecurityDispatch(processed, contingency_exceptions=()) if strict_contingencies else SecurityDispatch(processed)
         else:
             self.d = Dispatch(processed)
         self.jobs = read_csv(self.instance / "jobs.csv")
@@ -274,6 +274,7 @@ class ScheduleModel:
                  "max_dc_loading_ratio": 0.0, "max_equality_residual": 0.0}
         worst_hour, worst_branch = None, None
         security = {"mode": "preventive_ac_branch_n_minus_1", "hour_contingency_checks": 0,
+                    "contingency_exceptions": sorted(self.d.contingency_exceptions) if self.n_minus_one else [],
                     "islanding_hour_contingency_checks": 0,
                     "max_post_contingency_overload_mw": 0.0,
                     "max_post_contingency_loading_ratio": 0.0,

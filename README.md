@@ -15,7 +15,8 @@ The implementation prepares the data and solves a 10-job maintenance calendar wi
 - Screened costs and an OPL `.dat` export for `s42_j10_k2_narrow`.
 - Direct and exact-configuration network scheduling MILPs, with hard load service by default.
 - Optimal 10-job calendars, solver bounds and full-hour comparisons in `results/`.
-- Optional preventive AC-branch N-1 constraints, including islanding contingencies, with baseline security audits and infeasibility certificates for the current annual cases.
+- Optional preventive AC-branch N-1 constraints, with documented B11/C11 contingency exceptions, and preserved historical strict-security results.
+- A daily geometric job generator and a 660-cell feasibility-study design with 90-day seasonal windows; the daily MILP sweep has not yet been executed.
 
 The grid and profiles come from RTS-GMLC. Maintenance jobs, durations, windows, crew allocations, and work-access exclusions are synthetic. None are historical outage records. Financial figures are simulated operating costs under the simplified model.
 
@@ -50,14 +51,14 @@ python -m rts_maintenance optimize-configurations --time-limit 120 --full-hours
 
 The direct comparison command requires preceding screening; the configuration formulation only requires prepared data and an instance. They prohibit load shedding unless `--allow-shedding` is explicitly set. The default time limit applies to each MILP solve, not preprocessing or full-hour validation. The OPL export remains data only; no CPLEX `.mod` is implemented.
 
-Add strict preventive security for every additional in-service AC branch loss:
+Add preventive security with the documented B11/C11 contingency exceptions:
 
 ```bash
 python -m rts_maintenance audit-security
-python -m rts_maintenance optimize-configurations --n-minus-one --output results/n_minus_one/core10
+python -m rts_maintenance optimize-configurations --n-minus-one
 ```
 
-The current 10/20/30-job annual cases are infeasible under these stronger constraints: the intact network already has island supply shortfalls after B11/C11 outages. The full-year baseline audit found 172 failing hours out of 8,736. No contingencies were excluded and no shedding was allowed. See [N-1 formulation, certificates and reproduction](docs/n_minus_one.md).
+B11 and C11 are excluded only as additional contingencies; they retain their normal operating limits and planned-outage feasibility requirements. The original strict set, reproduced with `--strict-contingencies`, failed in 172 actual baseline hours. The restricted set passes all 156 representative baseline hours, but 20 actual hours still fail under other contingencies. New audits and diagnostics are stored in `results/n_minus_one_exceptions/`, separately from that history. See [the exception rationale and security formulation](docs/n_minus_one.md).
 
 Run the same exact formulation on the larger nested cases, including full-hour line-limit audits:
 
@@ -77,6 +78,16 @@ python -m rts_maintenance validate data/instances/s42_j10_k2_narrow
 
 To derive coefficients for another case, run `screen --instance PATH --output NEW_SCREENING_PATH`. To export it, supply the same instance and screening paths to `export-opl`.
 
+Generate a daily random workload and the agreed study grid:
+
+```bash
+python -m rts_maintenance experiment-grid
+python -m rts_maintenance generate-daily --jobs 10 --mean-days 9 --seasonal-percent 30 \
+  --output data/experiments/example_s42_n10_m9_x30
+```
+
+The new daily files are inputs for the revised study and are not compatible with the existing weekly optimizers. They do not imply an optimized or feasible calendar. See [the daily study design](docs/feasibility_study.md).
+
 ## Read these first
 
 - [Data design and assumptions](docs/data_design.md)
@@ -86,6 +97,7 @@ To derive coefficients for another case, run `screen --instance PATH --output NE
 - [First optimization results](docs/optimization_results.md)
 - [Larger-case benchmarks and flow-limit checks](docs/larger_cases.md)
 - [Preventive N-1 constraints and baseline supply limitations](docs/n_minus_one.md)
+- [Daily geometric feasibility-study design](docs/feasibility_study.md)
 - [Instance index](data/instances/index.csv)
 - [Core 10-job inputs](data/instances/s42_j10_k2_narrow/jobs.csv)
 - [Upstream notice and attribution](THIRD_PARTY_RTS_GMLC_NOTICE.md)
