@@ -82,15 +82,22 @@ class Dispatch:
             raise ValueError("Hour index outside modeled horizon")
         outages = frozenset(outages)
         matrix = self.matrix(outages)
+        bounds = self.bounds(hour, outages, allow_shedding)
+        rhs = np.r_[self.demand[hour], np.zeros(matrix.shape[0] - self.nn)]
+        result = linprog(self.objective, A_eq=matrix, b_eq=rhs, bounds=bounds, method="highs")
+        if not result.success:
+            raise RuntimeError(f"Dispatch LP failed at hour {hour}: {result.message}")
+        return self.summarize(hour, outages, result, matrix, rhs)
+
+    def bounds(self, hour, outages, allow_shedding):
         bounds = [(0, float(v)) for v in self.capacity[hour]]
         bounds += [(0, 0) if b["branch_id"] in outages else (-float(b["rating_mw"]), float(b["rating_mw"])) for b in self.branches]
         bounds += [(-float(b["capacity_mw"]), float(b["capacity_mw"])) for b in self.dc]
         bounds += [(None, None)] * self.nn
         bounds += [(0, float(v) if allow_shedding else 0) for v in self.demand[hour]]
-        rhs = np.r_[self.demand[hour], np.zeros(matrix.shape[0] - self.nn)]
-        result = linprog(self.objective, A_eq=matrix, b_eq=rhs, bounds=bounds, method="highs")
-        if not result.success:
-            raise RuntimeError(f"Dispatch LP failed at hour {hour}: {result.message}")
+        return bounds
+
+    def summarize(self, hour, outages, result, matrix, rhs):
         residual = float(np.max(np.abs(matrix @ result.x - rhs)))
         if residual > 1e-5:
             raise RuntimeError(f"Dispatch equality residual too large: {residual}")

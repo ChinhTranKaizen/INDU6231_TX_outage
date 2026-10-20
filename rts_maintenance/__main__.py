@@ -33,6 +33,10 @@ def main():
     command = commands.add_parser("smoke", help="Solve baseline dispatch LPs at selected hours")
     command.add_argument("--processed", default="data/processed")
     command.add_argument("--output", default="reports/dispatch_smoke.json")
+    command = commands.add_parser("audit-security", help="Audit intact-network preventive AC-branch N-1 feasibility")
+    command.add_argument("--processed", default="data/processed")
+    command.add_argument("--output", default="results/n_minus_one/baseline_audit.json")
+    command.add_argument("--full-hours", action="store_true")
     command = commands.add_parser("screen", help="Build weighted single-outage and start costs")
     command.add_argument("--instance", default="data/instances/s42_j10_k2_narrow")
     command.add_argument("--processed", default="data/processed")
@@ -59,10 +63,11 @@ def main():
     command.add_argument("--representative-only", action="store_true")
     command.add_argument("--disp", action="store_true")
     command = commands.add_parser("optimize-configurations", help="Solve the exact joint-configuration reformulation for a small case")
+    command.add_argument("--n-minus-one", action="store_true", help="Require preventive security for every additional in-service AC branch loss")
     command.add_argument("--instance", default="data/instances/s42_j10_k2_narrow")
     command.add_argument("--processed", default="data/processed")
     command.add_argument("--screening", default="data/screening/core10")
-    command.add_argument("--output", default="results/core10_configuration")
+    command.add_argument("--output", help="Defaults to results/n_minus_one/core10 with N-1, otherwise results/core10_configuration")
     command.add_argument("--time-limit", type=float, default=120)
     command.add_argument("--relative-gap", type=float, default=1e-6)
     command.add_argument("--allow-shedding", action="store_true")
@@ -79,6 +84,9 @@ def main():
         result = create_instance(args.processed, args.output, args.seed, args.jobs, args.crews, args.window)
     elif args.command == "validate":
         result = validate_instance(args.instance, args.processed)
+    elif args.command == "audit-security":
+        from .security import audit_security
+        result = audit_security(args.processed, args.output, args.full_hours)
     elif args.command == "export-opl":
         from .opl import export_opl
         result = export_opl(args.instance, args.processed, args.screening, args.output)
@@ -89,7 +97,8 @@ def main():
     elif args.command == "optimize-configurations":
         from .configuration import optimize_configuration
         result = optimize_configuration(args.instance, args.processed, args.screening, args.output,
-                                        args.time_limit, args.relative_gap, args.allow_shedding, args.full_hours, args.disp)
+                                        args.time_limit, args.relative_gap, args.allow_shedding, args.full_hours, args.disp,
+                                        args.n_minus_one)
     elif args.command == "benchmark-sizes":
         from .benchmarks import benchmark_sizes
         result = benchmark_sizes(args.jobs, args.processed, args.time_limit, not args.representative_only, args.disp)

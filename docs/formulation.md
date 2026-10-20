@@ -1,6 +1,6 @@
 # Scheduling formulation and decisions
 
-This formulation schedules all ten required maintenance jobs on the RTS-GMLC network. It chooses their start weeks, thereby choosing which subset of branches is unavailable each week. The default solve requires every MW of demand to be served at every modeled representative hour. Accepting or deferring maintenance jobs, priority scores, N-1 contingencies, unit commitment and storage are outside this first formulation.
+This formulation schedules all required maintenance jobs on the RTS-GMLC network, with recorded 10/20/30-job examples. It chooses their start weeks, thereby choosing which subset of branches is unavailable each week. The default solve requires every MW of demand to be served at every modeled representative hour. Accepting or deferring maintenance jobs, priority scores, unit commitment and storage are outside this formulation. Additional contingencies are imposed by the optional [preventive N-1 extension](n_minus_one.md).
 
 ## Sets and inputs
 
@@ -82,7 +82,7 @@ The lossless controllable HVDC transfer satisfies $-100\le q_h\le100$ and enters
 
 ### Flow redistribution and LODFs
 
-No explicit line outage distribution factor (LODF) matrix is used. The direct model changes branch status and solves the remaining DC equations, while the configuration model solves a fixed-outage DC optimal power flow for each whole outage set. These calculations determine redistribution and generator redispatch directly.
+The original planned-topology formulations use no explicit line outage distribution factor (LODF) matrix. The direct model changes branch status and solves the remaining DC equations, while the configuration model solves a fixed-outage DC optimal power flow for each whole outage set. These calculations determine redistribution and generator redispatch directly. The optional preventive N-1 configuration mode now uses topology-specific LODFs for additional failures, with explicit bridge constraints for islanding contingencies; see [N-1 formulation and results](n_minus_one.md).
 
 For a non-islanding single outage k with injections held fixed, an LODF represents the relation `post_flow[l] = pre_flow[l] + LODF[l,k] * pre_flow[k]`. LODFs provide another representation of the DC response. Several simultaneous outages require a suitable multiple-outage formulation or recomputation; simply adding intact-network single-outage impacts does not in general reproduce the changed network. The current topology-based calculations already handle the modeled concurrent outages without that approximation.
 
@@ -92,7 +92,7 @@ Reference: MATPOWER manual, Linear Shift Factors, https://matpower.app/manual/ma
 
 All selected job branches can be removed while leaving a connected permanently available AC subnetwork. On any fixed path, sum $F_\ell/B_\ell$ to bound the magnitude of its endpoint angle difference. Shortest paths through fixed lines give valid bounds for each scheduled branch. Multiply by that branch's B to obtain M. Shortest paths from the reference bus also bound each individual angle.
 
-These bounds remain valid for every allowed outage calendar under the stated DC physics. They do not come from angles observed in a single base-case dispatch.
+These bounds remain valid for every allowed planned outage calendar under the stated DC physics. They do not come from angles observed in a single base-case dispatch. An additional N-1 failure can break the fixed paths used to derive them, so the security extension uses the configuration formulation and does not reuse those big-M bounds.
 
 ## Exact weekly-configuration reformulation
 
@@ -128,6 +128,6 @@ Validate every returned calendar against job windows, durations, crews and confl
 
 Additional tests compare both formulations against exhaustive enumeration of a two-job case, compare a fixed ten-job calendar against the independent dispatch oracle, and verify hard-service infeasibility after disabling all generation.
 
-The dispatch oracle also explicitly audits absolute flow against each AC branch's continuous rating, zero flow on maintained branches, and the separate assumed 100-MW HVDC transfer limit. A flow violation above 1e-5 MW raises an error. Calendar evaluations record maximum AC/DC loading ratios and violations, the largest flow on an open branch, and the most loaded AC branch/hour. These checks concern the planned network state; they do not add an N-1 contingency analysis.
+The ordinary dispatch oracle also explicitly audits absolute flow against each AC branch's continuous rating, zero flow on maintained branches, and the separate assumed 100-MW HVDC transfer limit. A flow violation above 1e-5 MW raises an error. Calendar evaluations record maximum AC/DC loading ratios and violations, the largest flow on an open branch, and the most loaded AC branch/hour. These ordinary checks concern the planned network state. The optional `--n-minus-one` mode adds a separate preventive contingency audit, as documented in [N-1 constraints](n_minus_one.md).
 
 SciPy reference: https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.milp.html

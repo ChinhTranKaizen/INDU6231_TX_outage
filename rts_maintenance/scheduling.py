@@ -62,10 +62,18 @@ def angle_bounds(branches, job_branches, nn):
 
 class ScheduleModel:
     def __init__(self, instance="data/instances/s42_j10_k2_narrow", processed="data/processed",
-                 screening="data/screening/core10", network=True, allow_shedding=False):
+                 screening="data/screening/core10", network=True, allow_shedding=False,
+                 n_minus_one=False):
+        if n_minus_one and (network or allow_shedding):
+            raise ValueError("N-1 requires the configuration formulation and zero shedding")
         validate_instance(instance, processed)
         self.instance, self.processed = Path(instance), Path(processed)
-        self.d = Dispatch(processed)
+        self.n_minus_one = n_minus_one
+        if n_minus_one:
+            from .security import SecurityDispatch
+            self.d = SecurityDispatch(processed)
+        else:
+            self.d = Dispatch(processed)
         self.jobs = read_csv(self.instance / "jobs.csv")
         for job in self.jobs:
             for key in ("duration_weeks", "crew_area", "crew_demand", "release_week", "deadline_week"):
@@ -89,7 +97,8 @@ class ScheduleModel:
         self.model_label = "network_coupled_direct" if network else "separable"
         self.scale = 1000.0  # Optimize thousands of USD, including a fixed baseline offset.
         self.oracle_cache = {}
-        self.baseline_active = sum(int(r["weight_hours"]) * self.dispatch(int(r["hour_index"]))["objective_usd_per_hour"] for r in self.reps)
+        self.baseline_cache = {}
+        self.baseline_active = sum(int(r["weight_hours"]) * self.baseline_dispatch(int(r["hour_index"]))["objective_usd_per_hour"] for r in self.reps)
         self.nvars = self.nx + self.ny + (len(self.reps) * self.d.nvars + 1 if network else 0)
         self.objective = np.zeros(self.nvars)
         self.integrality = np.zeros(self.nvars, dtype=np.int32)
@@ -108,6 +117,15 @@ class ScheduleModel:
         if key not in self.oracle_cache:
             self.oracle_cache[key] = self.d.solve(int(hour), outages, allow_shedding=self.allow_shedding)
         return self.oracle_cache[key]
+
+    def baseline_dispatch(self, hour):
+        # A fixed ordinary intact-network baseline remains defined even if the
+        # intact grid cannot satisfy N-1. It changes no decisions or constraints.
+        if not self.n_minus_one:
+            return self.dispatch(hour)
+        if hour not in self.baseline_cache:
+            self.baseline_cache[hour] = Dispatch.solve(self.d, hour, allow_shedding=False)
+        return self.baseline_cache[hour]
 
     def y(self, job, week):
         return self.nx + job * len(self.weeks) + self.week_position[week]
@@ -216,6 +234,7 @@ class ScheduleModel:
                   "continuous_variables": self.nvars - self.nx, "constraints": len(self.rows.lower),
                   "active_weeks": self.weeks, "representative_hours_optimized": len(self.reps) if self.network else 0,
                   "allow_shedding": self.allow_shedding, "objective_unit": "USD_above_intact_network_baseline",
+                  "n_minus_one": self.n_minus_one,
                   "scipy_version": scipy.__version__, "numpy_version": np.__version__,
                   "source_revision": self.d.manifest["source_revision"],
                   "instance_manifest_sha256": digest(self.instance / "instance.json")}
@@ -254,10 +273,21 @@ class ScheduleModel:
                  "max_outaged_branch_flow_mw": 0.0, "max_ac_loading_ratio": 0.0,
                  "max_dc_loading_ratio": 0.0, "max_equality_residual": 0.0}
         worst_hour, worst_branch = None, None
+        security = {"mode": "preventive_ac_branch_n_minus_1", "hour_contingency_checks": 0,
+                    "islanding_hour_contingency_checks": 0,
+                    "max_post_contingency_overload_mw": 0.0,
+                    "max_post_contingency_loading_ratio": 0.0,
+                    "max_bridge_flow_mw": 0.0} if self.n_minus_one else None
         for count, rep in enumerate(observations, 1):
             hour, t, weight = int(rep["hour_index"]), int(rep["week"]), int(rep["weight_hours"])
-            base = self.dispatch(hour)
+            base = self.baseline_dispatch(hour)
             out = self.dispatch(hour, active[t])
+            if security is not None:
+                record = out["security_audit"]
+                security["hour_contingency_checks"] += record["contingencies_checked"]
+                security["islanding_hour_contingency_checks"] += record["islanding_contingencies_checked"]
+                for field in ("max_post_contingency_overload_mw", "max_post_contingency_loading_ratio", "max_bridge_flow_mw"):
+                    security[field] = max(security[field], record[field])
             if out["max_ac_loading_ratio"] > audit["max_ac_loading_ratio"]:
                 worst_hour, worst_branch = hour, out["most_loaded_ac_branch"]
             for field in audit:
@@ -274,6 +304,7 @@ class ScheduleModel:
                 "baseline_cost_usd": sum(r["baseline_usd"] for r in weekly.values()),
                 "incremental_cost_usd": sum(r["incremental_usd"] for r in weekly.values()),
                 "shed_mwh": sum(r["shed_mwh"] for r in weekly.values()),
+                "security_audit": security,
                 "flow_audit": dict(audit, most_loaded_ac_branch=worst_branch, most_loaded_ac_hour_index=worst_hour),
                 "weekly": list(weekly.values())}
 

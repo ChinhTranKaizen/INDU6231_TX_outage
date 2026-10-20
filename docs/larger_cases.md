@@ -41,7 +41,7 @@ Some lines reach their ratings, so the limit may bind; reaching 100% loading is 
 
 ## Is an LODF matrix used?
 
-The implementation computes redistribution directly from the changed DC network and generator redispatch. No explicit LODF matrix is used. LODFs describe a single-outage response with injections held fixed; simultaneous outages require appropriate multiple-outage treatment or recomputation. See formulation.md for the model and the MATPOWER reference.
+These original planned-topology runs compute redistribution directly from the changed DC network and generator redispatch, without an explicit LODF matrix. LODFs describe a single-outage response with injections held fixed; simultaneous outages require appropriate multiple-outage treatment or recomputation. The later optional [N-1 extension](n_minus_one.md) uses LODFs recomputed for each planned topology and checks islanding explicitly; it reports infeasibility of the strict annual security problem on the current inputs.
 
 ## Reproduce and inspect
 

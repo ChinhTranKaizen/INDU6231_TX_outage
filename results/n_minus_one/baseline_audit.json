@@ -1,0 +1,87 @@
+{
+  "contingencies_per_hour": 120,
+  "elapsed_seconds": 0.9448957639999662,
+  "emergency_redispatch": false,
+  "failed_hours": [
+    {
+      "hour_index": 4866,
+      "island_supply_witnesses": [
+        {
+          "available_generation_mw": 110.0,
+          "contingency_branch": "B11",
+          "demand_mw": 110.47930109649123,
+          "island_buses": [
+            "207"
+          ],
+          "maximum_hvdc_import_mw": 0,
+          "unavoidable_supply_deficit_mw": 0.479301096491227
+        }
+      ],
+      "reason": "N-1 dispatch LP failed at hour 4866, planned outages []: The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+      "timestamp": "2020-07-21T18:00:00",
+      "week": 29
+    },
+    {
+      "hour_index": 4985,
+      "island_supply_witnesses": [
+        {
+          "available_generation_mw": 110.0,
+          "contingency_branch": "B11",
+          "demand_mw": 117.40516289473683,
+          "island_buses": [
+            "207"
+          ],
+          "maximum_hvdc_import_mw": 0,
+          "unavoidable_supply_deficit_mw": 7.405162894736833
+        }
+      ],
+      "reason": "N-1 dispatch LP failed at hour 4985, planned outages []: The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+      "timestamp": "2020-07-26T17:00:00",
+      "week": 30
+    },
+    {
+      "hour_index": 5414,
+      "island_supply_witnesses": [
+        {
+          "available_generation_mw": 110.0,
+          "contingency_branch": "B11",
+          "demand_mw": 111.1089249122807,
+          "island_buses": [
+            "207"
+          ],
+          "maximum_hvdc_import_mw": 0,
+          "unavoidable_supply_deficit_mw": 1.108924912280699
+        },
+        {
+          "available_generation_mw": 110.0,
+          "contingency_branch": "C11",
+          "demand_mw": 122.62733311403508,
+          "island_buses": [
+            "307"
+          ],
+          "maximum_hvdc_import_mw": 0,
+          "unavoidable_supply_deficit_mw": 12.627333114035082
+        }
+      ],
+      "reason": "N-1 dispatch LP failed at hour 5414, planned outages []: The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+      "timestamp": "2020-08-13T14:00:00",
+      "week": 33
+    }
+  ],
+  "feasible_hours": 153,
+  "generator_and_hvdc_contingencies": false,
+  "hours_checked": 156,
+  "infeasible_hours": 3,
+  "max_loading_ratio_on_feasible_hours": 1.0000000000000007,
+  "max_overload_mw_on_feasible_hours": 3.410605131648481e-13,
+  "mode": "preventive_ac_branch_n_minus_1",
+  "planned_outages": [],
+  "processed_manifest_sha256": "2ae72c91cd94cb763d4cc830fa1455fa3119aba7d6a04ad13c090cb7735a8839",
+  "ratings": "source_continuous_ratings",
+  "scope": "156_representative_hours",
+  "security_dispatch_lp_solves": 163,
+  "security_feasible": false,
+  "source_revision": "3ece0d3725c844056132393ee252b3083dd4eab4",
+  "successfully_audited_hour_contingency_pairs": 18360,
+  "zero_shedding": true
+}

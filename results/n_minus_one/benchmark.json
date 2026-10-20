@@ -1,0 +1,66 @@
+{
+  "10": {
+    "fixed_week_security_failures": [
+      {
+        "hour_index": 4866,
+        "reason": "N-1 dispatch LP failed at hour 4866, planned outages []: The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+        "week": 29
+      },
+      {
+        "hour_index": 4985,
+        "reason": "N-1 dispatch LP failed at hour 4985, planned outages []: The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+        "week": 30
+      },
+      {
+        "hour_index": 5414,
+        "reason": "N-1 dispatch LP failed at hour 5414, planned outages []: The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+        "week": 33
+      }
+    ],
+    "has_incumbent": false,
+    "preprocessing_seconds": 1.2841193709998606,
+    "solve_seconds": 0.0009154189999662776,
+    "status": 2
+  },
+  "20": {
+    "fixed_week_security_failures": [
+      {
+        "hour_index": 4866,
+        "reason": "N-1 dispatch LP failed at hour 4866, planned outages []: The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+        "week": 29
+      },
+      {
+        "hour_index": 4985,
+        "reason": "N-1 dispatch LP failed at hour 4985, planned outages []: The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+        "week": 30
+      },
+      {
+        "hour_index": 5414,
+        "reason": "N-1 dispatch LP failed at hour 5414, planned outages []: The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+        "week": 33
+      }
+    ],
+    "has_incumbent": false,
+    "preprocessing_seconds": 1.242856909000011,
+    "solve_seconds": 0.0021857020001334604,
+    "status": 2
+  },
+  "30": {
+    "fixed_week_security_failures": [
+      {
+        "hour_index": 4985,
+        "reason": "N-1 dispatch LP failed at hour 4985, planned outages []: The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+        "week": 30
+      },
+      {
+        "hour_index": 5414,
+        "reason": "N-1 dispatch LP failed at hour 5414, planned outages []: The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+        "week": 33
+      }
+    ],
+    "has_incumbent": false,
+    "preprocessing_seconds": 1.219833374000018,
+    "solve_seconds": 0.0022430789999816625,
+    "status": 2
+  }
+}

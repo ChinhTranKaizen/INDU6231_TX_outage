@@ -1,7 +1,8 @@
 {
-  "tests_run": 19,
-  "failures": 0,
+  "elapsed_seconds": 6.034516390999897,
   "errors": 0,
+  "failures": 0,
   "skipped": 0,
-  "success": true
+  "success": true,
+  "tests_run": 25
 }

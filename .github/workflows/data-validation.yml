@@ -19,4 +19,5 @@ jobs:
       - run: python -m rts_maintenance screen
       - run: python -m rts_maintenance export-opl
       - run: python -m rts_maintenance optimize-configurations --time-limit 30
+      - run: python -m rts_maintenance optimize-configurations --n-minus-one --output results/ci_n_minus_one --time-limit 30
       - run: python -m unittest discover -s tests -v

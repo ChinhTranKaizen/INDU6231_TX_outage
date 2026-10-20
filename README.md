@@ -15,6 +15,7 @@ The implementation prepares the data and solves a 10-job maintenance calendar wi
 - Screened costs and an OPL `.dat` export for `s42_j10_k2_narrow`.
 - Direct and exact-configuration network scheduling MILPs, with hard load service by default.
 - Optimal 10-job calendars, solver bounds and full-hour comparisons in `results/`.
+- Optional preventive AC-branch N-1 constraints, including islanding contingencies, with baseline security audits and infeasibility certificates for the current annual cases.
 
 The grid and profiles come from RTS-GMLC. Maintenance jobs, durations, windows, crew allocations, and work-access exclusions are synthetic. None are historical outage records. Financial figures are simulated operating costs under the simplified model.
 
@@ -47,7 +48,16 @@ The exactly equivalent weekly-configuration reformulation was much faster for th
 python -m rts_maintenance optimize-configurations --time-limit 120 --full-hours
 ```
 
-Both commands require the preceding data preparation and screening. They prohibit load shedding unless `--allow-shedding` is explicitly set. The default time limit applies to each MILP solve, not preprocessing or full-hour validation. The OPL export remains data only; no CPLEX `.mod` is implemented.
+The direct comparison command requires preceding screening; the configuration formulation only requires prepared data and an instance. They prohibit load shedding unless `--allow-shedding` is explicitly set. The default time limit applies to each MILP solve, not preprocessing or full-hour validation. The OPL export remains data only; no CPLEX `.mod` is implemented.
+
+Add strict preventive security for every additional in-service AC branch loss:
+
+```bash
+python -m rts_maintenance audit-security
+python -m rts_maintenance optimize-configurations --n-minus-one --output results/n_minus_one/core10
+```
+
+The current 10/20/30-job annual cases are infeasible under these stronger constraints: the intact network already has island supply shortfalls after B11/C11 outages. The full-year baseline audit found 172 failing hours out of 8,736. No contingencies were excluded and no shedding was allowed. See [N-1 formulation, certificates and reproduction](docs/n_minus_one.md).
 
 Run the same exact formulation on the larger nested cases, including full-hour line-limit audits:
 
@@ -75,12 +85,13 @@ To derive coefficients for another case, run `screen --instance PATH --output NE
 - [Scheduling formulation and decisions](docs/formulation.md)
 - [First optimization results](docs/optimization_results.md)
 - [Larger-case benchmarks and flow-limit checks](docs/larger_cases.md)
+- [Preventive N-1 constraints and baseline supply limitations](docs/n_minus_one.md)
 - [Instance index](data/instances/index.csv)
 - [Core 10-job inputs](data/instances/s42_j10_k2_narrow/jobs.csv)
 - [Upstream notice and attribution](THIRD_PARTY_RTS_GMLC_NOTICE.md)
 
 ## Interpretation limits
 
-A feasible reference calendar proves scheduling feasibility, not optimality, zero shedding, or N-1 security. Core cases preserve a connected AC network even if all selected jobs are out; islanding studies are a separate extension. The first optimized calendars both serve load in every modeled hour. Their optimality certificates apply to the representative-hour model, not the full-hour objective. The three-hour approximation materially misestimates absolute maintenance cost in the first run; see the optimization results before using its cost estimates.
+A feasible reference calendar proves scheduling feasibility, not optimality, zero shedding, or N-1 security. Core cases preserve a connected AC network even if all selected jobs are out; the optional N-1 mode also checks islanding caused by an additional failure. The original optimized calendars both serve load in every modeled hour under their planned topologies. Their optimality certificates apply to the representative-hour model, not the full-hour objective. The three-hour approximation materially misestimates absolute maintenance cost in the first run; see the optimization results before using its cost estimates.
 
 This is an educational implementation. The source documentation and the explicit assumptions in `docs/data_design.md` define its scope.

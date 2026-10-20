@@ -16,19 +16,49 @@ from .scheduling import ScheduleModel
 
 
 class ConfigurationModel(ScheduleModel):
+    def build_separable(self, screening):
+        # This formulation needs only calendar constraints from the parent.
+        # Its objective uses joint dispatch costs, never screened single outages.
+        pass
+
     def __init__(self, instance="data/instances/s42_j10_k2_narrow", processed="data/processed",
-                 screening="data/screening/core10", allow_shedding=False):
+                 screening="data/screening/core10", allow_shedding=False, n_minus_one=False):
         started = time.perf_counter()
-        # Calendar constraints are identical in all formulations. The separable
-        # coefficients loaded by the parent are discarded, not used as joint costs.
-        super().__init__(instance, processed, screening, network=False, allow_shedding=allow_shedding)
-        self.model_label, self.network = "network_coupled_configuration", True
+        super().__init__(instance, processed, screening, network=False, allow_shedding=allow_shedding,
+                         n_minus_one=n_minus_one)
+        self.model_label = "preventive_n_minus_1_configuration" if n_minus_one else "network_coupled_configuration"
+        self.network = True
         self.configurations = []
         self.infeasible_configurations = 0
+        self.fixed_week_security_failures = []
+        self.fixed_security_increment_usd = 0.0
+        if n_minus_one:
+            # Outside every job's window there is exactly one possible topology:
+            # the intact network. A failed fixed-hour security LP proves the
+            # entire scheduling problem infeasible, independent of the calendar.
+            for rep in self.d.reps:
+                if int(rep["week"]) in self.week_position:
+                    continue
+                try:
+                    hour = int(rep["hour_index"])
+                    secure = self.dispatch(hour)
+                    self.fixed_security_increment_usd += int(rep["weight_hours"]) * (
+                        secure["objective_usd_per_hour"] - self.baseline_dispatch(hour)["objective_usd_per_hour"])
+                except RuntimeError as exc:
+                    if "infeasible" not in str(exc).lower():
+                        raise
+                    self.fixed_week_security_failures.append({"week": int(rep["week"]),
+                        "hour_index": int(rep["hour_index"]), "reason": str(exc)})
+            if self.fixed_week_security_failures:
+                self.objective[:] = 0
+                self.rows.add([], 1, 1)  # Required fixed-hour secure dispatch does not exist.
+                self.constraint = self.rows.constraint(self.nvars)
+                self.preprocessing_seconds = time.perf_counter() - started
+                return
         for week in self.weeks:
             eligible = [i for i, job in enumerate(self.jobs) if self.active_starts[(i, week)]]
             reps = [r for r in self.reps if int(r["week"]) == week]
-            baseline = sum(int(r["weight_hours"]) * self.dispatch(int(r["hour_index"]))["objective_usd_per_hour"] for r in reps)
+            baseline = sum(int(r["weight_hours"]) * self.baseline_dispatch(int(r["hour_index"]))["objective_usd_per_hour"] for r in reps)
             for bits in itertools.product((0, 1), repeat=len(eligible)):
                 selected = [i for i, bit in zip(eligible, bits) if bit]
                 selected_ids = {self.jobs[i]["job_id"] for i in selected}
@@ -51,14 +81,18 @@ class ConfigurationModel(ScheduleModel):
                                              "branches": branches, "cost_usd": total,
                                              "incremental_usd": total - baseline})
         old_size = self.nvars
-        self.nvars += len(self.configurations)
+        extra = len(self.configurations) + int(n_minus_one)
+        self.nvars += extra
         self.objective = np.zeros(self.nvars)
-        self.lower = np.r_[self.lower, np.zeros(len(self.configurations))]
-        self.upper = np.r_[self.upper, np.ones(len(self.configurations))]
+        self.lower = np.r_[self.lower, np.zeros(extra)]
+        self.upper = np.r_[self.upper, np.ones(extra)]
         # z variables can be continuous: binary starts imply binary weekly activity.
         # A convex combination can match that 0/1 activity vector only if all mass
         # is on its unique identical outage subset.
-        self.integrality = np.r_[self.integrality, np.zeros(len(self.configurations), dtype=np.int32)]
+        self.integrality = np.r_[self.integrality, np.zeros(extra, dtype=np.int32)]
+        if n_minus_one:
+            self.lower[-1] = self.upper[-1] = 1
+            self.objective[-1] = self.fixed_security_increment_usd / self.scale
         for k, config in enumerate(self.configurations):
             self.objective[old_size + k] = config["incremental_usd"] / self.scale
         for week in self.weeks:
@@ -71,20 +105,33 @@ class ConfigurationModel(ScheduleModel):
 
 
 def optimize_configuration(instance="data/instances/s42_j10_k2_narrow", processed="data/processed",
-                           screening="data/screening/core10", output="results/core10_configuration",
-                           time_limit=120, relative_gap=1e-6, allow_shedding=False, full_hours=False, disp=False):
-    path = Path(output)
+                           screening="data/screening/core10", output=None,
+                           time_limit=120, relative_gap=1e-6, allow_shedding=False, full_hours=False, disp=False,
+                           n_minus_one=False):
+    path = Path(output or ("results/n_minus_one/core10" if n_minus_one else "results/core10_configuration"))
     path.mkdir(parents=True, exist_ok=True)
-    model = ConfigurationModel(instance, processed, screening, allow_shedding)
+    model = ConfigurationModel(instance, processed, screening, allow_shedding, n_minus_one)
     write_csv(path / "configuration_costs.csv", [{"week": c["week"], "outage_branches": " ".join(c["branches"]),
-               "cost_usd": c["cost_usd"], "incremental_usd": c["incremental_usd"]} for c in model.configurations])
+               "cost_usd": c["cost_usd"], "incremental_usd": c["incremental_usd"]} for c in model.configurations],
+               ["week", "outage_branches", "cost_usd", "incremental_usd"])
     report, starts = model.solve(time_limit, relative_gap, disp)
     report.update(preprocessing_seconds=model.preprocessing_seconds,
                   feasible_weekly_configurations=len(model.configurations),
                   excluded_electrically_infeasible_configurations=model.infeasible_configurations,
-                  preprocessing_dispatch_lps=len(model.oracle_cache))
+                  fixed_week_security_failures=model.fixed_week_security_failures,
+                  fixed_week_security_increment_usd=None if model.fixed_week_security_failures else model.fixed_security_increment_usd,
+                  configuration_enumeration_skipped=bool(model.fixed_week_security_failures),
+                  preprocessing_dispatch_states_cached=len(model.oracle_cache),
+                  preprocessing_dispatch_lps=(model.d.lp_solves + len(model.baseline_cache)) if n_minus_one else len(model.oracle_cache))
+    if n_minus_one:
+        report["security_policy"] = {"contingencies": "each_additional_in_service_AC_branch",
+            "include_islanding": True, "emergency_redispatch": False,
+            "allow_shedding": False, "ratings": "source_continuous",
+            "objective_baseline": "ordinary_intact_network"}
     write_json(path / "solver.json", report)
     if starts is None:
+        write_json(path / "result.json", {"solver": report, "calendar": None,
+                   "reason": "Fixed weeks cannot satisfy N-1" if model.fixed_week_security_failures else report["message"]})
         return report
     write_csv(path / "calendar.csv", model.calendar_rows(starts))
     evaluated = model.evaluate(starts)

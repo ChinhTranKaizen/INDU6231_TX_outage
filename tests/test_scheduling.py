@@ -3,6 +3,7 @@ import itertools
 import json
 import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 from rts_maintenance.io import digest, read_csv, write_csv, write_json
@@ -56,7 +57,7 @@ class SchedulingTests(unittest.TestCase):
         for rep in model.reps:
             h, t, weight = int(rep["hour_index"]), int(rep["week"]), int(rep["weight_hours"])
             outages = [j["branch_id"] for j in model.jobs if starts[j["job_id"]] <= t < starts[j["job_id"]] + j["duration_weeks"]]
-            value += weight * (model.dispatch(h, outages)["objective_usd_per_hour"] - model.dispatch(h)["objective_usd_per_hour"])
+            value += weight * (model.dispatch(h, outages)["objective_usd_per_hour"] - model.baseline_dispatch(h)["objective_usd_per_hour"])
         return value
 
     def test_direct_and_configuration_optima_equal_exhaustive_enumeration(self):
@@ -88,6 +89,37 @@ class SchedulingTests(unittest.TestCase):
             report, starts = model.solve(time_limit=10)
             self.assertEqual(report["status"], 2)
             self.assertIsNone(starts)
+
+    def test_secure_configuration_matches_feasible_calendar_enumeration(self):
+        from rts_maintenance.configuration import ConfigurationModel
+        from rts_maintenance.security import SecurityDispatch
+
+        class TwoWeekDispatch(SecurityDispatch):
+            def __init__(self, processed):
+                super().__init__(processed)
+                # Isolate integration of the calendar and secure dispatch from
+                # the known annual baseline supply failures in weeks 29/30/33.
+                self.reps = [r for r in self.reps if int(r["week"]) in (1, 6, 7)]
+
+        with tempfile.TemporaryDirectory() as temp:
+            instance, screening = self.toy_instance(Path(temp))
+            with patch("rts_maintenance.security.SecurityDispatch", TwoWeekDispatch):
+                model = ConfigurationModel(instance, screening=screening, n_minus_one=True)
+            costs = []
+            for a, b in itertools.product((6, 7), repeat=2):
+                try:
+                    costs.append(model.evaluate({"a": a, "b": b})["incremental_cost_usd"])
+                except RuntimeError as exc:
+                    if "infeasible" not in str(exc).lower():
+                        raise
+            self.assertTrue(costs)
+            report, starts = model.solve(time_limit=20)
+            self.assertEqual(report["status"], 0)
+            self.assertAlmostEqual(report["incumbent_incremental_usd"], min(costs), places=3)
+            evaluation = model.evaluate(starts)
+            self.assertAlmostEqual(evaluation["incremental_cost_usd"], min(costs), places=3)
+            self.assertGreater(model.fixed_security_increment_usd, 0)
+            self.assertGreater(evaluation["security_audit"]["hour_contingency_checks"], 0)
 
     def test_fixed_core_calendar_matches_independent_dispatch(self):
         from rts_maintenance.scheduling import ScheduleModel
