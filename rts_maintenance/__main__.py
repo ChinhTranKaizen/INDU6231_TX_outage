@@ -40,6 +40,14 @@ def main():
     command = commands.add_parser("experiment-grid", help="Write the 660-cell agreed parameter grid, without running simulations")
     command.add_argument("--config", default="configs/feasibility_study.json")
     command.add_argument("--output", default="data/experiments/grid.csv")
+    command = commands.add_parser("sweep", help="Sample the agreed workloads and classify exact full-hour infeasibility using the universal security certificate")
+    command.add_argument("--config", default="configs/feasibility_study.json")
+    command.add_argument("--processed", default="data/processed")
+    command.add_argument("--output", default="results/feasibility_sweep")
+    command.add_argument("--repetitions", type=int, default=100)
+    command.add_argument("--seed-start", type=int, default=10000)
+    command.add_argument("--pilot", action="store_true")
+    command.add_argument("--plots", action="store_true", help="Requires the optional plotting dependencies")
     command = commands.add_parser("validate", help="Validate a maintenance instance and witness")
     command.add_argument("instance")
     command.add_argument("--processed", default="data/processed")
@@ -104,6 +112,10 @@ def main():
     elif args.command == "experiment-grid":
         from .experiments import experiment_grid
         result = experiment_grid(args.config, args.output)
+    elif args.command == "sweep":
+        from .sweep import run_sweep
+        result = run_sweep(args.config, args.processed, args.output, args.repetitions,
+                           args.seed_start, args.pilot, args.plots)
     elif args.command == "validate":
         result = validate_instance(args.instance, args.processed)
     elif args.command == "audit-security":

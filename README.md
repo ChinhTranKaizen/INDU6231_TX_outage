@@ -16,7 +16,7 @@ The implementation prepares the data and solves a 10-job maintenance calendar wi
 - Direct and exact-configuration network scheduling MILPs, with hard load service by default.
 - Optimal 10-job calendars, solver bounds and full-hour comparisons in `results/`.
 - Optional preventive AC-branch N-1 constraints, with documented B11/C11 contingency exceptions, and preserved historical strict-security results.
-- A daily geometric job generator and a 660-cell feasibility-study design with 90-day seasonal windows; the daily MILP sweep has not yet been executed.
+- A daily geometric job generator and completed 66,000-workload feasibility sweep with 90-day seasonal windows. All cases are infeasible by a validated universal security certificate; full daily scheduling MILPs were not needed or claimed.
 
 The grid and profiles come from RTS-GMLC. Maintenance jobs, durations, windows, crew allocations, and work-access exclusions are synthetic. None are historical outage records. Financial figures are simulated operating costs under the simplified model.
 
@@ -86,7 +86,16 @@ python -m rts_maintenance generate-daily --jobs 10 --mean-days 9 --seasonal-perc
   --output data/experiments/example_s42_n10_m9_x30
 ```
 
-The new daily files are inputs for the revised study and are not compatible with the existing weekly optimizers. They do not imply an optimized or feasible calendar. See [the daily study design](docs/feasibility_study.md).
+The new daily files are not compatible with the existing weekly optimizers. They do not imply an optimized or feasible calendar. See [the daily study design](docs/feasibility_study.md).
+
+Run the completed full-hour feasibility classification sweep and generate its figures:
+
+```bash
+python -m pip install -r requirements-plots.txt
+python -m rts_maintenance sweep --repetitions 100 --plots
+```
+
+The sweep sampled 66,000 workloads (660 cells x 100 repetitions), all infeasible under the unchanged security rules. The runner uses a universal capacity-cut certificate and independently validates it with LPs; it does not claim to solve 66,000 full network MILPs. [Results, heatmaps and reproduction details](docs/feasibility_sweep_results.md).
 
 ## Read these first
 
@@ -98,6 +107,7 @@ The new daily files are inputs for the revised study and are not compatible with
 - [Larger-case benchmarks and flow-limit checks](docs/larger_cases.md)
 - [Preventive N-1 constraints and baseline supply limitations](docs/n_minus_one.md)
 - [Daily geometric feasibility-study design](docs/feasibility_study.md)
+- [Completed 66,000-workload sweep and heatmaps](docs/feasibility_sweep_results.md)
 - [Instance index](data/instances/index.csv)
 - [Core 10-job inputs](data/instances/s42_j10_k2_narrow/jobs.csv)
 - [Upstream notice and attribution](THIRD_PARTY_RTS_GMLC_NOTICE.md)

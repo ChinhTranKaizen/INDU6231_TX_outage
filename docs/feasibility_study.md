@@ -1,6 +1,6 @@
 # Daily geometric maintenance feasibility study
 
-This replaces the original guaranteed-schedulable synthetic workloads for the proposed random feasibility experiment. The legacy weekly examples remain available as benchmarks. The revised generator is implemented, with one example input and the parameter grid committed. A daily network MILP, its runtime pilot, repeated feasibility solves and feasibility-rate plots are subsequent work; they have not been executed or claimed as results here. The remaining full-hour baseline security obstruction described below must also be addressed before a nontrivial full-year security feasibility sweep.
+This replaces the original guaranteed-schedulable synthetic workloads for the proposed random feasibility experiment. The legacy weekly examples remain available as benchmarks. The revised generator is implemented, with one example input and the parameter grid committed. The 66,000-workload full-hour sweep and plots are now complete: every workload is infeasible by a validated universal network-capacity certificate. This classifies the full formulation without constructing or solving full daily scheduling MILPs. See [the completed sweep results and method](feasibility_sweep_results.md). The remaining baseline obstruction must still be addressed before studying nontrivial sensitivity.
 
 ## Agreed factors
 
@@ -46,16 +46,16 @@ python -m rts_maintenance generate-daily --jobs 10 --mean-days 9 \
   --output data/experiments/example_s42_n10_m9_x30
 ```
 
-The daily schema uses `duration_days`, `release_day` and `deadline_day`; it must not be passed to the legacy weekly model or rounded to weeks. The new daily model must also choose and document its electrical check-hour resolution. The existing three weekly representative hours do not certify every daily topology or every actual operating hour.
+The daily schema uses `duration_days`, `release_day` and `deadline_day`; it must not be passed to the legacy weekly model or rounded to weeks. A future daily model that requires full MILP solves must also choose and document its electrical check-hour resolution. The completed certificate-based sweep checks a necessary condition over all 8,736 actual hours. The existing three weekly representative hours do not certify every daily topology or every actual operating hour.
 
 ## Remaining baseline prerequisite
 
 With the approved B11/C11 exceptions, all 156 representative baseline hours pass, but 20 of the 8,736 actual hours still fail under B12-1/B13-2 contingencies. Independent capacity-cut certificates show the local generation plus remaining import capacity is insufficient. The exceptions have not been expanded beyond B11/C11, and no supply or load data have been changed. A full-hour annual feasibility study would remain infeasible across workloads until this issue is explicitly addressed; the coarse representative-hour result does not remove that prerequisite. See [the security note and diagnostics](n_minus_one.md).
 
-## Planned measurement
+## Measurement and completed run
 
-First run a small pilot to select a practical independent repetition count and solve budget. The repetition count is intentionally unset in the configuration until runtime is measured. Record proven feasible, proven infeasible and unresolved outcomes separately. A time-limited feasible incumbent proves feasibility even if operating-cost optimality is unproven; a timeout without an incumbent does not prove infeasibility.
+A 30-workload pilot was followed by 100 independent repetitions per cell, now recorded in the configuration. The full sweep sampled 66,000 workloads and found all infeasible by the reusable network certificate. No full network scheduling MILP solves were needed or claimed. Record proven feasible, proven infeasible and unresolved outcomes separately. A time-limited feasible incumbent proves feasibility even if operating-cost optimality is unproven; a timeout without an incumbent does not prove infeasibility.
 
 If all samples are resolved, report feasible count divided by repetitions, with a binomial confidence interval. If some are unresolved, report their count and the feasibility bounds [feasible/R, (feasible+unresolved)/R] rather than silently treating them as infeasible or removing them from the denominator. Separate direct window/crew infeasibility from electrical/security infeasibility when diagnostics support that distinction.
 
-The intended visualization is one feasibility heatmap for each seasonal probability, with n and mean duration on the axes. No independent-standard-deviation panels remain.
+The completed figures show one feasibility heatmap for each seasonal probability, with n and mean duration on the axes, plus a separately labelled window-infeasibility diagnostic. No independent-standard-deviation panels remain. See [the sweep report](feasibility_sweep_results.md).

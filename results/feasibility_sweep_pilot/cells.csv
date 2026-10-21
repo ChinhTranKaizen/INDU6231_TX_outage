@@ -1,0 +1,4 @@
+n_jobs,mean_duration_days,seasonal_percent,repetitions,feasible,infeasible,unresolved,feasibility_rate,feasibility_lower_bound,feasibility_upper_bound,network_cut_certified_infeasible,window_infeasible,window_infeasibility_rate,theoretical_window_infeasibility_rate,sample_mean_duration_days,sample_max_duration_days,realized_seasonal_fraction,window_failure_mask_by_repetition,sampled_jobs_stream_sha256
+1,1,15,10,0,10,0,0.0,0.0,0.0,10,0,0.0,0.0,1.0,1,0.1,0000000000,9686846284ed697267c708c542022d2235ee71cd3d64fc6297b386b03cfb0b11
+10,15,30,10,0,10,0,0.0,0.0,0.0,10,1,0.1,0.006015236214197861,16.15,104,0.3,1000000000,39a40ab79a219f94023d2458c2f8bcedcf0470b0d79f20587f8d1c9b2cd772fd
+20,30,45,10,0,10,0,0.0,0.0,0.0,10,7,0.7,0.34974507864304716,30.61,212,0.475,1100111101,444032bbe584f4aab9514bdc2ac1f5d8815a4d812a65b1bba5dd4b1881397418

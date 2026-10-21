@@ -1,0 +1,83 @@
+{
+  "boundary_branches": [
+    {
+      "branch_id": "B12-1",
+      "rating_mw": 175.0
+    },
+    {
+      "branch_id": "B13-2",
+      "rating_mw": 175.0
+    }
+  ],
+  "boundary_maintenance_patterns": [
+    {
+      "limiting_additional_contingency": "B12-1",
+      "maintained_boundary_branches": [],
+      "worst_case_import_capacity_mw": 175.0
+    },
+    {
+      "limiting_additional_contingency": "B12-1",
+      "maintained_boundary_branches": [
+        "B13-2"
+      ],
+      "worst_case_import_capacity_mw": 0
+    },
+    {
+      "limiting_additional_contingency": "B13-2",
+      "maintained_boundary_branches": [
+        "B12-1"
+      ],
+      "worst_case_import_capacity_mw": 0
+    },
+    {
+      "limiting_additional_contingency": null,
+      "maintained_boundary_branches": [
+        "B12-1",
+        "B13-2"
+      ],
+      "worst_case_import_capacity_mw": 0
+    }
+  ],
+  "bus_subset": [
+    "207",
+    "208"
+  ],
+  "contingency_exceptions": [
+    "B11",
+    "C11"
+  ],
+  "horizon_days": 364,
+  "independent_preventive_dispatch_infeasible": true,
+  "infeasible_hour_indices": [
+    4790,
+    4791,
+    4792,
+    4814,
+    4815,
+    4816,
+    4837,
+    4838,
+    4839,
+    4840,
+    4841,
+    4935,
+    4936,
+    4983,
+    5005,
+    5006,
+    5102,
+    5103,
+    5703,
+    5727
+  ],
+  "maximum_hvdc_import_mw": 0,
+  "maximum_secure_import_capacity_over_all_patterns_mw": 175.0,
+  "proves_all_maintenance_calendars_infeasible": true,
+  "relaxed_supply_lp_status": 2,
+  "scope": "necessary_full_hour_security_condition_independent_of_job_draws",
+  "witness_available_local_generation_mw": 110.0,
+  "witness_day": 202,
+  "witness_demand_mw": 296.0,
+  "witness_hour_index": 4839,
+  "witness_shortfall_mw": 11.0
+}

@@ -16,6 +16,6 @@
   "synthetic_pair_conflicts": false,
   "contingency_exceptions": ["B11", "C11"],
   "truncate_or_resample_durations": false,
-  "repetitions_per_cell": null,
-  "status": "daily_inputs_ready_full_hour_sweep_blocked_by_remaining_baseline_failures"
+  "repetitions_per_cell": 100,
+  "status": "full_hour_sweep_completed_all_workloads_certified_infeasible"
 }
