@@ -1,0 +1,78 @@
+{
+  "artifact_comparisons": [
+    {
+      "byte_identical_to_published": true,
+      "path": "results/feasibility_sweep/cells.csv",
+      "published_git_blob_sha": "65ae9c1e51d80b72d64f89a98395fa739104b6fd",
+      "reproduced_git_blob_sha": "65ae9c1e51d80b72d64f89a98395fa739104b6fd",
+      "sha256": "c20c6f0248ad87a69444e80c0f04cc16813f4db76256e5106817a947e51a2574"
+    },
+    {
+      "byte_identical_to_published": true,
+      "path": "results/feasibility_sweep/security_certificate.json",
+      "published_git_blob_sha": "7d93c5d53b67ba2a33b1328bb07a68f09a5f1567",
+      "reproduced_git_blob_sha": "7d93c5d53b67ba2a33b1328bb07a68f09a5f1567",
+      "sha256": "2032c2c00906ea42e49b039c9a47c36ee90ee1a490be6ccdf0be04ec78b0170e"
+    },
+    {
+      "byte_identical_to_published": true,
+      "path": "results/feasibility_sweep/feasibility_heatmaps.png",
+      "published_git_blob_sha": "7de7f0db51b1a3d43e5e3ee6d10abc9d7c0bdee6",
+      "reproduced_git_blob_sha": "7de7f0db51b1a3d43e5e3ee6d10abc9d7c0bdee6",
+      "sha256": "1d11e8ea7b5b112c6d7fc48360cf6a29cfdb8305e13d5f97bcaa08be89c0311c"
+    },
+    {
+      "byte_identical_to_published": true,
+      "path": "results/feasibility_sweep/feasibility_heatmaps.svg",
+      "published_git_blob_sha": "6430fecf28df3cf14fa579205390a9d450557a1d",
+      "reproduced_git_blob_sha": "6430fecf28df3cf14fa579205390a9d450557a1d",
+      "sha256": "0e8fb6adc83a9ba5f8d78ba5ce9b029de31191e70fee112de4866cadf296d9ef"
+    },
+    {
+      "byte_identical_to_published": true,
+      "path": "results/feasibility_sweep/window_infeasibility_heatmaps.png",
+      "published_git_blob_sha": "c29bab9533b45998a1422b8258959be4072ba257",
+      "reproduced_git_blob_sha": "c29bab9533b45998a1422b8258959be4072ba257",
+      "sha256": "f5d8f789ab939e28a98257f31592186fe228259bec13083d4979fdfc7ab8b2cf"
+    },
+    {
+      "byte_identical_to_published": false,
+      "path": "results/feasibility_sweep/window_infeasibility_heatmaps.svg",
+      "published_git_blob_sha": "2bfc0dc811b5e32c08bf03bfe2cde4bb11609321",
+      "reproduced_git_blob_sha": "f35366a94b4a06b13f71fb919547d34d2c5a01a8",
+      "sha256": "d0a48284ff97397a7b5e876bae992b6a8eba785a50e5810201b35aa8d96f6538"
+    }
+  ],
+  "baseline_failed_hour_indices_match_published_and_capacity_cut": true,
+  "baseline_full_hour_counts": {
+    "feasible": 8716,
+    "hours_checked": 8736,
+    "infeasible": 20,
+    "lp_solves": 8754
+  },
+  "baseline_representative_counts": {
+    "feasible": 156,
+    "infeasible": 0
+  },
+  "environment": {
+    "matplotlib": "3.10.8",
+    "numpy": "2.3.5",
+    "python": "3.12.14",
+    "scipy": "1.17.0"
+  },
+  "model_or_sampling_changes": false,
+  "published_window_svg_xml_error": "unclosed token: line 2459, column 5",
+  "regenerated_svgs_valid_xml": true,
+  "repository_commit_reproduced": "a36bfd2933c99f4d5b6cdc308514bd63a87316a5",
+  "reproduction_date": "2026-10-21",
+  "source_files_checksum_verified": 14,
+  "sweep_summary_differing_fields": [
+    "elapsed_seconds"
+  ],
+  "tests": {
+    "errors": 0,
+    "failures": 0,
+    "run": 35,
+    "skipped": 0
+  }
+}
