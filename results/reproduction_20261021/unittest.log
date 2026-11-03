@@ -1,0 +1,42 @@
+test_ac_dc_limits_and_open_branch_zero_flow_are_audited (test_data.IntegrationTests.test_ac_dc_limits_and_open_branch_zero_flow_are_audited) ... ok
+test_dispatch_cannot_create_energy_without_generation (test_data.IntegrationTests.test_dispatch_cannot_create_energy_without_generation) ... ok
+test_every_suite_witness_is_valid (test_data.IntegrationTests.test_every_suite_witness_is_valid) ... ok
+test_multiweek_start_cost_uses_every_occupied_week (test_data.IntegrationTests.test_multiweek_start_cost_uses_every_occupied_week) ... ok
+test_opl_export_preserves_dimensions_and_hour_vectors (test_data.IntegrationTests.test_opl_export_preserves_dimensions_and_hour_vectors) ... ok
+test_paired_cases_hold_jobs_and_durations_constant (test_data.IntegrationTests.test_paired_cases_hold_jobs_and_durations_constant) ... ok
+test_reproducibility_and_corruption_detection (test_data.IntegrationTests.test_reproducibility_and_corruption_detection) ... ok
+test_source_load_conservation_and_capacity_bounds (test_data.IntegrationTests.test_source_load_conservation_and_capacity_bounds) ... ok
+test_bad_heat_curve_rejected (test_data.MathematicalContractTests.test_bad_heat_curve_rejected) ... ok
+test_big_m_comes_from_fixed_network_path (test_data.MathematicalContractTests.test_big_m_comes_from_fixed_network_path) ... ok
+test_calendar_checks_windows_crews_and_conflicts (test_data.MathematicalContractTests.test_calendar_checks_windows_crews_and_conflicts) ... ok
+test_cut_sets_are_detected (test_data.MathematicalContractTests.test_cut_sets_are_detected) ... ok
+test_heat_rate_integrates_output_segments (test_data.MathematicalContractTests.test_heat_rate_integrates_output_segments) ... ok
+test_hour_ending_period_maps_to_hour_start (test_data.MathematicalContractTests.test_hour_ending_period_maps_to_hour_start) ... ok
+test_representative_weights_and_extremes (test_data.MathematicalContractTests.test_representative_weights_and_extremes) ... ok
+test_tied_net_loads_still_have_three_positive_weights (test_data.MathematicalContractTests.test_tied_net_loads_still_have_three_positive_weights) ... ok
+test_daily_artifact_is_deterministic_and_reports_its_units (test_experiments.ExperimentTests.test_daily_artifact_is_deterministic_and_reports_its_units) ... ok
+test_geometric_distribution_edge_cases_and_mean (test_experiments.ExperimentTests.test_geometric_distribution_edge_cases_and_mean) ... ok
+test_grid_has_660_cells_and_no_sd_factor (test_experiments.ExperimentTests.test_grid_has_660_cells_and_no_sd_factor) ... ok
+test_individual_90_day_windows_and_no_duration_resampling (test_experiments.ExperimentTests.test_individual_90_day_windows_and_no_duration_resampling) ... ok
+test_job_count_prefixes_and_common_parameter_draws (test_experiments.ExperimentTests.test_job_count_prefixes_and_common_parameter_draws) ... ok
+test_direct_and_configuration_optima_equal_exhaustive_enumeration (test_scheduling.SchedulingTests.test_direct_and_configuration_optima_equal_exhaustive_enumeration) ... ok
+test_fixed_core_calendar_matches_independent_dispatch (test_scheduling.SchedulingTests.test_fixed_core_calendar_matches_independent_dispatch) ... ok
+test_hard_service_is_infeasible_when_all_generation_is_removed (test_scheduling.SchedulingTests.test_hard_service_is_infeasible_when_all_generation_is_removed) ... ok
+test_secure_configuration_matches_feasible_calendar_enumeration (test_scheduling.SchedulingTests.test_secure_configuration_matches_feasible_calendar_enumeration) ... ok
+test_exception_changes_contingency_scope_but_keeps_planned_outage_physics (test_security.SecurityTests.test_exception_changes_contingency_scope_but_keeps_planned_outage_physics) ... ok
+test_fixed_week_security_failure_proves_calendar_infeasibility (test_security.SecurityTests.test_fixed_week_security_failure_proves_calendar_infeasibility) ... ok
+test_lodfs_recomputed_after_planned_outage_and_existing_islands (test_security.SecurityTests.test_lodfs_recomputed_after_planned_outage_and_existing_islands) ... ok
+test_named_exceptions_resolve_peak_baseline_failure (test_security.SecurityTests.test_named_exceptions_resolve_peak_baseline_failure) ... ok
+test_preventive_optimum_and_independent_all_contingency_replay (test_security.SecurityTests.test_preventive_optimum_and_independent_all_contingency_replay) ... ok
+test_rts_contingency_flows_match_independent_dc_equations (test_security.SecurityTests.test_rts_contingency_flows_match_independent_dc_equations) ... ok
+test_unsupplied_island_is_infeasible_and_has_capacity_certificate (test_security.SecurityTests.test_unsupplied_island_is_infeasible_and_has_capacity_certificate) ... ok
+test_cut_bound_covers_every_boundary_maintenance_pattern (test_sweep.SweepTests.test_cut_bound_covers_every_boundary_maintenance_pattern) ... ok
+test_cut_is_not_claimed_when_its_contingencies_are_excluded (test_sweep.SweepTests.test_cut_is_not_claimed_when_its_contingencies_are_excluded) ... ok
+test_pilot_has_real_draws_reproducible_hashes_and_no_false_milp_claim (test_sweep.SweepTests.test_pilot_has_real_draws_reproducible_hashes_and_no_false_milp_claim) ... Sweep: 3/3 cells, 6 sampled workloads
+Sweep: 3/3 cells, 6 sampled workloads
+ok
+
+----------------------------------------------------------------------
+Ran 35 tests in 5.501s
+
+OK

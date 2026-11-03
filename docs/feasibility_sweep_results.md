@@ -1,5 +1,7 @@
 # Full-hour feasibility sweep results
 
+An independent [21 October 2026 reproduction](feasibility_sweep_reproduction_20261021.md) matched all 660 cell results, the certificate and both PNG heatmaps exactly, passed all 35 tests, and re-audited all 8,736 baseline hours. It also repaired a truncated diagnostic SVG.
+
 The sweep sampled **100 workloads for each of 660 parameter cells: 66,000 workloads and 693,000 job records**. Every workload is proven infeasible under the agreed annual, zero-shedding N-1 constraints with only B11/C11 excluded. There are no unresolved classifications.
 
 | Setting | Run value |
