@@ -1,119 +1,49 @@
 # Transmission maintenance scheduling on RTS-GMLC
 
-This INDU 6231 project studies when pricing transmission outages individually gives a different maintenance schedule from accounting for simultaneous outages in a DC dispatch model.
+INDU 6231 project. Does pricing each transmission outage on its own give a different maintenance calendar from a model that prices simultaneous outages in a DC dispatch? The study uses the RTS-GMLC 73-bus system (120 AC branches, 158 generators, 8,736 hours of 2020) with synthetic maintenance jobs. All dollar figures are simulated operating costs under the simplified model, not historical outages.
 
-The implementation prepares the data and solves a 10-job maintenance calendar with SciPy/HiGHS. It compares individual-outage costing with a network-coupled MILP, verifies an exact weekly-configuration reformulation, and evaluates both calendars on all 8,736 modeled hours. A greedy scheduling heuristic remains a possible extension.
+## Findings
 
-## What is ready
+| Question | Result | Detail |
+|---|---|---|
+| Does network coupling change the calendar? | Yes. The network-aware calendar costs $7,762 less over the full year for 10 jobs, $23,518 less for 20 and $34,151 less for 30. Every calendar serves all load. | [results.md](docs/results.md) |
+| Is the exact weekly-configuration MILP faster? | For 10 jobs it solves in 0.01 s plus 7 s of pricing, against 109 s for the direct big-M MILP, with the same optimum. | [formulation.md](docs/formulation.md) |
+| Does a three-hour-per-week model price cost well? | No. It predicts a negative increment where the full-hour replay finds a positive one. The relative ranking holds. | [results.md](docs/results.md) |
+| Can the schedule meet preventive N-1? | Only with four exceptions (B11, C11, B12-1, B13-2). Strict N-1 fails 172 baseline hours before any maintenance, when B11 or C11 trips and islands bus 207 or 307. With the exceptions, the 10-job secure calendar passes all 8,736 hours, at $30.0M of security dispatch. | [n_minus_one.md](docs/n_minus_one.md) |
+| How often does a random daily workload admit a feasible calendar? | 0 of 66,000 under the B11/C11 policy, proven by a capacity cut at buses 207/208. The current policy removes that proof and needs a daily network MILP the repo lacks. | [feasibility_sweep.md](docs/feasibility_sweep.md) |
 
-- A checksum-verified snapshot of the public RTS-GMLC sources at revision `3ece0d3725c844056132393ee252b3083dd4eab4`.
-- Normalized inputs for 73 buses, 120 AC branches, 158 generator records, and one simplified HVDC transfer.
-- Actual day-ahead hourly demand and available generation profiles, with documented dispatch simplifications.
-- 36 synthetic maintenance instances: seeds 42/43/44, 10/20/30 jobs, 1/2 crews per area, and narrow/wide windows.
-- A feasible maintenance calendar and valid path-based big-M bounds for every instance.
-- A fixed-outage DC dispatch LP for checking inputs and deriving individual-outage costs.
-- Screened costs and an OPL `.dat` export for `s42_j10_k2_narrow`.
-- Direct and exact-configuration network scheduling MILPs, with hard load service by default.
-- Optimal 10-job calendars, solver bounds and full-hour comparisons in `results/`.
-- Optional preventive AC-branch N-1 constraints, with documented B11/C11 contingency exceptions, and preserved historical strict-security results.
-- A daily geometric job generator and completed 66,000-workload feasibility sweep with 90-day seasonal windows. All cases are infeasible by a validated universal security certificate; full daily scheduling MILPs were not needed or claimed.
+## Run
 
-The grid and profiles come from RTS-GMLC. Maintenance jobs, durations, windows, crew allocations, and work-access exclusions are synthetic. None are historical outage records. Financial figures are simulated operating costs under the simplified model.
-
-## Run from the repository root
-
-Use Python 3.11 or newer. The validated environment used Python 3.12 and the package versions in `requirements.txt`.
+Python 3.11+.
 
 ```bash
-python -m venv .venv
-# Activate .venv using the command appropriate for your shell.
-python -m pip install -r requirements.txt
-python -m rts_maintenance fetch
-python -m rts_maintenance prepare
-python -m rts_maintenance suite
-python -m rts_maintenance smoke
-python -m rts_maintenance screen
-python -m rts_maintenance export-opl
-python -m unittest discover -s tests -v
+python -m venv .venv && . .venv/bin/activate
+pip install -r requirements.txt
+python -m rts_maintenance fetch        # pinned, hash-checked RTS-GMLC files -> data/raw
+python -m rts_maintenance prepare      # network + hourly arrays -> data/processed
+python -m rts_maintenance suite        # 36 synthetic weekly instances -> data/instances
+python -m rts_maintenance screen       # single-outage costs for the core case
+python -m unittest discover -s tests
+
+python -m rts_maintenance optimize --full-hours                      # direct vs separable, 10 jobs (~2 min)
+python -m rts_maintenance optimize-configurations --full-hours       # exact configuration MILP
+python -m rts_maintenance benchmark-sizes --jobs 20 30               # 20/30 jobs
+python -m rts_maintenance audit-security --full-hours                # N-1 baseline, current policy
+python -m rts_maintenance optimize-configurations --n-minus-one --full-hours
+python -m rts_maintenance sweep --plots                                 # B11/C11 config; needs requirements-plots.txt
 ```
 
-Solve the core case (the direct MILP took about 109 seconds in the recorded run):
+`python -m rts_maintenance --help` lists the rest (`validate`, `smoke`, `export-opl`, `generate-daily`, `experiment-grid`). Git tracks only the core instance `data/instances/s42_j10_k2_narrow/` and the summary results in `results/`. The commands above regenerate everything else. CI (`.github/workflows/data-validation.yml`) runs the full pipeline and the tests.
 
-```bash
-python -m rts_maintenance optimize --time-limit 120 --full-hours
-```
+## Layout
 
-The exactly equivalent weekly-configuration reformulation was much faster for this small case:
+| Path | Contents |
+|---|---|
+| `rts_maintenance/` | `source`/`prepare` (data), `synthesize`/`experiments` (instances), `power` (DC dispatch LP), `security` (N-1), `scheduling` (direct MILP), `configuration` (configuration MILP), `benchmarks`, `sweep`, `opl` |
+| `configs/` | Source lock, sweep configs (current and B11/C11) |
+| `results/` | `core10*`, `core20_configuration`, `core30_configuration` (no N-1); `n_minus_one` (strict), `n_minus_one_exceptions` (B11/C11), `n_minus_one_pocket_exceptions` (current); `feasibility_sweep` |
+| `docs/` | [data](docs/data.md), [formulation](docs/formulation.md), [results](docs/results.md), [N-1](docs/n_minus_one.md), [sweep](docs/feasibility_sweep.md) |
 
-```bash
-python -m rts_maintenance optimize-configurations --time-limit 120 --full-hours
-```
+## Limits
 
-The direct comparison command requires preceding screening; the configuration formulation only requires prepared data and an instance. They prohibit load shedding unless `--allow-shedding` is explicitly set. The default time limit applies to each MILP solve, not preprocessing or full-hour validation. The OPL export remains data only; no CPLEX `.mod` is implemented.
-
-Add preventive security with the documented B11/C11 contingency exceptions:
-
-```bash
-python -m rts_maintenance audit-security
-python -m rts_maintenance optimize-configurations --n-minus-one
-```
-
-B11 and C11 are excluded only as additional contingencies; they retain their normal operating limits and planned-outage feasibility requirements. The original strict set, reproduced with `--strict-contingencies`, failed in 172 actual baseline hours. The restricted set passes all 156 representative baseline hours, but 20 actual hours still fail under other contingencies. New audits and diagnostics are stored in `results/n_minus_one_exceptions/`, separately from that history. See [the exception rationale and security formulation](docs/n_minus_one.md).
-
-Run the same exact formulation on the larger nested cases, including full-hour line-limit audits:
-
-```bash
-python -m rts_maintenance benchmark-sizes --jobs 20 30 --time-limit 120
-```
-
-This command prepares missing screening coefficients, solves both calendar methods, and replays their schedules on every modeled hour. The 20-job coefficients can be filtered exactly from the verified unchanged 30-job prefix. The MILP time limit does not include the joint-dispatch preprocessing or replay.
-
-`fetch` requires internet access. Later commands use local source files. Source files and processed hourly arrays are regenerated rather than committed. Generated maintenance instances and core screening results are included for inspection.
-
-To validate an instance:
-
-```bash
-python -m rts_maintenance validate data/instances/s42_j10_k2_narrow
-```
-
-To derive coefficients for another case, run `screen --instance PATH --output NEW_SCREENING_PATH`. To export it, supply the same instance and screening paths to `export-opl`.
-
-Generate a daily random workload and the agreed study grid:
-
-```bash
-python -m rts_maintenance experiment-grid
-python -m rts_maintenance generate-daily --jobs 10 --mean-days 9 --seasonal-percent 30 \
-  --output data/experiments/example_s42_n10_m9_x30
-```
-
-The new daily files are not compatible with the existing weekly optimizers. They do not imply an optimized or feasible calendar. See [the daily study design](docs/feasibility_study.md).
-
-Run the completed full-hour feasibility classification sweep and generate its figures:
-
-```bash
-python -m pip install -r requirements-plots.txt
-python -m rts_maintenance sweep --repetitions 100 --plots
-```
-
-The sweep sampled 66,000 workloads (660 cells x 100 repetitions), all infeasible under the unchanged security rules. The runner uses a universal capacity-cut certificate and independently validates it with LPs; it does not claim to solve 66,000 full network MILPs. [Results, heatmaps and reproduction details](docs/feasibility_sweep_results.md).
-
-## Read these first
-
-- [Data design and assumptions](docs/data_design.md)
-- [Data dictionary and model mapping](docs/data_dictionary.md)
-- [Validation results](docs/validation_results.md)
-- [Scheduling formulation and decisions](docs/formulation.md)
-- [First optimization results](docs/optimization_results.md)
-- [Larger-case benchmarks and flow-limit checks](docs/larger_cases.md)
-- [Preventive N-1 constraints and baseline supply limitations](docs/n_minus_one.md)
-- [Daily geometric feasibility-study design](docs/feasibility_study.md)
-- [Completed 66,000-workload sweep and heatmaps](docs/feasibility_sweep_results.md)
-- [Instance index](data/instances/index.csv)
-- [Core 10-job inputs](data/instances/s42_j10_k2_narrow/jobs.csv)
-- [Upstream notice and attribution](THIRD_PARTY_RTS_GMLC_NOTICE.md)
-
-## Interpretation limits
-
-A feasible reference calendar proves scheduling feasibility, not optimality, zero shedding, or N-1 security. Core cases preserve a connected AC network even if all selected jobs are out; the optional N-1 mode also checks islanding caused by an additional failure. The original optimized calendars both serve load in every modeled hour under their planned topologies. Their optimality certificates apply to the representative-hour model, not the full-hour objective. The three-hour approximation materially misestimates absolute maintenance cost in the first run; see the optimization results before using its cost estimates.
-
-This is an educational implementation. The source documentation and the explicit assumptions in `docs/data_design.md` define its scope.
+Lossless DC flow, continuous ratings, linear costs, no commitment, storage or reserves, and three representative hours per week inside the optimizers. Solvers prove optimality on representative hours only. Full-hour replays prove feasibility and realized cost. The OPL export holds data only, and no CPLEX `.mod` exists. Upstream attribution is in `THIRD_PARTY_RTS_GMLC_NOTICE.md`.

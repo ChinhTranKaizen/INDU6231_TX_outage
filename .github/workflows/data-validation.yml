@@ -20,7 +20,7 @@ jobs:
       - run: python -m rts_maintenance export-opl
       - run: python -m rts_maintenance experiment-grid
       - run: python -m rts_maintenance generate-daily --output data/experiments/ci_daily
-      - run: python -m rts_maintenance sweep --pilot --repetitions 2 --output results/ci_sweep
+      - run: python -m rts_maintenance sweep --config configs/feasibility_study_b11_c11.json --pilot --repetitions 2 --output results/ci_sweep
       - run: python -m rts_maintenance optimize-configurations --time-limit 30
       - run: python -m rts_maintenance optimize-configurations --n-minus-one --output results/ci_n_minus_one --time-limit 30
       - run: python -m unittest discover -s tests -v

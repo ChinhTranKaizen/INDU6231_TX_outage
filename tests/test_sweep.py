@@ -9,6 +9,8 @@ import numpy as np
 from rts_maintenance.io import read_csv
 from rts_maintenance.sweep import capacity_cut_certificate, run_sweep
 
+HISTORICAL_CONFIG = "configs/feasibility_study_b11_c11.json"
+
 
 class SweepTests(unittest.TestCase):
     def network(self, exceptions=()):
@@ -36,8 +38,8 @@ class SweepTests(unittest.TestCase):
     def test_pilot_has_real_draws_reproducible_hashes_and_no_false_milp_claim(self):
         with tempfile.TemporaryDirectory() as temp:
             a, b = Path(temp) / "a", Path(temp) / "b"
-            first = run_sweep(output=a, repetitions=2, pilot=True)
-            second = run_sweep(output=b, repetitions=2, pilot=True)
+            first = run_sweep(HISTORICAL_CONFIG, output=a, repetitions=2, pilot=True)
+            second = run_sweep(HISTORICAL_CONFIG, output=b, repetitions=2, pilot=True)
             self.assertEqual(first["sampled_workloads"], 6)
             self.assertEqual(first["infeasible"], 6)
             self.assertEqual(first["unresolved"], 0)
@@ -46,6 +48,14 @@ class SweepTests(unittest.TestCase):
             for row in read_csv(a / "cells.csv"):
                 self.assertEqual(len(row["window_failure_mask_by_repetition"]), 2)
                 self.assertEqual(len(row["sampled_jobs_stream_sha256"]), 64)
+
+    @unittest.skipUnless(Path("data/processed/manifest.json").is_file(), "Run fetch and prepare")
+    def test_pocket_exceptions_remove_the_universal_certificate(self):
+        # With B12-1/B13-2 excepted, the cut no longer proves infeasibility, and
+        # the runner must refuse rather than report unsupported classifications.
+        with tempfile.TemporaryDirectory() as temp:
+            with self.assertRaisesRegex(RuntimeError, "certificate unavailable"):
+                run_sweep(output=Path(temp) / "s", repetitions=1, pilot=True)
 
 
 if __name__ == "__main__":

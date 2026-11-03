@@ -1,9 +1,0 @@
-{
-  "connected_fixed_network": true,
-  "electrical_feasibility": "not_asserted",
-  "instance_id": "s43_j30_k1_narrow",
-  "jobs": 30,
-  "scheduling_feasibility": "verified",
-  "start_binaries": 138,
-  "valid": true
-}

@@ -16,7 +16,7 @@ from scipy.stats import beta
 
 from .experiments import sample_jobs
 from .io import digest, read_csv, write_csv, write_json
-from .security import SecurityDispatch
+from .security import SecurityDispatch, exception_reasons
 
 
 def capacity_cut_certificate(dispatch, bus_ids=("207", "208"), horizon_days=364):
@@ -68,6 +68,7 @@ def capacity_cut_certificate(dispatch, bus_ids=("207", "208"), horizon_days=364)
     return {"proves_all_maintenance_calendars_infeasible": proven,
         "bus_subset": list(bus_ids), "horizon_days": horizon_days,
         "contingency_exceptions": sorted(dispatch.contingency_exceptions),
+        "contingency_exception_reasons": exception_reasons(dispatch.contingency_exceptions),
         "boundary_branches": [{"branch_id": b["branch_id"], "rating_mw": float(b["rating_mw"])} for b in boundary],
         "maximum_hvdc_import_mw": hvdc, "boundary_maintenance_patterns": patterns,
         "maximum_secure_import_capacity_over_all_patterns_mw": secure_import_bound,
@@ -182,7 +183,6 @@ def plot_sweep(output="results/feasibility_sweep"):
     rows = read_csv(path / "cells.csv")
     summary = json.loads((path / "summary.json").read_text())
     settings = summary["study_definition"]
-    matplotlib.rcParams["svg.hashsalt"] = "rts-feasibility-sweep"
     n_values = sorted({int(r["n_jobs"]) for r in rows})
     means = sorted({int(r["mean_duration_days"]) for r in rows})
     fractions = sorted({int(r["seasonal_percent"]) for r in rows})
@@ -213,9 +213,6 @@ def plot_sweep(output="results/feasibility_sweep"):
         fig.colorbar(image, ax=axes, label="Percent", shrink=0.83, pad=0.025)
         fig.suptitle(title, fontsize=15, fontweight="bold")
         fig.supxlabel(f"{summary['repetitions_per_cell']} workloads/cell · {settings['seasonal_window_days']}-day seasonal windows · "
-                      f"{settings['horizon_days']}-day horizon · only B11/C11 excluded", fontsize=10)
+                      f"{settings['horizon_days']}-day horizon · only {'/'.join(settings['contingency_exceptions'])} excluded", fontsize=10)
         fig.savefig(path / f"{name}.png", dpi=160, facecolor="white")
-        fig.savefig(path / f"{name}.svg", metadata={"Date": None}, facecolor="white")
-        svg_path = path / f"{name}.svg"
-        svg_path.write_text("\n".join(line.rstrip() for line in svg_path.read_text().splitlines()) + "\n")
         plt.close(fig)

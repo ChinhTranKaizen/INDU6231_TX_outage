@@ -63,15 +63,17 @@ def angle_bounds(branches, job_branches, nn):
 class ScheduleModel:
     def __init__(self, instance="data/instances/s42_j10_k2_narrow", processed="data/processed",
                  screening="data/screening/core10", network=True, allow_shedding=False,
-                 n_minus_one=False, strict_contingencies=False):
+                 n_minus_one=False, strict_contingencies=False, contingency_exceptions=None):
         if n_minus_one and (network or allow_shedding):
             raise ValueError("N-1 requires the configuration formulation and zero shedding")
         validate_instance(instance, processed)
         self.instance, self.processed = Path(instance), Path(processed)
         self.n_minus_one = n_minus_one
         if n_minus_one:
-            from .security import SecurityDispatch
-            self.d = SecurityDispatch(processed, contingency_exceptions=()) if strict_contingencies else SecurityDispatch(processed)
+            from .security import SecurityDispatch, resolve_exceptions
+            exceptions = resolve_exceptions(strict_contingencies, contingency_exceptions)
+            self.d = (SecurityDispatch(processed) if exceptions is None
+                      else SecurityDispatch(processed, contingency_exceptions=exceptions))
         else:
             self.d = Dispatch(processed)
         self.jobs = read_csv(self.instance / "jobs.csv")

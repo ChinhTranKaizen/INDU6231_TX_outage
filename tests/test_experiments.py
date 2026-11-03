@@ -66,7 +66,7 @@ class ExperimentTests(unittest.TestCase):
             self.assertEqual(digest(a / "instance.json"), digest(b / "instance.json"))
             self.assertEqual(first["schema_version"], "daily_geometric_v1")
             self.assertEqual(first["network_feasibility"], "not_solved")
-            self.assertEqual(first["contingency_exceptions"], ["B11", "C11"])
+            self.assertEqual(first["contingency_exceptions"], ["B11", "C11", "B12-1", "B13-2"])
             from rts_maintenance.synthesize import validate_instance
             with self.assertRaisesRegex(ValueError, "daily scheduling model"):
                 validate_instance(a)
