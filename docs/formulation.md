@@ -60,7 +60,7 @@ Crews are identical within each area. For the constant crew capacities used here
 
 At each bus, generation plus incoming AC/DC flows minus outgoing AC/DC flows equals demand:
 
-$$\sum_{g\in G_n}G_{gh}+\sum_{\ell:r(\ell)=n}f_{\ell h}-\sum_{\ell:o(\ell)=n}f_{\ell h}+\operatorname{DCnet}_{nh}=D_{nh}\qquad\forall n,h.$$
+$$\sum_{g\in G_n}G_{gh}+\sum_{\ell:r(\ell)=n}f_{\ell h}-\sum_{\ell:o(\ell)=n}f_{\ell h}+\mathrm{DCnet}_{nh}=D_{nh}\qquad\forall n,h.$$
 
 Each generator respects its hourly available output:
 
