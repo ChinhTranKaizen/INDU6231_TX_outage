@@ -55,7 +55,9 @@ def main():
     command.add_argument("--processed", default="data/processed")
     command.add_argument("--output", default="reports/dispatch_smoke.json")
     command = commands.add_parser("audit-security", help="Audit intact-network preventive AC-branch N-1 feasibility")
-    command.add_argument("--strict-contingencies", action="store_true", help="Include B11 and C11 instead of the documented exceptions")
+    command.add_argument("--strict-contingencies", action="store_true", help="Include B11, C11, B12-1 and B13-2 instead of excepting them")
+    command.add_argument("--contingency-exceptions", nargs="*", metavar="BRANCH",
+                         help="Replace the default exception list, e.g. B11 C11 to reproduce the earlier policy (requires --output)")
     command.add_argument("--processed", default="data/processed")
     command.add_argument("--output")
     command.add_argument("--full-hours", action="store_true")
@@ -85,7 +87,9 @@ def main():
     command.add_argument("--representative-only", action="store_true")
     command.add_argument("--disp", action="store_true")
     command = commands.add_parser("optimize-configurations", help="Solve the exact joint-configuration reformulation for a small case")
-    command.add_argument("--strict-contingencies", action="store_true", help="Include B11 and C11 in N-1 checks")
+    command.add_argument("--strict-contingencies", action="store_true", help="Include B11, C11, B12-1 and B13-2 in N-1 checks")
+    command.add_argument("--contingency-exceptions", nargs="*", metavar="BRANCH",
+                         help="Replace the default exception list, e.g. B11 C11 to reproduce the earlier policy (requires --output)")
     command.add_argument("--n-minus-one", action="store_true", help="Require preventive security for every additional in-service AC branch loss")
     command.add_argument("--instance", default="data/instances/s42_j10_k2_narrow")
     command.add_argument("--processed", default="data/processed")
@@ -120,7 +124,8 @@ def main():
         result = validate_instance(args.instance, args.processed)
     elif args.command == "audit-security":
         from .security import audit_security
-        result = audit_security(args.processed, args.output, args.full_hours, args.strict_contingencies)
+        result = audit_security(args.processed, args.output, args.full_hours, args.strict_contingencies,
+                                args.contingency_exceptions)
     elif args.command == "export-opl":
         from .opl import export_opl
         result = export_opl(args.instance, args.processed, args.screening, args.output)
@@ -132,7 +137,7 @@ def main():
         from .configuration import optimize_configuration
         result = optimize_configuration(args.instance, args.processed, args.screening, args.output,
                                         args.time_limit, args.relative_gap, args.allow_shedding, args.full_hours, args.disp,
-                                        args.n_minus_one, args.strict_contingencies)
+                                        args.n_minus_one, args.strict_contingencies, args.contingency_exceptions)
     elif args.command == "benchmark-sizes":
         from .benchmarks import benchmark_sizes
         result = benchmark_sizes(args.jobs, args.processed, args.time_limit, not args.representative_only, args.disp)

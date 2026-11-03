@@ -4,7 +4,9 @@
   "compatible_solver": "daily_network_MILP_required_legacy_weekly_solver_not_applicable",
   "contingency_exceptions": [
     "B11",
-    "C11"
+    "C11",
+    "B12-1",
+    "B13-2"
   ],
   "crew_area_assignment": "branch_from_area",
   "durations_known_at_scheduling": true,

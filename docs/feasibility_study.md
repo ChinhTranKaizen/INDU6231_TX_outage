@@ -13,7 +13,7 @@ This replaces the original guaranteed-schedulable synthetic workloads for the pr
 | Seasonal release/deadline window | Exactly 90 calendar days, inclusive |
 | Other jobs' window | The full planning horizon |
 | Maintained branches | Uniform sample without replacement from all 120 AC branch records |
-| Contingency exceptions | B11 and C11, only as additional unplanned failures |
+| Contingency exceptions | B11, C11, B12-1 and B13-2, only as additional unplanned failures (B11 and C11 in the completed sweep) |
 
 There are **20 x 11 x 3 = 660 parameter cells**. No independent variance or standard-deviation factor remains: geometric standard deviation is sqrt(mu*(mu-1)) days. When mu=1, every duration is exactly one day. A mean of 30 days is not a maximum duration of 30 days.
 
@@ -31,13 +31,13 @@ The existing two-crews-per-area setting is held fixed. Each job needs one crew, 
 
 Every sampled job is mandatory and nonpreemptive. Durations are never clipped to 90 days, the horizon or the job's window, and impossible workloads are never resampled. If a duration exceeds its own window, `duration_fits_window=0` and the instance lists an intrinsic infeasibility certificate. Such cases belong in the study denominator. Likewise, branch selections are not filtered using network or scheduling feasibility.
 
-B11 and C11 stay in the branch sampling population. If selected for planned maintenance, their removal must still satisfy the network constraints: the contingency exception does not waive planned-outage feasibility. All other additional branch failures remain included, including islanding contingencies newly created by maintenance. See [the security scope note](n_minus_one.md).
+All four excepted branches stay in the branch sampling population. If selected for planned maintenance, their removal must still satisfy the network constraints: the contingency exception does not waive planned-outage feasibility. All other additional branch failures remain included, including islanding contingencies newly created by maintenance. See [the security scope note](n_minus_one.md).
 
 ## Reproducibility and comparison
 
 Independent NumPy random streams generate branch permutations, duration uniforms, seasonal flags and window starts. A fixed seed constructs a common 20-job parent draw; smaller n uses its prefixes. Inverse geometric CDFs reuse duration uniforms across means, and shared seasonal uniforms create nested flags across x values. Each parameter cell has the requested marginal distributions, while paired samples reduce noise when comparing parameter changes. Independent repetition seeds are still required for estimating probabilities.
 
-`configs/feasibility_study.json` records the study factors and fixed assumptions. `data/experiments/grid.csv` lists all 660 cells. The example `data/experiments/example_s42_n10_m9_x30/` contains ten jobs with mean nine-day geometric durations, target seasonal probability 30%, seed 42, and daily crew availability. Its manifest states that network feasibility has not been solved and records the source and file hashes.
+`configs/feasibility_study.json` records the study factors and fixed assumptions under the current four-exception policy. `configs/feasibility_study_b11_c11.json` preserves the definition the completed sweep ran with. `data/experiments/grid.csv` lists all 660 cells. The example `data/experiments/example_s42_n10_m9_x30/` contains ten jobs with mean nine-day geometric durations, target seasonal probability 30%, seed 42, and daily crew availability. Its manifest states that network feasibility has not been solved and records the source and file hashes.
 
 ```bash
 python -m rts_maintenance experiment-grid
@@ -50,7 +50,7 @@ The daily schema uses `duration_days`, `release_day` and `deadline_day`; it must
 
 ## Remaining baseline prerequisite
 
-With the approved B11/C11 exceptions, all 156 representative baseline hours pass, but 20 of the 8,736 actual hours still fail under B12-1/B13-2 contingencies. Independent capacity-cut certificates show the local generation plus remaining import capacity is insufficient. The exceptions have not been expanded beyond B11/C11, and no supply or load data have been changed. A full-hour annual feasibility study would remain infeasible across workloads until this issue is explicitly addressed; the coarse representative-hour result does not remove that prerequisite. See [the security note and diagnostics](n_minus_one.md).
+With only the B11/C11 exceptions, 20 of the 8,736 actual baseline hours fail under B12-1/B13-2 contingencies, and the completed sweep certified every workload infeasible for that reason. On 2026-11-03 the project owner added B12-1 and B13-2 to the exceptions. The baseline now passes in all 8,736 hours, and no supply or load data changed. This removes the universal certificate, so a sweep under the current policy needs a daily network MILP with a documented check-hour resolution. See [the exception reasons and consequences](n_minus_one.md).
 
 ## Measurement and completed run
 

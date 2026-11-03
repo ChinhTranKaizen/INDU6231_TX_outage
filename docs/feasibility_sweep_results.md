@@ -1,5 +1,7 @@
 # Full-hour feasibility sweep results
 
+> These results apply to the B11/C11 exception policy. On 2026-11-03 the project owner also excepted B12-1 and B13-2; the capacity-cut certificate below does not hold under that policy. See [the current exception policy](n_minus_one.md#current-policy-four-contingency-exceptions-approved-2026-11-03).
+
 An independent [21 October 2026 reproduction](feasibility_sweep_reproduction_20261021.md) matched all 660 cell results, the certificate and both PNG heatmaps exactly, passed all 35 tests, and re-audited all 8,736 baseline hours. It also repaired a truncated diagnostic SVG.
 
 The sweep sampled **100 workloads for each of 660 parameter cells: 66,000 workloads and 693,000 job records**. Every workload is proven infeasible under the agreed annual, zero-shedding N-1 constraints with only B11/C11 excluded. There are no unresolved classifications.
@@ -14,7 +16,7 @@ The sweep sampled **100 workloads for each of 660 parameter cells: 66,000 worklo
 | Maintained branches | Uniform sample without replacement from all 120 AC records |
 | Mandatory jobs | All sampled jobs |
 | Repetition seeds | 10000 through 10099, shared across parameter cells |
-| Contingency exceptions | B11 and C11 only |
+| Contingency exceptions | B11 and C11 only (`configs/feasibility_study_b11_c11.json`) |
 | Feasible / infeasible / unresolved | 0 / 66,000 / 0 |
 | Feasibility rate in every cell | 0% |
 
@@ -60,9 +62,9 @@ After preparing the pinned source data:
 
 ```bash
 python -m pip install -r requirements-plots.txt
-python -m rts_maintenance sweep --pilot --repetitions 10 \
+python -m rts_maintenance sweep --config configs/feasibility_study_b11_c11.json --pilot --repetitions 10 \
   --output results/feasibility_sweep_pilot
-python -m rts_maintenance sweep --repetitions 100 --plots
+python -m rts_maintenance sweep --config configs/feasibility_study_b11_c11.json --repetitions 100 --plots
 python -m unittest discover -s tests -v
 ```
 

@@ -127,13 +127,27 @@ class SecurityTests(unittest.TestCase):
     def test_named_exceptions_resolve_peak_baseline_failure(self):
         d = SecurityDispatch()
         secure = d.solve(5726)
-        self.assertEqual(secure["security_audit"]["contingencies_checked"], 118)
-        self.assertEqual(secure["security_audit"]["contingency_exceptions"], ["B11", "C11"])
+        self.assertEqual(secure["security_audit"]["contingencies_checked"], 116)
+        self.assertEqual(secure["security_audit"]["contingency_exceptions"], ["B11", "B12-1", "B13-2", "C11"])
+        self.assertEqual(set(secure["security_audit"]["contingency_exception_reasons"]),
+                         {"B11", "B12-1", "B13-2", "C11"})
         self.assertLessEqual(secure["security_audit"]["max_post_contingency_overload_mw"], 1e-6)
         with self.assertRaisesRegex(RuntimeError, "infeasible"):
             SecurityDispatch(contingency_exceptions=()).solve(5726)
         with self.assertRaisesRegex(RuntimeError, "infeasible"):
             d.solve(5726, ["B11"])
+
+    @unittest.skipUnless(Path("data/processed/manifest.json").is_file(), "Run fetch and prepare")
+    def test_pocket_exceptions_resolve_207_208_cut_but_keep_planned_outage_limits(self):
+        # Hour 4839 is the 296 MW peak of the 207/208 pocket.
+        d = SecurityDispatch()
+        self.assertLessEqual(d.solve(4839)["security_audit"]["max_post_contingency_overload_mw"], 1e-6)
+        with self.assertRaisesRegex(RuntimeError, "infeasible"):
+            SecurityDispatch(contingency_exceptions=["B11", "C11"]).solve(4839)
+        # Maintaining either pocket line still fails: one 175 MW line cannot carry 186 MW.
+        for planned in ("B12-1", "B13-2"):
+            with self.assertRaisesRegex(RuntimeError, "infeasible"):
+                d.solve(4839, [planned])
 
 
 if __name__ == "__main__":

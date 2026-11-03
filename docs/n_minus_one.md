@@ -32,13 +32,36 @@ The direct big-M MILP remains the original planned-topology model. N-1 is implem
 
 Reference for PTDF/LODF definitions: [MATPOWER, Linear Shift Factors](https://matpower.app/manual/matpower/LinearShiftFactors.html).
 
-## Explicit project-scope exceptions: B11 and C11
+## Current policy: four contingency exceptions (approved 2026-11-03)
 
-At the project owner's request, B11 and C11 are excluded from the additional N-1 contingency set by default. Their failures isolate buses 207 and 307 respectively. Each bus has two 55-MW generators (110 MW total), while modeled demand reaches 125 MW; zero-shedding security for those failures is impossible at those hours.
+On 2026-11-03 the project owner approved excluding B12-1 and B13-2 from the additional contingency set, alongside B11 and C11. `CONTINGENCY_EXCEPTION_REASONS` in `rts_maintenance/security.py` holds the reason for each branch. Every audit, solver report and sweep certificate writes the exception list together with those reasons.
+
+| Branch | Connects | Reason | Baseline hours that fail without it |
+|---|---|---|---:|
+| B11 | 207 to 208 | Sole AC link to bus 207. Its loss islands two 55 MW CTs (110 MW) with up to 125 MW of load. | 162 |
+| C11 | 307 to 308 | Sole AC link to bus 307. Its loss islands two 55 MW CTs (110 MW) with up to 125 MW of load. | 39 |
+| B12-1 | 208 to 209 | One of two 175 MW lines into the 207/208 pocket. Its loss leaves 175 MW of import plus 110 MW of local CTs against up to 296 MW of demand. | 20 |
+| B13-2 | 208 to 210 | The other 175 MW line into the 207/208 pocket, with the same shortfall. | 20 |
+
+The B11 and C11 counts come from the strict 120-branch audit and overlap in 29 hours (172 distinct hours). The 20 pocket hours fall between 2020-07-18 and 2020-08-26, 13:00 to 17:00, and form a subset of those 172.
+
+All four branches keep their normal ratings, stay in the maintenance sampling population, and must pass ordinary dispatch and every included contingency when planned out. A planned outage of B12-1 or B13-2 remains infeasible in the same 20 peak hours, because one 175 MW line cannot carry the 186 MW the pocket must import.
+
+### Consequences
+
+- **Baseline security passes in every hour.** The audit checks 116 contingencies per hour and passes 156 of 156 representative hours and 8,736 of 8,736 actual hours. The largest post-contingency overload is 1.6e-12 MW. See `results/n_minus_one_pocket_exceptions/`.
+- **The 10-job secure calendar now holds for the full year.** The solver returns the same calendar as under the B11/C11 policy (460 weekly configurations available, 126 excluded). Its full-hour replay serves all load and passes 1,009,848 hour-contingency checks, with overload below 4e-12 MW. No earlier policy produced a full-hour secure calendar.
+- **Security dispatch costs less but stays large.** The representative-hour objective falls by $1,113,504, from $26,447,611 to $25,334,107, because dispatch no longer reserves import headroom for the pocket. The full-hour increment over the ordinary intact network is $29,974,989. The ordinary network-coupled calendar's increment is $89,712, so preventive security dispatch accounts for nearly all of the secure figure.
+- **Four branches carry no N-1 protection.** In this model a single failure of an excepted branch sheds up to 15 MW at bus 207 (162 hours), up to 15 MW at bus 307 (39 hours), or up to 11 MW across 207/208 (20 hours). Read every secure result as N-1 on 116 of 120 AC branches.
+- **The 66,000-workload sweep no longer applies to the default policy.** The secure import bound for the 207/208 cut rises from 175 MW to 350 MW, so the universal certificate disappears. The sweep runner refuses `configs/feasibility_study.json` and stops with "certificate unavailable". Classifying workloads under four exceptions needs a daily network MILP, which this repository does not implement. The completed sweep remains valid under its own policy, recorded in `configs/feasibility_study_b11_c11.json`. That file matches the published run's `config_sha256_at_run`. The 2,106 duration/window failures stay infeasible under any contingency policy.
+
+## Earlier policy: B11 and C11 exceptions
+
+At the project owner's request, B11 and C11 were excluded from the additional N-1 contingency set from 2026-10-19 until 2026-11-03. The text below records that policy and its results in `results/n_minus_one_exceptions/`. Their failures isolate buses 207 and 307 respectively. Each bus has two 55-MW generators (110 MW total), while modeled demand reaches 125 MW; zero-shedding security for those failures is impossible at those hours.
 
 This is a study-scope exception, not a claim of full all-branch N-1 security. The source network, generation capacities, demands and line ratings are unchanged. B11 and C11 remain in the normal network and must respect their line limits under every included contingency. They remain eligible to be selected as planned maintenance jobs; if maintained, their removal must satisfy ordinary zero-shedding dispatch and all other included security constraints. An exception never makes a planned outage automatically feasible.
 
-The default intact-network contingency set has 118 branches. Branches already maintained are also removed from that set. Other branches that become bridges after maintenance are still checked; the code does not exclude all islanding contingencies. Every new audit and solver report lists its exception policy. Use `--strict-contingencies` to restore the original 120-branch set and reproduce its baseline failures.
+Under that policy the intact-network contingency set had 118 branches. Branches already maintained are also removed from that set. Other branches that become bridges after maintenance are still checked; the code does not exclude all islanding contingencies. Every new audit and solver report lists its exception policy. Use `--strict-contingencies` to restore the original 120-branch set and reproduce its baseline failures.
 
 The new restricted-set baseline audit passes all 156 representative hours. The full-hour audit passes 8,716 of 8,736 actual hours and finds **20 remaining infeasible hours**, saved separately in `results/n_minus_one_exceptions/`. The two approved exceptions therefore remove the original radial-bus obstruction but do not establish full-year baseline security.
 
@@ -69,20 +92,31 @@ There is no HVDC import into either isolated bus. Across all actual hours, each 
 
 This does not invalidate the earlier planned-topology results: those solved a less restrictive problem. It shows why a baseline security audit is needed before interpreting a secure maintenance calendar. The findings concern the project's simplified dispatch inputs and source profiles, not a claim about a real power system.
 
-A feasible strict-security study would require an explicitly documented data or resource change, such as sufficient local backup supply or another connection. Allowing emergency load shedding would define a different reliability requirement. Restricting the contingency list would also need an explicit scope justification. The approved B11/C11 scope exceptions are now the default; the original strict results remain historical evidence and must not be interpreted as results under the new policy.
+A feasible strict-security study would require an explicitly documented data or resource change, such as sufficient local backup supply or another connection. Allowing emergency load shedding would define a different reliability requirement. Restricting the contingency list would also need an explicit scope justification. The four-branch exception policy is now the default; the B11/C11 and original strict results remain historical evidence and must not be interpreted as results under the new policy.
 
 ## Reproduce and inspect
 
-After `fetch`, `prepare` and `suite`, check the current policy (the full-hour audit reports the remaining 20 failures):
+After `fetch`, `prepare` and `suite`, check the current four-exception policy (every hour passes):
 
 ```bash
 python -m rts_maintenance audit-security
 python -m rts_maintenance audit-security --full-hours \
-  --output results/n_minus_one_exceptions/baseline_full_hour_audit.json
-python -m rts_maintenance optimize-configurations --n-minus-one
+  --output results/n_minus_one_pocket_exceptions/baseline_full_hour_audit.json
+python -m rts_maintenance optimize-configurations --n-minus-one --full-hours
 ```
 
-The default security optimization writes to `results/n_minus_one_exceptions/core10`, separately from the strict historical run. To reproduce the strict runs below:
+The default security optimization writes to `results/n_minus_one_pocket_exceptions/core10`. Reproduce the earlier B11/C11 policy with an explicit list and output (the full-hour audit reports its 20 failures):
+
+```bash
+python -m rts_maintenance audit-security --contingency-exceptions B11 C11 \
+  --output results/n_minus_one_exceptions/baseline_audit.json
+python -m rts_maintenance audit-security --contingency-exceptions B11 C11 --full-hours \
+  --output results/n_minus_one_exceptions/baseline_full_hour_audit.json
+python -m rts_maintenance optimize-configurations --n-minus-one --contingency-exceptions B11 C11 \
+  --output results/n_minus_one_exceptions/core10
+```
+
+To reproduce the strict runs below:
 
 ```bash
 python -m rts_maintenance audit-security --strict-contingencies

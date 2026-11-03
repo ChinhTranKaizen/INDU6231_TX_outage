@@ -1,0 +1,34 @@
+{
+  "contingencies_per_hour": 116,
+  "contingency_exception_reasons": {
+    "B11": "Sole AC connection to bus 207 (207-208). Its loss islands bus 207, whose two 55 MW CTs (110 MW) cannot serve up to 125 MW of load; 162 baseline hours fail without this exception.",
+    "B12-1": "One of two 175 MW lines (208-209) feeding the 207/208 load pocket. Its loss leaves 175 MW of import plus 110 MW of local CTs against up to 296 MW of demand; 20 summer peak hours fail by up to 11 MW without this exception.",
+    "B13-2": "One of two 175 MW lines (208-210) feeding the 207/208 load pocket. Its loss leaves 175 MW of import plus 110 MW of local CTs against up to 296 MW of demand; 20 summer peak hours fail by up to 11 MW without this exception.",
+    "C11": "Sole AC connection to bus 307 (307-308). Its loss islands bus 307, whose two 55 MW CTs (110 MW) cannot serve up to 125 MW of load; 39 baseline hours fail without this exception."
+  },
+  "contingency_exceptions": [
+    "B11",
+    "B12-1",
+    "B13-2",
+    "C11"
+  ],
+  "elapsed_seconds": 22.588799667079,
+  "emergency_redispatch": false,
+  "failed_hours": [],
+  "feasible_hours": 8736,
+  "generator_and_hvdc_contingencies": false,
+  "hours_checked": 8736,
+  "infeasible_hours": 0,
+  "max_loading_ratio_on_feasible_hours": 1.0000000000000033,
+  "max_overload_mw_on_feasible_hours": 1.6484591469634324e-12,
+  "mode": "preventive_ac_branch_n_minus_1",
+  "planned_outages": [],
+  "processed_manifest_sha256": "2ae72c91cd94cb763d4cc830fa1455fa3119aba7d6a04ad13c090cb7735a8839",
+  "ratings": "source_continuous_ratings",
+  "scope": "all_8736_hours",
+  "security_dispatch_lp_solves": 8753,
+  "security_feasible": true,
+  "source_revision": "3ece0d3725c844056132393ee252b3083dd4eab4",
+  "successfully_audited_hour_contingency_pairs": 1013376,
+  "zero_shedding": true
+}

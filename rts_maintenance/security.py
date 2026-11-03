@@ -2,7 +2,8 @@
 
 One dispatch (including HVDC setpoints) serves the base and every AC-branch
 included contingency. Constraint generation checks every monitored branch under
-every included contingency. B11/C11 are explicit project-scope exceptions.
+every included contingency. B11, C11, B12-1 and B13-2 are explicit
+project-scope exceptions; CONTINGENCY_EXCEPTION_REASONS records why.
 """
 from collections import OrderedDict
 from pathlib import Path
@@ -17,7 +18,29 @@ from scipy.sparse.csgraph import connected_components
 from .power import Dispatch
 from .io import digest, read_csv, write_json
 
-DEFAULT_CONTINGENCY_EXCEPTIONS = ("B11", "C11")
+# Project-owner-approved exclusions from the ADDITIONAL contingency set only.
+# Each branch keeps its normal rating and planned-outage feasibility checks.
+CONTINGENCY_EXCEPTION_REASONS = {
+    "B11": ("Sole AC connection to bus 207 (207-208). Its loss islands bus 207, whose two 55 MW CTs "
+            "(110 MW) cannot serve up to 125 MW of load; 162 baseline hours fail without this exception."),
+    "C11": ("Sole AC connection to bus 307 (307-308). Its loss islands bus 307, whose two 55 MW CTs "
+            "(110 MW) cannot serve up to 125 MW of load; 39 baseline hours fail without this exception."),
+    "B12-1": ("One of two 175 MW lines (208-209) feeding the 207/208 load pocket. Its loss leaves 175 MW "
+              "of import plus 110 MW of local CTs against up to 296 MW of demand; 20 summer peak hours "
+              "fail by up to 11 MW without this exception."),
+    "B13-2": ("One of two 175 MW lines (208-210) feeding the 207/208 load pocket. Its loss leaves 175 MW "
+              "of import plus 110 MW of local CTs against up to 296 MW of demand; 20 summer peak hours "
+              "fail by up to 11 MW without this exception."),
+}
+DEFAULT_CONTINGENCY_EXCEPTIONS = tuple(CONTINGENCY_EXCEPTION_REASONS)
+# Results under the four-branch default policy, kept apart from the B11/C11-only
+# history in results/n_minus_one_exceptions and the strict history in results/n_minus_one.
+DEFAULT_SECURE_OUTPUT = "results/n_minus_one_pocket_exceptions"
+
+
+def exception_reasons(names):
+    return {name: CONTINGENCY_EXCEPTION_REASONS.get(name, "Caller-supplied exception without a recorded reason")
+            for name in sorted(names)}
 
 
 class SecurityDispatch(Dispatch):
@@ -138,6 +161,7 @@ class SecurityDispatch(Dispatch):
         summary["security_audit"] = {
             "mode": "preventive_ac_branch_n_minus_1", "contingencies_checked": len(contingencies),
             "contingency_exceptions": sorted(self.contingency_exceptions),
+            "contingency_exception_reasons": exception_reasons(self.contingency_exceptions),
             "islanding_contingencies_checked": len(top["checked_bridges"]),
             "base_ac_components": top["base_components"],
             "max_post_contingency_overload_mw": float(np.maximum(violation, 0).max(initial=0)),
@@ -179,10 +203,18 @@ class SecurityDispatch(Dispatch):
         return witnesses
 
 
-def audit_security(processed="data/processed", output=None, full_hours=False, strict_contingencies=False):
+def resolve_exceptions(strict_contingencies=False, contingency_exceptions=None):
+    """None means the default policy; strict means no exceptions."""
+    if strict_contingencies and contingency_exceptions is not None:
+        raise ValueError("Choose either strict contingencies or an explicit exception list")
+    return () if strict_contingencies else contingency_exceptions
+
+
+def audit_security(processed="data/processed", output=None, full_hours=False, strict_contingencies=False,
+                   contingency_exceptions=None):
     """Check the intact network before interpreting a security-constrained schedule."""
     started = time.perf_counter()
-    d = SecurityDispatch(processed, contingency_exceptions=() if strict_contingencies else None)
+    d = SecurityDispatch(processed, contingency_exceptions=resolve_exceptions(strict_contingencies, contingency_exceptions))
     hours = read_csv(Path(processed) / "hours.csv")
     selected = range(len(d.demand)) if full_hours else [int(r["hour_index"]) for r in d.reps]
     failures, max_loading, checks, max_violation = [], 0.0, 0, 0.0
@@ -206,6 +238,7 @@ def audit_security(processed="data/processed", output=None, full_hours=False, st
         "infeasible_hours": len(failures), "security_feasible": not failures,
         "contingencies_per_hour": d.nl - len(d.contingency_exceptions),
         "contingency_exceptions": sorted(d.contingency_exceptions),
+        "contingency_exception_reasons": exception_reasons(d.contingency_exceptions),
         "successfully_audited_hour_contingency_pairs": checks,
         "max_loading_ratio_on_feasible_hours": max_loading,
         "max_overload_mw_on_feasible_hours": max_violation,
@@ -215,7 +248,9 @@ def audit_security(processed="data/processed", output=None, full_hours=False, st
         "processed_manifest_sha256": digest(Path(processed) / "manifest.json"),
         "zero_shedding": True, "emergency_redispatch": False,
         "ratings": "source_continuous_ratings", "generator_and_hvdc_contingencies": False}
+    if output is None and contingency_exceptions is not None:
+        raise ValueError("Pass --output for a non-default exception list so history is not overwritten")
     destination = output or ("results/n_minus_one/baseline_audit.json" if strict_contingencies else
-                            "results/n_minus_one_exceptions/baseline_audit.json")
+                            f"{DEFAULT_SECURE_OUTPUT}/baseline_audit.json")
     write_json(destination, report)
     return report
