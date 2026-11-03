@@ -42,7 +42,7 @@ $$\sum_{s\in S_j}x_{js}=1\qquad\forall j.$$
 
 Its activity spans consecutive weeks without preemption:
 
-$$y_{jt}=\sum_{\substack{s\in S_j:\ s\le t<s+p_j}}x_{js}\qquad\forall j,t.$$
+$$y_{jt}=\sum_{\substack{s\in S_j:\ s\le t\lt s+p_j}}x_{js}\qquad\forall j,t.$$
 
 Crew capacity within each area:
 
