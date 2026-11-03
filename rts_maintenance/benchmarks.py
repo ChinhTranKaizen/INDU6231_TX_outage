@@ -107,12 +107,15 @@ def benchmark_case(n, processed="data/processed", time_limit=120, full_hours=Tru
 
 
 def benchmark_sizes(jobs=(20, 30), processed="data/processed", time_limit=120, full_hours=True, disp=False):
+    index = Path("results/larger_case_benchmark.json")
+    cases = {c["jobs"]: c for c in json.loads(index.read_text())["cases"]} if index.is_file() else {}
     results = []
     for n in jobs:
         if n not in (10, 20, 30):
             raise ValueError("Supported nested case sizes are 10, 20 and 30")
         results.append(benchmark_case(n, processed, time_limit, full_hours, disp))
-        write_json("results/larger_case_benchmark.json", {"cases": results,
+        cases[n] = results[-1]
+        write_json(index, {"cases": [cases[k] for k in sorted(cases)],
                    "method": "exact_weekly_configuration_MILP_with_SciPy_HiGHS",
                    "milp_time_limit_seconds": time_limit, "allow_shedding": False})
     return results

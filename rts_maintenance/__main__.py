@@ -4,7 +4,7 @@ import json
 
 from .prepare import prepare
 from .source import fetch
-from .synthesize import create_instance, suite, validate_instance
+from .synthesize import suite, validate_instance
 
 
 def main():
@@ -20,13 +20,6 @@ def main():
     command = commands.add_parser("suite", help="Generate and validate all 36 default instances")
     command.add_argument("--processed", default="data/processed")
     command.add_argument("--output", default="data/instances")
-    command = commands.add_parser("generate", help="Generate one maintenance instance")
-    command.add_argument("--processed", default="data/processed")
-    command.add_argument("--output", required=True)
-    command.add_argument("--seed", type=int, default=42)
-    command.add_argument("--jobs", type=int, choices=[10, 20, 30], default=10)
-    command.add_argument("--crews", type=int, choices=[1, 2], default=2)
-    command.add_argument("--window", choices=["narrow", "wide"], default="narrow")
     command = commands.add_parser("generate-daily", help="Generate one random daily geometric workload without conditioning on feasibility")
     command.add_argument("--output", required=True)
     command.add_argument("--processed", default="data/processed")
@@ -41,7 +34,8 @@ def main():
     command.add_argument("--config", default="configs/feasibility_study.json")
     command.add_argument("--output", default="data/experiments/grid.csv")
     command = commands.add_parser("sweep", help="Sample the agreed workloads and classify exact full-hour infeasibility using the universal security certificate")
-    command.add_argument("--config", default="configs/feasibility_study.json")
+    command.add_argument("--config", default="configs/feasibility_study_b11_c11.json",
+                         help="The four-exception configs/feasibility_study.json has no certificate and is refused")
     command.add_argument("--processed", default="data/processed")
     command.add_argument("--output", default="results/feasibility_sweep")
     command.add_argument("--repetitions", type=int, default=100)
@@ -107,8 +101,6 @@ def main():
         result = prepare(args.raw, args.output, args.lock)
     elif args.command == "suite":
         result = suite(args.processed, args.output)
-    elif args.command == "generate":
-        result = create_instance(args.processed, args.output, args.seed, args.jobs, args.crews, args.window)
     elif args.command == "generate-daily":
         from .experiments import generate_daily
         result = generate_daily(args.output, args.jobs, args.mean_days, args.seasonal_percent,

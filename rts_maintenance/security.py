@@ -213,6 +213,10 @@ def resolve_exceptions(strict_contingencies=False, contingency_exceptions=None):
 def audit_security(processed="data/processed", output=None, full_hours=False, strict_contingencies=False,
                    contingency_exceptions=None):
     """Check the intact network before interpreting a security-constrained schedule."""
+    if output is None and contingency_exceptions is not None:
+        raise ValueError("Pass --output for a non-default exception list so history is not overwritten")
+    name = "baseline_full_hour_audit.json" if full_hours else "baseline_audit.json"
+    destination = output or f"{'results/n_minus_one' if strict_contingencies else DEFAULT_SECURE_OUTPUT}/{name}"
     started = time.perf_counter()
     d = SecurityDispatch(processed, contingency_exceptions=resolve_exceptions(strict_contingencies, contingency_exceptions))
     hours = read_csv(Path(processed) / "hours.csv")
@@ -248,9 +252,5 @@ def audit_security(processed="data/processed", output=None, full_hours=False, st
         "processed_manifest_sha256": digest(Path(processed) / "manifest.json"),
         "zero_shedding": True, "emergency_redispatch": False,
         "ratings": "source_continuous_ratings", "generator_and_hvdc_contingencies": False}
-    if output is None and contingency_exceptions is not None:
-        raise ValueError("Pass --output for a non-default exception list so history is not overwritten")
-    destination = output or ("results/n_minus_one/baseline_audit.json" if strict_contingencies else
-                            f"{DEFAULT_SECURE_OUTPUT}/baseline_audit.json")
     write_json(destination, report)
     return report

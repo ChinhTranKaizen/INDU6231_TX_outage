@@ -183,7 +183,6 @@ def plot_sweep(output="results/feasibility_sweep"):
     rows = read_csv(path / "cells.csv")
     summary = json.loads((path / "summary.json").read_text())
     settings = summary["study_definition"]
-    matplotlib.rcParams["svg.hashsalt"] = "rts-feasibility-sweep"
     n_values = sorted({int(r["n_jobs"]) for r in rows})
     means = sorted({int(r["mean_duration_days"]) for r in rows})
     fractions = sorted({int(r["seasonal_percent"]) for r in rows})
@@ -216,7 +215,4 @@ def plot_sweep(output="results/feasibility_sweep"):
         fig.supxlabel(f"{summary['repetitions_per_cell']} workloads/cell · {settings['seasonal_window_days']}-day seasonal windows · "
                       f"{settings['horizon_days']}-day horizon · only {'/'.join(settings['contingency_exceptions'])} excluded", fontsize=10)
         fig.savefig(path / f"{name}.png", dpi=160, facecolor="white")
-        fig.savefig(path / f"{name}.svg", metadata={"Date": None}, facecolor="white")
-        svg_path = path / f"{name}.svg"
-        svg_path.write_text("\n".join(line.rstrip() for line in svg_path.read_text().splitlines()) + "\n")
         plt.close(fig)

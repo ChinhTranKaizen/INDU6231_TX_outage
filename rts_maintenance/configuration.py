@@ -111,6 +111,8 @@ def optimize_configuration(instance="data/instances/s42_j10_k2_narrow", processe
                            time_limit=120, relative_gap=1e-6, allow_shedding=False, full_hours=False, disp=False,
                            n_minus_one=False, strict_contingencies=False, contingency_exceptions=None):
     from .security import DEFAULT_SECURE_OUTPUT, exception_reasons
+    if not n_minus_one and (strict_contingencies or contingency_exceptions is not None):
+        raise ValueError("Contingency options require --n-minus-one")
     if n_minus_one and output is None and contingency_exceptions is not None:
         raise ValueError("Pass --output for a non-default exception list so history is not overwritten")
     secure_output = "results/n_minus_one/core10" if strict_contingencies else f"{DEFAULT_SECURE_OUTPUT}/core10"
