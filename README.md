@@ -4,11 +4,13 @@ INDU 6231 project. Does pricing each transmission outage on its own give a diffe
 
 ## Findings
 
+[docs/summary.md](docs/summary.md) collects the findings with every MILP's objective, bound, gap and size.
+
 | Question | Result | Detail |
 |---|---|---|
-| Does network coupling change the calendar? | Yes. The network-aware calendar costs $7,762 less over the full year for 10 jobs, $23,518 less for 20 and $34,151 less for 30. Every calendar serves all load. | [results.md](docs/results.md) |
+| Does network coupling change the calendar? | Yes. The network-aware calendar costs $7,762 less over the full year for 10 jobs, $23,518 less for 20 and $34,151 less for 30. Every calendar serves all load. | [planned_topology.md](docs/planned_topology.md) |
 | Is the exact weekly-configuration MILP faster? | For 10 jobs it solves in 0.01 s plus 7 s of pricing, against 109 s for the direct big-M MILP, with the same optimum. | [formulation.md](docs/formulation.md) |
-| Does a three-hour-per-week model price cost well? | No. It predicts a negative increment where the full-hour replay finds a positive one. The relative ranking holds. | [results.md](docs/results.md) |
+| Does a three-hour-per-week model price cost well? | No. It predicts a negative increment where the full-hour replay finds a positive one. The relative ranking holds. | [planned_topology.md](docs/planned_topology.md) |
 | Can the schedule meet preventive N-1? | Only with four exceptions (B11, C11, B12-1, B13-2). Strict N-1 fails 172 baseline hours before any maintenance, when B11 or C11 trips and islands bus 207 or 307. With the exceptions, the 10-job secure calendar passes all 8,736 hours, at $30.0M of security dispatch. | [n_minus_one.md](docs/n_minus_one.md) |
 | How often does a random daily workload admit a feasible calendar? | 18.9% of 66,000 under the current policy, from 81% at 1 job to 1% at 20. Twenty-two branches can never come out under zero-shedding N-1, so job count drives the rate. The B11/C11 policy gave 0%. | [feasibility_sweep.md](docs/feasibility_sweep.md) |
 
@@ -42,7 +44,7 @@ python -m rts_maintenance sweep --output results/feasibility_sweep_pocket_except
 | `rts_maintenance/` | `source`/`prepare` (data), `synthesize`/`experiments` (instances), `power` (DC dispatch LP), `security` (N-1), `scheduling` (direct MILP), `configuration` (configuration MILP), `benchmarks`, `sweep` + `daily` (feasibility sweep), `opl` |
 | `configs/` | Source lock, sweep configs (current and B11/C11) |
 | `results/` | `core10*`, `core20_configuration`, `core30_configuration` (no N-1); `n_minus_one` (strict), `n_minus_one_exceptions` (B11/C11), `n_minus_one_pocket_exceptions` (current); `feasibility_sweep` (B11/C11), `feasibility_sweep_pocket_exceptions` (current) |
-| `docs/` | [data](docs/data.md), [formulation](docs/formulation.md), [results](docs/results.md), [N-1](docs/n_minus_one.md), [sweep](docs/feasibility_sweep.md) |
+| `docs/` | [summary](docs/summary.md), [data](docs/data.md), [formulation](docs/formulation.md), [planned topology](docs/planned_topology.md), [N-1](docs/n_minus_one.md), [sweep](docs/feasibility_sweep.md) |
 
 ## Limits
 
