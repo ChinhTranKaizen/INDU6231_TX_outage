@@ -37,7 +37,7 @@ Consequences, from `results/n_minus_one_pocket_exceptions/`:
 - The 10-job secure calendar matches the B11/C11 one (460 configurations, 126 excluded). Its full-hour replay serves all load across 1,009,848 hour-contingency checks. No earlier policy produced a full-year secure calendar.
 - The representative objective falls by $1,113,504 to $25,334,107. The full-hour increment is $29,974,989, against $89,712 for the ordinary calendar, so preventive dispatch accounts for nearly all of the secure cost.
 - Four branches have no N-1 protection. One failure sheds up to 15 MW at bus 207 (162 h), 15 MW at bus 307 (39 h), or 11 MW across 207/208 (20 h). Read every secure result as N-1 on 116 of 120 branches.
-- The [feasibility sweep](feasibility_sweep.md) certificate no longer holds, because the pocket's secure import rises from 175 to 350 MW. Classifying workloads under this policy needs a daily network MILP, which the repo does not have.
+- The B11/C11 [feasibility sweep](feasibility_sweep.md) certificate no longer holds, because the pocket's secure import rises from 175 to 350 MW. The daily Benders classifier reran the 66,000 workloads under this policy: 18.9% feasible, 41 unresolved.
 
 ## History
 

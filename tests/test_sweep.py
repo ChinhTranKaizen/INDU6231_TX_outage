@@ -1,4 +1,5 @@
 """Independently check the security proof and sweep accounting."""
+import json
 import tempfile
 import unittest
 from pathlib import Path
@@ -6,7 +7,9 @@ from types import SimpleNamespace
 
 import numpy as np
 
+from rts_maintenance.daily import DailyClassifier
 from rts_maintenance.io import read_csv
+from rts_maintenance.security import SecurityDispatch
 from rts_maintenance.sweep import capacity_cut_certificate, run_sweep
 
 HISTORICAL_CONFIG = "configs/feasibility_study_b11_c11.json"
@@ -51,12 +54,55 @@ class SweepTests(unittest.TestCase):
 
     @unittest.skipUnless(Path("data/processed/manifest.json").is_file(), "Run fetch and prepare")
     def test_pocket_exceptions_remove_the_universal_certificate(self):
-        # With B12-1/B13-2 excepted, the cut no longer proves infeasibility, and
-        # the runner must refuse rather than report unsupported classifications.
-        with tempfile.TemporaryDirectory() as temp:
-            with self.assertRaisesRegex(RuntimeError, "certificate unavailable"):
-                run_sweep(output=Path(temp) / "s", repetitions=1, pilot=True)
+        # With B12-1/B13-2 excepted, the cut no longer proves infeasibility.
+        settings = json.loads(Path("configs/feasibility_study.json").read_text())
+        dispatch = SecurityDispatch(contingency_exceptions=settings["contingency_exceptions"])
+        certificate = capacity_cut_certificate(dispatch)
+        self.assertFalse(certificate["proves_all_maintenance_calendars_infeasible"])
+        self.assertEqual(certificate["maximum_secure_import_capacity_over_all_patterns_mw"], 350)
 
+
+class StubDispatch:
+    """Day-level oracle: (day, outage set) pairs listed in `bad` are infeasible."""
+    def __init__(self, days, bad):
+        self.demand, self.bad, self.lp_solves = np.ones((24 * days, 1)), bad, 0
+
+    def solve(self, hour, outages):
+        self.lp_solves += 1
+        if (hour // 24 + 1, frozenset(outages)) in self.bad:
+            raise RuntimeError("LP is infeasible")
+
+
+def job(branch, release, deadline, duration, area=1):
+    return {"branch_id": branch, "release_day": release, "deadline_day": deadline, "duration_days": duration,
+            "crew_area": area, "duration_fits_window": int(duration <= deadline - release + 1)}
+
+
+class DailyClassifierTest(unittest.TestCase):
+    def classify(self, jobs, bad_pairs, single_bad=None, days=3, crews=2):
+        table = {"infeasible_hours": {"": [], "A": [], "B": [], **(single_bad or {})}}
+        return DailyClassifier(StubDispatch(days, bad_pairs), table, days, crews, 60).classify(jobs)
+
+    def test_cut_steers_overlap_off_a_bad_day(self):
+        # Two 2-day jobs in a 3-day window overlap on day 2 or on days {1, 2} / {2, 3}.
+        r = self.classify([job("A", 1, 3, 2), job("B", 1, 3, 2)], {(1, frozenset("AB"))})
+        self.assertEqual(r["status"], "feasible")
+        self.assertNotEqual(r["starts"], [1, 1])
+
+    def test_unavoidable_bad_overlap_is_proven_infeasible(self):
+        r = self.classify([job("A", 1, 3, 2), job("B", 1, 3, 2)], {(2, frozenset("AB"))})
+        self.assertEqual((r["status"], r["reason"]), ("infeasible", "network_cuts_exclude_every_calendar"))
+
+    def test_no_monotonicity_assumed(self):
+        # A alone fails on day 1, but A with B passes: both must start on day 1.
+        r = self.classify([job("A", 1, 1, 1), job("B", 1, 3, 1)], set(), single_bad={"A": [0]})
+        self.assertEqual((r["status"], r["starts"]), ("feasible", [1, 1]))
+
+    def test_crews_and_windows(self):
+        r = self.classify([job("A", 1, 1, 1), job("B", 1, 1, 1)], set(), crews=1)
+        self.assertEqual((r["status"], r["reason"]), ("infeasible", "no_calendar_meets_windows_and_crews"))
+        r = self.classify([job("A", 1, 2, 3)], set())
+        self.assertEqual((r["status"], r["reason"]), ("infeasible", "duration_exceeds_window"))
 
 if __name__ == "__main__":
     unittest.main()

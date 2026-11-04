@@ -33,11 +33,12 @@ def main():
     command = commands.add_parser("experiment-grid", help="Write the 660-cell agreed parameter grid, without running simulations")
     command.add_argument("--config", default="configs/feasibility_study.json")
     command.add_argument("--output", default="data/experiments/grid.csv")
-    command = commands.add_parser("sweep", help="Sample the agreed workloads and classify exact full-hour infeasibility using the universal security certificate")
-    command.add_argument("--config", default="configs/feasibility_study_b11_c11.json",
-                         help="The four-exception configs/feasibility_study.json has no certificate and is refused")
+    command = commands.add_parser("sweep", help="Sample the agreed workloads and classify full-hour N-1 feasibility")
+    command.add_argument("--config", default="configs/feasibility_study.json")
     command.add_argument("--processed", default="data/processed")
-    command.add_argument("--output", default="results/feasibility_sweep")
+    command.add_argument("--output", required=True)
+    command.add_argument("--workers", type=int, help="Parallel processes (default: CPU count - 1)")
+    command.add_argument("--time-limit", type=float, default=600, help="Seconds per workload before it is unresolved")
     command.add_argument("--repetitions", type=int, default=100)
     command.add_argument("--seed-start", type=int, default=10000)
     command.add_argument("--pilot", action="store_true")
@@ -111,7 +112,7 @@ def main():
     elif args.command == "sweep":
         from .sweep import run_sweep
         result = run_sweep(args.config, args.processed, args.output, args.repetitions,
-                           args.seed_start, args.pilot, args.plots)
+                           args.seed_start, args.pilot, args.plots, args.workers, args.time_limit)
     elif args.command == "validate":
         result = validate_instance(args.instance, args.processed)
     elif args.command == "audit-security":

@@ -1,0 +1,69 @@
+{
+  "boundary_branches": [
+    {
+      "branch_id": "B12-1",
+      "rating_mw": 175.0
+    },
+    {
+      "branch_id": "B13-2",
+      "rating_mw": 175.0
+    }
+  ],
+  "boundary_maintenance_patterns": [
+    {
+      "limiting_additional_contingency": null,
+      "maintained_boundary_branches": [],
+      "worst_case_import_capacity_mw": 350.0
+    },
+    {
+      "limiting_additional_contingency": null,
+      "maintained_boundary_branches": [
+        "B13-2"
+      ],
+      "worst_case_import_capacity_mw": 175.0
+    },
+    {
+      "limiting_additional_contingency": null,
+      "maintained_boundary_branches": [
+        "B12-1"
+      ],
+      "worst_case_import_capacity_mw": 175.0
+    },
+    {
+      "limiting_additional_contingency": null,
+      "maintained_boundary_branches": [
+        "B12-1",
+        "B13-2"
+      ],
+      "worst_case_import_capacity_mw": 0
+    }
+  ],
+  "bus_subset": [
+    "207",
+    "208"
+  ],
+  "contingency_exception_reasons": {
+    "B11": "Sole AC connection to bus 207 (207-208). Its loss islands bus 207, whose two 55 MW CTs (110 MW) cannot serve up to 125 MW of load; 162 baseline hours fail without this exception.",
+    "B12-1": "One of two 175 MW lines (208-209) feeding the 207/208 load pocket. Its loss leaves 175 MW of import plus 110 MW of local CTs against up to 296 MW of demand; 20 summer peak hours fail by up to 11 MW without this exception.",
+    "B13-2": "One of two 175 MW lines (208-210) feeding the 207/208 load pocket. Its loss leaves 175 MW of import plus 110 MW of local CTs against up to 296 MW of demand; 20 summer peak hours fail by up to 11 MW without this exception.",
+    "C11": "Sole AC connection to bus 307 (307-308). Its loss islands bus 307, whose two 55 MW CTs (110 MW) cannot serve up to 125 MW of load; 39 baseline hours fail without this exception."
+  },
+  "contingency_exceptions": [
+    "B11",
+    "B12-1",
+    "B13-2",
+    "C11"
+  ],
+  "horizon_days": 364,
+  "infeasible_hour_indices": [],
+  "maximum_hvdc_import_mw": 0,
+  "maximum_secure_import_capacity_over_all_patterns_mw": 350.0,
+  "proves_all_maintenance_calendars_infeasible": false,
+  "relaxed_supply_lp_status": 0,
+  "scope": "necessary_full_hour_security_condition_independent_of_job_draws",
+  "witness_available_local_generation_mw": 110.0,
+  "witness_day": 202,
+  "witness_demand_mw": 296.0,
+  "witness_hour_index": 4839,
+  "witness_shortfall_mw": -164.0
+}

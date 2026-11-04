@@ -1,0 +1,63 @@
+{
+ "all_jobs_mandatory": true,
+ "branch_sampling": "uniform_without_replacement_from_all_AC_branches",
+ "contingency_exceptions": [
+  "B11",
+  "C11",
+  "B12-1",
+  "B13-2"
+ ],
+ "crew_area_assignment": "branch_from_area",
+ "crew_demand_per_job": 1,
+ "crews_per_area": 2,
+ "duration_distribution": "geometric_positive_integers",
+ "horizon_days": 364,
+ "job_counts": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19,
+  20
+ ],
+ "mean_duration_days": [
+  1,
+  3,
+  6,
+  9,
+  12,
+  15,
+  18,
+  21,
+  24,
+  27,
+  30
+ ],
+ "repetitions_per_cell": 100,
+ "schema_version": 1,
+ "seasonal_assignment": "independent_Bernoulli_probability_x_over_100",
+ "seasonal_percentages": [
+  15,
+  30,
+  45
+ ],
+ "seasonal_window_days": 90,
+ "seasonal_window_placement": "uniform_integer_start_within_horizon",
+ "synthetic_pair_conflicts": false,
+ "truncate_or_resample_durations": false,
+ "processed_manifest_sha256": "2ae72c91cd94cb763d4cc830fa1455fa3119aba7d6a04ad13c090cb7735a8839"
+}

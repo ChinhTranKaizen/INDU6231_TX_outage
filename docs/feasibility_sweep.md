@@ -1,7 +1,5 @@
 # Daily feasibility sweep
 
-> The sweep ran under the B11/C11 exception policy (`configs/feasibility_study_b11_c11.json`, hash recorded in `results/feasibility_sweep/summary.json`). Under the current four-exception policy, the capacity-cut certificate fails and the runner refuses `configs/feasibility_study.json`. See [n_minus_one.md](n_minus_one.md).
-
 ## Design
 
 `generate-daily` draws random daily workloads without conditioning on feasibility. It replaces the guaranteed-feasible weekly instances for this experiment.
@@ -15,33 +13,64 @@
 | Branches | Uniform without replacement from all 120 AC branches |
 | Crews | Two per area. Each job needs one from its branch's from-bus area. |
 
-That gives 20 x 11 x 3 = 660 cells with 100 repetitions each (seeds 10000-10099). The generator never clips durations, resamples impossible draws or filters branches. Common random numbers (shared parent draws, inverse-CDF durations, nested seasonal flags) pair the cells for comparison. `experiment-grid` writes the cell list.
+That gives 20 x 11 x 3 = 660 cells with 100 repetitions each (seeds 10000-10099). The generator never clips durations, resamples impossible draws or filters branches. Common random numbers (shared parent draws, inverse-CDF durations, nested seasonal flags) pair the cells for comparison. A workload is **feasible** when some calendar meets every window and crew limit and passes preventive N-1 with zero shedding in all 8,736 hours.
 
-## Result under B11/C11: 0 of 66,000 feasible
+## Classifier (`rts_maintenance/daily.py`)
 
-The runner proves every workload infeasible from one schedule-independent certificate. It solves no daily scheduling MILP.
+Logic-based Benders on a daily grid.
 
-Buses 207 and 208 form a cut with 110 MW of local CTs and two 175 MW import lines, B12-1 and B13-2, both in the B11/C11 contingency set. At hour 4839 the pocket needs 296 MW. With both lines in service, one failure leaves 175 MW. With either line planned out, some included state leaves no import at all. Hence
+1. **Single-outage table.** One secure LP per hour for the intact network and each one-branch planned outage: 1,057,056 LPs, 299 s on 13 processes.
+2. **Capacity cuts.** For every connected group C of up to 9 buses with at most 4 boundary lines, and every subset U of those lines planned out, the code bounds secure import by min(sum R, min over non-excepted k in R of sum R minus k) plus HVDC, with R the boundary lines still in service. Injections stay fixed across contingencies, and every surviving line keeps its rating, so the bound holds for any dispatch. Planning out more lines only lowers it, so a cut on U holds for every calendar that has U out on that day. The code keeps 113 minimal cuts (`capacity_cuts.json`) and refuses to run if any single-branch cut claims an hour the LP table finds feasible.
+3. **Master MILP.** Start-day binaries with windows, two crews per area, the capacity cuts, and a penalty that spreads jobs apart.
+4. **Check.** Every day of the proposed calendar goes to the secure LP under that day's outage set, peak hour first. A failing set S on day t adds the exact-set cut "the active set on day t is not exactly S". That cut assumes nothing about supersets, because removing a branch can relieve or create overloads in DC flow. The code also probes S at the peak hour of every other day in its jobs' common window and cuts the failures.
+5. **Verdict.** A calendar whose days all pass is a full-hour witness. A master that turns infeasible proves no calendar exists. A re-solve without network cuts then attributes the failure to crews or to the network. A workload that hits its time limit is unresolved.
 
-$$296 \le 110 + 175 = 285 \text{ MW}$$
+`sweep` parallelizes over (mu, x, seed) tasks, appends every verdict to `workloads.jsonl`, and resumes from it. `workloads_meta.json` pins the study definition and data hash. A rerun with a different definition stops, and unresolved workloads get retried.
 
-fails by 11 MW under every calendar, including the empty one. The certificate lists all 20 violating hours and checks the worst with an independent two-variable LP and with the full preventive dispatch LP (`results/feasibility_sweep/security_certificate.json`).
+## Result under B11, C11, B12-1 and B13-2 (2026-11-04)
 
-![Feasibility heatmaps](../results/feasibility_sweep/feasibility_heatmaps.png)
+| Outcome | Workloads |
+|---|---:|
+| Feasible, with a full-hour witness calendar | 12,496 (18.9%) |
+| Infeasible: a capacity cut blocks every start of some job | 51,270 |
+| Infeasible: a duration exceeds its window | 2,106 |
+| Infeasible: windows and crews allow a calendar, network cuts exclude all of them | 87 |
+| Unresolved after 1,800 s | 41 |
 
-Separately, 2,106 workloads hold a job longer than its own window, which makes them infeasible under any network policy. These overlap the 66,000 and do not add to them. At n = 20 and mu = 30, the sampled rates are 12%, 23% and 39% for x = 15/30/45%, against theoretical rates of 13.3%, 24.9% and 35.0% from
+![Feasibility heatmaps](../results/feasibility_sweep_pocket_exceptions/feasibility_heatmaps.png)
+
+Job count drives the result. Duration and seasonality move it by a few points. Twenty-two branches (A3-A5, A8-A10, A19, A23, B3-B5, B8-B10, B19, B23, C3-C5, C8-C10) fail N-1 in all 8,736 hours when planned out alone. Removing any of them leaves a load-heavy bus group on one remaining line, and that line's loss must strand no load. C12-1/C13-2 fail 7,284 hours and C19/C23 fail 5,513 for the same reason. The feasible rate tracks the chance that a workload draws none of the 22:
+
+| n | 1 | 2 | 5 | 10 | 15 | 20 |
+|---|---:|---:|---:|---:|---:|---:|
+| Feasible | 80.9% | 59.9% | 33.1% | 8.6% | 3.8% | 1.0% |
+| P(no always-infeasible branch) | 81.7% | 66.6% | 35.6% | 12.1% | 3.9% | 1.2% |
+
+The sweep therefore measures topology more than scheduling difficulty. Excluding the 22 branches from sampling, or allowing post-contingency shedding at radial load, would let crews and windows show.
+
+**Checks.** An independent replay rebuilt 200 sampled witnesses (100 random, 100 that needed multi-outage LPs) and solved all 8,736 hours of each with fresh LPs. All passed windows, crews and N-1, with up to 6 simultaneous outages. The window count matches the B11/C11 run exactly, which confirms identical draws.
+
+**Unresolved.** Nine come from seed 10049 with 5-6 jobs, where B17 and C2 fail together on scattered days and the cut loop does not converge in 1,800 s. Thirty-two come from seed 10095 with 16-18 jobs, where the master finds no calendar in time and no LP runs. Those look like crew packing. `cells.csv` counts unresolved workloads as infeasible for the lower Clopper-Pearson bound and as feasible for the upper.
+
+**Cost.** The first pass took 70 minutes on 13 processes. The retry of 48 unresolved workloads at 1,800 s took another 2.6 hours and settled 7. In total: 13,435 master MILPs and 647,140 classifier LPs. `summary.json` records the config hash at run time. The config's `status` field changed afterwards.
+
+## History: B11 and C11 only, 0 of 66,000 feasible
+
+Under `configs/feasibility_study_b11_c11.json` (`results/feasibility_sweep/`), one schedule-independent certificate classified every workload, and the runner solved no MILP. Buses 207 and 208 hold 110 MW of local CTs and import over B12-1 and B13-2 (175 MW each), both then in the contingency set. At hour 4839 the pocket needs 296 MW, and 296 > 110 + 175 = 285 MW under every calendar, including the empty one. The certificate lists all 20 violating hours and checks the worst with a two-variable LP and the full preventive dispatch LP (`security_certificate.json`).
+
+The 2,106 window failures appear in both runs. At n = 20 and mu = 30, the sampled rates are 12%, 23% and 39% for x = 15/30/45%, against theoretical rates of 13.3%, 24.9% and 35.0% from
 
 $$1-\left[(1-x)(1-(1-1/\mu)^{364})+x(1-(1-1/\mu)^{90})\right]^n.$$
 
 ![Window infeasibility](../results/feasibility_sweep/window_infeasibility_heatmaps.png)
 
-`cells.csv` stores per-cell window rates, realized seasonal fractions, duration statistics and a hash of the sampled jobs. Seeds and the config regenerate every workload.
-
 ## Reproduce
 
 ```bash
 python -m pip install -r requirements-plots.txt
-python -m rts_maintenance sweep --config configs/feasibility_study_b11_c11.json --repetitions 100 --plots
+python -m rts_maintenance sweep --output results/feasibility_sweep_pocket_exceptions --workers 13 --plots
+python -m rts_maintenance sweep --config configs/feasibility_study_b11_c11.json \
+  --output results/feasibility_sweep --plots
 ```
 
-The run takes seconds because it validates one certificate. That speed says nothing about a daily network MILP.
+`workloads.jsonl` and the single-outage table stay out of git. The first command rebuilds them, and seeds plus the config regenerate every workload.

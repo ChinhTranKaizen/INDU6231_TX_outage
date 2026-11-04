@@ -134,9 +134,14 @@ class SecurityDispatch(Dispatch):
         iterations = 0
         while True:
             aub, bub = self.cut_matrix(top)
-            result = linprog(self.objective, A_eq=matrix, b_eq=rhs,
-                             A_ub=aub if len(bub) else None,
-                             b_ub=bub if len(bub) else None, bounds=bounds, method="highs")
+            # HiGHS can stop on a numerical solve error (status 4); retry with
+            # interior point, then dual simplex, before reporting a failure.
+            for method in ("highs", "highs-ipm", "highs-ds"):
+                result = linprog(self.objective, A_eq=matrix, b_eq=rhs,
+                                 A_ub=aub if len(bub) else None,
+                                 b_ub=bub if len(bub) else None, bounds=bounds, method=method)
+                if result.status != 4:
+                    break
             self.lp_solves += 1
             iterations += 1
             if not result.success:

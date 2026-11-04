@@ -1,8 +1,8 @@
-"""Run the agreed workload sweep using an exact necessary security cut.
+"""Run the agreed workload sweep.
 
-This runner proves infeasibility of the full-hour model without fabricating
-full MILP solves. It deliberately refuses to classify a network for which its
-schedule-independent certificate is unavailable.
+When the schedule-independent capacity cut proves every calendar infeasible,
+the runner uses it and solves no scheduling MILP. Otherwise it classifies each
+workload with the exact daily Benders classifier in daily.py, in parallel.
 """
 import hashlib
 import itertools
@@ -83,7 +83,7 @@ def capacity_cut_certificate(dispatch, bus_ids=("207", "208"), horizon_days=364)
 
 def run_sweep(config="configs/feasibility_study.json", processed="data/processed",
               output="results/feasibility_sweep", repetitions=100, seed_start=10000,
-              pilot=False, plots=False):
+              pilot=False, plots=False, workers=None, time_limit=600):
     if repetitions < 1 or seed_start < 0:
         raise ValueError("Positive repetitions and nonnegative starting seed are required")
     started = time.perf_counter()
@@ -96,24 +96,29 @@ def run_sweep(config="configs/feasibility_study.json", processed="data/processed
         raise ValueError("This sweep requires unconditioned durations and no synthetic conflicts")
     d = SecurityDispatch(processed, contingency_exceptions=settings["contingency_exceptions"])
     certificate = capacity_cut_certificate(d, horizon_days=settings["horizon_days"])
-    if not certificate["proves_all_maintenance_calendars_infeasible"]:
-        raise RuntimeError("Universal security certificate unavailable; a full daily network MILP is required")
-    # Independently confirm actual fixed-outage network infeasibility for the
-    # witness, not just the aggregate cut relaxation.
-    try:
-        d.solve(certificate["witness_hour_index"])
-    except RuntimeError as exc:
-        if "infeasible" not in str(exc).lower():
-            raise
-        certificate["independent_preventive_dispatch_infeasible"] = True
-    else:
-        raise RuntimeError("Network dispatch contradicts the universal cut certificate")
+    certified = certificate["proves_all_maintenance_calendars_infeasible"]
+    if certified:
+        # Independently confirm actual fixed-outage network infeasibility for the
+        # witness, not just the aggregate cut relaxation.
+        try:
+            d.solve(certificate["witness_hour_index"])
+        except RuntimeError as exc:
+            if "infeasible" not in str(exc).lower():
+                raise
+            certificate["independent_preventive_dispatch_infeasible"] = True
+        else:
+            raise RuntimeError("Network dispatch contradicts the universal cut certificate")
     path = Path(output)
     path.mkdir(parents=True, exist_ok=True)
     write_json(path / "security_certificate.json", certificate)
     cells = list(itertools.product(settings["job_counts"], settings["mean_duration_days"], settings["seasonal_percentages"]))
     if pilot:
         cells = [(1, 1, 15), (10, 15, 30), (20, 30, 45)]
+    seeds = range(seed_start, seed_start + repetitions)
+    classified, singles = {}, None
+    if not certified:
+        from .daily import classify_sweep
+        classified, singles = classify_sweep(settings, processed, path, cells, seeds, workers, time_limit)
     branches, rows = d.branches, []
     for number, (n, mean, x) in enumerate(cells, 1):
         oversized, seasonal_total, duration_sum, duration_max, job_count = 0, 0, 0, 0, 0
@@ -133,10 +138,18 @@ def run_sweep(config="configs/feasibility_study.json", processed="data/processed
         tail = 1 - 1 / mean
         per_job_fit = ((1 - x / 100) * (1 - tail ** settings["horizon_days"])
                        + (x / 100) * (1 - tail ** settings["seasonal_window_days"]))
+        status = [classified[(n, mean, x, s)]["status"] if classified else "infeasible" for s in seeds]
+        feasible, unresolved = status.count("feasible"), status.count("unresolved")
+        # Clopper-Pearson 95%; unresolved workloads count as infeasible for the
+        # lower bound and as feasible for the upper bound.
+        low = float(beta.ppf(0.025, feasible, repetitions - feasible + 1)) if feasible else 0.0
+        high_k = feasible + unresolved
+        high = float(beta.ppf(0.975, high_k + 1, repetitions - high_k)) if high_k < repetitions else 1.0
         rows.append({"n_jobs": n, "mean_duration_days": mean, "seasonal_percent": x,
-            "repetitions": repetitions, "feasible": 0, "infeasible": repetitions, "unresolved": 0,
-            "feasibility_rate": 0.0, "feasibility_lower_bound": 0.0, "feasibility_upper_bound": 0.0,
-            "network_cut_certified_infeasible": repetitions,
+            "repetitions": repetitions, "feasible": feasible, "infeasible": status.count("infeasible"),
+            "unresolved": unresolved, "feasibility_rate": feasible / repetitions,
+            "feasibility_lower_bound": low, "feasibility_upper_bound": high,
+            "network_cut_certified_infeasible": repetitions if certified else 0,
             "window_infeasible": oversized, "window_infeasibility_rate": oversized / repetitions,
             "theoretical_window_infeasibility_rate": 1 - per_job_fit ** n,
             "sample_mean_duration_days": duration_sum / job_count,
@@ -151,19 +164,25 @@ def run_sweep(config="configs/feasibility_study.json", processed="data/processed
         "parameter_cells": len(cells), "repetitions_per_cell": repetitions,
         "sampled_workloads": len(cells) * repetitions,
         "sampled_jobs": sum(r["n_jobs"] * repetitions for r in rows),
-        "feasible": 0, "infeasible": len(cells) * repetitions, "unresolved": 0,
+        "feasible": sum(r["feasible"] for r in rows), "infeasible": sum(r["infeasible"] for r in rows),
+        "unresolved": sum(r["unresolved"] for r in rows),
         "window_infeasible_workloads": sum(r["window_infeasible"] for r in rows),
-        "network_cut_certified_workloads": len(cells) * repetitions,
+        "network_cut_certified_workloads": len(cells) * repetitions if certified else 0,
         "classification_counts_overlap": True, "elapsed_seconds": elapsed,
-        "timing_scope": "certificate_validation_and_sampling_excludes_plotting",
+        "timing_scope": "classification_and_sampling_excludes_plotting",
         "base_seed": seed_start, "repetition_seeds": list(range(seed_start, seed_start + repetitions)),
         "common_random_numbers_across_cells": True,
-        "classification_method": "exact_necessary_capacity_cut_for_every_possible_maintenance_calendar",
-        "full_network_scheduling_milp_solves": 0, "relaxed_supply_lp_solves": 1,
+        "classification_method": ("exact_necessary_capacity_cut_for_every_possible_maintenance_calendar" if certified
+                                  else "daily_logic_benders_start_day_milp_with_full_hour_preventive_n1_checks"),
+        "infeasible_reasons": {k: sum(1 for r in classified.values() if r["status"] == "infeasible" and r["reason"] == k)
+                               for k in sorted({r["reason"] for r in classified.values() if r["status"] == "infeasible"})},
+        "full_network_scheduling_milp_solves": 0,
+        "master_milp_solves": sum(r.get("iterations", 0) for r in classified.values()),
+        "classifier_security_lp_solves": sum(r.get("lp_solves", 0) for r in classified.values()),
+        "single_outage_table_lp_checks": singles["lp_checks"] if singles else 0,
+        "single_outages_with_infeasible_hours": {k or "intact": len(v) for k, v in singles["infeasible_hours"].items() if v} if singles else {},
         "independent_security_dispatch_lp_solves": d.lp_solves,
-        "guaranteed_population_feasibility_rate": 0.0,
-        "per_cell_zero_success_95pct_clopper_pearson_upper": float(beta.ppf(0.975, 1, repetitions)),
-        "confidence_interval_note": "Binomial bound describes samples; the universal cut independently proves population rate exactly zero",
+        "confidence_interval_note": "Per-cell Clopper-Pearson 95% bounds; unresolved workloads widen the interval",
         "study_definition": settings, "source_revision": d.manifest["source_revision"],
         "processed_manifest_sha256": digest(Path(processed) / "manifest.json"),
         "config_sha256_at_run": digest(config), "cells_csv_sha256": digest(path / "cells.csv")}
@@ -187,7 +206,7 @@ def plot_sweep(output="results/feasibility_sweep"):
     means = sorted({int(r["mean_duration_days"]) for r in rows})
     fractions = sorted({int(r["seasonal_percent"]) for r in rows})
     for metric, name, title, cmap in [
-            ("feasibility_rate", "feasibility_heatmaps", "Full-hour N−1 feasibility: 0% in every parameter cell", "Blues"),
+            ("feasibility_rate", "feasibility_heatmaps", "Full-hour N−1 feasibility rate", "Blues"),
             ("window_infeasibility_rate", "window_infeasibility_heatmaps", "Duration exceeds a job's window: a separate infeasibility diagnostic", "YlOrRd")]:
         fig, axes = plt.subplots(1, len(fractions), figsize=(14.5, 8), layout="constrained", sharey=True)
         axes = np.atleast_1d(axes)

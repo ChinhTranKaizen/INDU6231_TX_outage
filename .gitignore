@@ -19,3 +19,6 @@ results/**/configuration_costs.csv
 results/**/*weekly*.csv
 results/**/*.svg
 results/ci_*/
+# Sweep caches; the sweep command rebuilds them from seeds
+results/**/workloads.jsonl
+results/**/single_outage_infeasible_hours.json
