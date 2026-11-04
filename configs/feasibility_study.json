@@ -17,6 +17,6 @@
   "contingency_exceptions": ["B11", "C11", "B12-1", "B13-2"],
   "truncate_or_resample_durations": false,
   "repetitions_per_cell": 100,
-  "status": "not_run_capacity_cut_certificate_unavailable_daily_network_MILP_required",
+  "status": "full_hour_sweep_completed_daily_benders_classifier_41_unresolved",
   "previous_completed_study": "configs/feasibility_study_b11_c11.json"
 }

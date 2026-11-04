@@ -10,7 +10,7 @@ INDU 6231 project. Does pricing each transmission outage on its own give a diffe
 | Is the exact weekly-configuration MILP faster? | For 10 jobs it solves in 0.01 s plus 7 s of pricing, against 109 s for the direct big-M MILP, with the same optimum. | [formulation.md](docs/formulation.md) |
 | Does a three-hour-per-week model price cost well? | No. It predicts a negative increment where the full-hour replay finds a positive one. The relative ranking holds. | [results.md](docs/results.md) |
 | Can the schedule meet preventive N-1? | Only with four exceptions (B11, C11, B12-1, B13-2). Strict N-1 fails 172 baseline hours before any maintenance, when B11 or C11 trips and islands bus 207 or 307. With the exceptions, the 10-job secure calendar passes all 8,736 hours, at $30.0M of security dispatch. | [n_minus_one.md](docs/n_minus_one.md) |
-| How often does a random daily workload admit a feasible calendar? | 0 of 66,000 under the B11/C11 policy, proven by a capacity cut at buses 207/208. The current policy removes that proof and needs a daily network MILP the repo lacks. | [feasibility_sweep.md](docs/feasibility_sweep.md) |
+| How often does a random daily workload admit a feasible calendar? | 18.9% of 66,000 under the current policy, from 81% at 1 job to 1% at 20. Twenty-two branches can never come out under zero-shedding N-1, so job count drives the rate. The B11/C11 policy gave 0%. | [feasibility_sweep.md](docs/feasibility_sweep.md) |
 
 ## Run
 
@@ -30,7 +30,7 @@ python -m rts_maintenance optimize-configurations --full-hours       # exact con
 python -m rts_maintenance benchmark-sizes --jobs 20 30               # 20/30 jobs
 python -m rts_maintenance audit-security --full-hours                # N-1 baseline, current policy
 python -m rts_maintenance optimize-configurations --n-minus-one --full-hours
-python -m rts_maintenance sweep --plots                                 # B11/C11 config; needs requirements-plots.txt
+python -m rts_maintenance sweep --output results/feasibility_sweep_pocket_exceptions --plots   # ~70 min on 13 cores; needs requirements-plots.txt
 ```
 
 `python -m rts_maintenance --help` lists the rest (`validate`, `smoke`, `export-opl`, `generate-daily`, `experiment-grid`). Git tracks only the core instance `data/instances/s42_j10_k2_narrow/` and the summary results in `results/`. The commands above regenerate everything else. CI (`.github/workflows/data-validation.yml`) runs the full pipeline and the tests.
@@ -39,9 +39,9 @@ python -m rts_maintenance sweep --plots                                 # B11/C1
 
 | Path | Contents |
 |---|---|
-| `rts_maintenance/` | `source`/`prepare` (data), `synthesize`/`experiments` (instances), `power` (DC dispatch LP), `security` (N-1), `scheduling` (direct MILP), `configuration` (configuration MILP), `benchmarks`, `sweep`, `opl` |
+| `rts_maintenance/` | `source`/`prepare` (data), `synthesize`/`experiments` (instances), `power` (DC dispatch LP), `security` (N-1), `scheduling` (direct MILP), `configuration` (configuration MILP), `benchmarks`, `sweep` + `daily` (feasibility sweep), `opl` |
 | `configs/` | Source lock, sweep configs (current and B11/C11) |
-| `results/` | `core10*`, `core20_configuration`, `core30_configuration` (no N-1); `n_minus_one` (strict), `n_minus_one_exceptions` (B11/C11), `n_minus_one_pocket_exceptions` (current); `feasibility_sweep` |
+| `results/` | `core10*`, `core20_configuration`, `core30_configuration` (no N-1); `n_minus_one` (strict), `n_minus_one_exceptions` (B11/C11), `n_minus_one_pocket_exceptions` (current); `feasibility_sweep` (B11/C11), `feasibility_sweep_pocket_exceptions` (current) |
 | `docs/` | [data](docs/data.md), [formulation](docs/formulation.md), [results](docs/results.md), [N-1](docs/n_minus_one.md), [sweep](docs/feasibility_sweep.md) |
 
 ## Limits
