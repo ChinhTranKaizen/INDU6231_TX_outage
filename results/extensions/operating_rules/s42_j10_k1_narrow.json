@@ -1,0 +1,543 @@
+{
+  "base": {
+    "gap": 0.0,
+    "model_usd": -75969.03463060502,
+    "starts": {
+      "J001": 8,
+      "J002": 6,
+      "J003": 6,
+      "J004": 7,
+      "J005": 7,
+      "J006": 10,
+      "J007": 10,
+      "J008": 12,
+      "J009": 9,
+      "J010": 16
+    },
+    "status": 0,
+    "year_replay_usd": 86526.61209492582
+  },
+  "blackout_weeks": {
+    "blackout_greedy": [
+      5,
+      6,
+      14,
+      15
+    ],
+    "blackout_peak1": [
+      14
+    ],
+    "blackout_peak2": [
+      12,
+      14
+    ],
+    "blackout_peak3": [
+      6,
+      12,
+      14
+    ],
+    "blackout_peak5": [
+      6,
+      12,
+      14,
+      15,
+      17
+    ],
+    "blackout_stress1": [
+      7
+    ],
+    "blackout_stress3": [
+      7,
+      8,
+      10
+    ],
+    "blackout_summer": [
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36
+    ]
+  },
+  "bus_sharing_pairs_equal_parallel": true,
+  "configurations": 230,
+  "full_hour_pricing": false,
+  "instance": "s42_j10_k1_narrow",
+  "parallel_pairs": [
+    [
+      "A32-1",
+      "A32-2"
+    ],
+    [
+      "B33-1",
+      "B33-2"
+    ],
+    [
+      "C31-1",
+      "C31-2"
+    ]
+  ],
+  "peak_concurrency_unconstrained": 3,
+  "pricing_seconds": 1.6528133749961853,
+  "rules": {
+    "blackout_greedy": {
+      "binding": true,
+      "mip_gap": 0.0,
+      "model_price_usd": 9256.839077053592,
+      "model_usd": -66712.19555355143,
+      "network_feasible": true,
+      "seconds": 0.7257565829204395,
+      "solve_seconds": 0.0017769160913303494,
+      "spec": {
+        "basis": "peak net-load weeks added greedily while the MILP stays feasible",
+        "kind": "blackout",
+        "weeks": [
+          5,
+          6,
+          14,
+          15
+        ]
+      },
+      "starts": {
+        "J001": 7,
+        "J002": 9,
+        "J003": 10,
+        "J004": 7,
+        "J005": 7,
+        "J006": 9,
+        "J007": 11,
+        "J008": 11,
+        "J009": 11,
+        "J010": 16
+      },
+      "status": "optimal",
+      "year_price_usd": -9940.280724312921,
+      "year_replay_usd": 76586.3313706129
+    },
+    "blackout_peak1": {
+      "binding": true,
+      "mip_gap": 0.0,
+      "model_price_usd": 2812.9500051298965,
+      "model_usd": -73156.08462547512,
+      "network_feasible": true,
+      "seconds": 0.7160947079537436,
+      "solve_seconds": 0.0024522501043975353,
+      "spec": {
+        "basis": "1 highest mean net-load weeks inside the job windows",
+        "kind": "blackout",
+        "weeks": [
+          14
+        ]
+      },
+      "starts": {
+        "J001": 6,
+        "J002": 8,
+        "J003": 6,
+        "J004": 7,
+        "J005": 7,
+        "J006": 9,
+        "J007": 10,
+        "J008": 11,
+        "J009": 9,
+        "J010": 16
+      },
+      "status": "optimal",
+      "year_price_usd": -6354.102154837441,
+      "year_replay_usd": 80172.50994008838
+    },
+    "blackout_peak2": {
+      "binding": true,
+      "mip_gap": null,
+      "model_price_usd": null,
+      "model_usd": null,
+      "seconds": 0.0015088749350979924,
+      "solve_seconds": 0.0008050419855862856,
+      "spec": {
+        "basis": "2 highest mean net-load weeks inside the job windows",
+        "kind": "blackout",
+        "weeks": [
+          12,
+          14
+        ]
+      },
+      "starts": null,
+      "status": "infeasible",
+      "why": "J007 has no start that avoids weeks [12, 14]; J008 has no start that avoids weeks [12, 14]",
+      "year_price_usd": null,
+      "year_replay_usd": null
+    },
+    "blackout_peak3": {
+      "binding": true,
+      "mip_gap": null,
+      "model_price_usd": null,
+      "model_usd": null,
+      "seconds": 0.0012750830501317978,
+      "solve_seconds": 0.0007313750684261322,
+      "spec": {
+        "basis": "3 highest mean net-load weeks inside the job windows",
+        "kind": "blackout",
+        "weeks": [
+          6,
+          12,
+          14
+        ]
+      },
+      "starts": null,
+      "status": "infeasible",
+      "why": "J007 has no start that avoids weeks [6, 12, 14]; J008 has no start that avoids weeks [6, 12, 14]",
+      "year_price_usd": null,
+      "year_replay_usd": null
+    },
+    "blackout_peak5": {
+      "binding": true,
+      "mip_gap": null,
+      "model_price_usd": null,
+      "model_usd": null,
+      "seconds": 0.0012242080410942435,
+      "solve_seconds": 0.0006955000571906567,
+      "spec": {
+        "basis": "5 highest mean net-load weeks inside the job windows",
+        "kind": "blackout",
+        "weeks": [
+          6,
+          12,
+          14,
+          15,
+          17
+        ]
+      },
+      "starts": null,
+      "status": "infeasible",
+      "why": "J007 has no start that avoids weeks [6, 12, 14, 15, 17]; J008 has no start that avoids weeks [6, 12, 14, 15, 17]; J010 has no start that avoids weeks [6, 12, 14, 15, 17]",
+      "year_price_usd": null,
+      "year_replay_usd": null
+    },
+    "blackout_stress1": {
+      "binding": true,
+      "mip_gap": 0.0,
+      "model_price_usd": 9312.02876123134,
+      "model_usd": -66657.00586937368,
+      "network_feasible": true,
+      "seconds": 0.772828874993138,
+      "solve_seconds": 0.00281858304515481,
+      "spec": {
+        "basis": "1 busiest weeks of the unconstrained calendar (adversarial)",
+        "kind": "blackout",
+        "weeks": [
+          7
+        ]
+      },
+      "starts": {
+        "J001": 5,
+        "J002": 8,
+        "J003": 6,
+        "J004": 9,
+        "J005": 8,
+        "J006": 10,
+        "J007": 10,
+        "J008": 12,
+        "J009": 11,
+        "J010": 16
+      },
+      "status": "optimal",
+      "year_price_usd": -3970.790378596983,
+      "year_replay_usd": 82555.82171632884
+    },
+    "blackout_stress3": {
+      "binding": true,
+      "mip_gap": null,
+      "model_price_usd": null,
+      "model_usd": null,
+      "seconds": 0.001510833972133696,
+      "solve_seconds": 0.0008020000532269478,
+      "spec": {
+        "basis": "3 busiest weeks of the unconstrained calendar (adversarial)",
+        "kind": "blackout",
+        "weeks": [
+          7,
+          8,
+          10
+        ]
+      },
+      "starts": null,
+      "status": "infeasible",
+      "why": "J004 has no start that avoids weeks [7, 8, 10]; J005 has no start that avoids weeks [7, 8, 10]",
+      "year_price_usd": null,
+      "year_replay_usd": null
+    },
+    "blackout_summer": {
+      "binding": false,
+      "model_price_usd": 0.0,
+      "model_usd": -75969.03463060502,
+      "seconds": 1.2125005014240742e-05,
+      "spec": {
+        "basis": "weeks 26-36 (late June to early Sept), outside every window",
+        "kind": "blackout",
+        "weeks": [
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36
+        ]
+      },
+      "starts": {
+        "J001": 8,
+        "J002": 6,
+        "J003": 6,
+        "J004": 7,
+        "J005": 7,
+        "J006": 10,
+        "J007": 10,
+        "J008": 12,
+        "J009": 9,
+        "J010": 16
+      },
+      "status": "base_calendar_satisfies_rule",
+      "year_price_usd": 0.0,
+      "year_replay_usd": 86526.61209492582
+    },
+    "cap_U2": {
+      "binding": true,
+      "mip_gap": 0.0,
+      "model_price_usd": 3313.319651110083,
+      "model_usd": -72655.71497949494,
+      "network_feasible": true,
+      "seconds": 2.467902708100155,
+      "solve_seconds": 0.00336079194676131,
+      "spec": {
+        "U": 2,
+        "kind": "cap"
+      },
+      "starts": {
+        "J001": 8,
+        "J002": 6,
+        "J003": 6,
+        "J004": 9,
+        "J005": 7,
+        "J006": 10,
+        "J007": 12,
+        "J008": 13,
+        "J009": 11,
+        "J010": 16
+      },
+      "status": "optimal",
+      "year_price_usd": -11086.251154725585,
+      "year_replay_usd": 75440.36094020023
+    },
+    "cap_U3": {
+      "binding": false,
+      "model_price_usd": 0.0,
+      "model_usd": -75969.03463060502,
+      "seconds": 3.6375015042722225e-05,
+      "spec": {
+        "U": 3,
+        "kind": "cap"
+      },
+      "starts": {
+        "J001": 8,
+        "J002": 6,
+        "J003": 6,
+        "J004": 7,
+        "J005": 7,
+        "J006": 10,
+        "J007": 10,
+        "J008": 12,
+        "J009": 9,
+        "J010": 16
+      },
+      "status": "base_calendar_satisfies_rule",
+      "year_price_usd": 0.0,
+      "year_replay_usd": 86526.61209492582
+    },
+    "combined": {
+      "binding": true,
+      "mip_gap": 0.0,
+      "model_price_usd": 8702.850131778963,
+      "model_usd": -67266.18449882606,
+      "network_feasible": true,
+      "seconds": 0.4210117500042543,
+      "solve_seconds": 0.0027797080110758543,
+      "spec": {
+        "kind": "combined",
+        "parts": [
+          {
+            "kind": "prec_either"
+          },
+          {
+            "g": 1,
+            "kind": "spacing",
+            "scope": "par"
+          },
+          {
+            "U": 3,
+            "kind": "cap"
+          },
+          {
+            "basis": "1 highest mean net-load weeks inside the job windows",
+            "kind": "blackout",
+            "weeks": [
+              14
+            ]
+          }
+        ]
+      },
+      "starts": {
+        "J001": 5,
+        "J002": 8,
+        "J003": 10,
+        "J004": 6,
+        "J005": 6,
+        "J006": 9,
+        "J007": 10,
+        "J008": 11,
+        "J009": 11,
+        "J010": 16
+      },
+      "status": "optimal",
+      "year_price_usd": -15692.672747447432,
+      "year_replay_usd": 70833.93934747839
+    },
+    "prec_12": {
+      "binding": true,
+      "mip_gap": 0.0,
+      "model_price_usd": 0.0,
+      "model_usd": -75969.03463060502,
+      "network_feasible": true,
+      "seconds": 1.4201375420670956,
+      "solve_seconds": 0.0028570418944582343,
+      "spec": {
+        "first": "lower",
+        "kind": "prec_fixed"
+      },
+      "starts": {
+        "J001": 6,
+        "J002": 8,
+        "J003": 6,
+        "J004": 7,
+        "J005": 7,
+        "J006": 10,
+        "J007": 10,
+        "J008": 12,
+        "J009": 9,
+        "J010": 16
+      },
+      "status": "optimal",
+      "year_price_usd": 0.0,
+      "year_replay_usd": 86526.61209492582
+    },
+    "prec_21": {
+      "binding": true,
+      "mip_gap": null,
+      "model_price_usd": null,
+      "model_usd": null,
+      "seconds": 0.0015306250425055623,
+      "solve_seconds": 0.0008642080938443542,
+      "spec": {
+        "first": "higher",
+        "kind": "prec_fixed"
+      },
+      "starts": null,
+      "status": "infeasible",
+      "why": "windows of J006 and J005 admit no C31-2-before-C31-1 order",
+      "year_price_usd": null,
+      "year_replay_usd": null
+    },
+    "prec_either": {
+      "binding": false,
+      "model_price_usd": 0.0,
+      "model_usd": -75969.03463060502,
+      "seconds": 4.958012141287327e-06,
+      "spec": {
+        "kind": "prec_either"
+      },
+      "starts": {
+        "J001": 8,
+        "J002": 6,
+        "J003": 6,
+        "J004": 7,
+        "J005": 7,
+        "J006": 10,
+        "J007": 10,
+        "J008": 12,
+        "J009": 9,
+        "J010": 16
+      },
+      "status": "base_calendar_satisfies_rule",
+      "year_price_usd": 0.0,
+      "year_replay_usd": 86526.61209492582
+    },
+    "space_g1_par": {
+      "binding": true,
+      "mip_gap": 2.016854882271653e-16,
+      "model_price_usd": 5508.562535578385,
+      "model_usd": -70460.47209502663,
+      "network_feasible": true,
+      "seconds": 2.7781637080479413,
+      "solve_seconds": 0.005356792011298239,
+      "spec": {
+        "g": 1,
+        "kind": "spacing",
+        "scope": "par"
+      },
+      "starts": {
+        "J001": 5,
+        "J002": 8,
+        "J003": 10,
+        "J004": 6,
+        "J005": 7,
+        "J006": 10,
+        "J007": 10,
+        "J008": 12,
+        "J009": 11,
+        "J010": 16
+      },
+      "status": "optimal",
+      "year_price_usd": -4493.32150888881,
+      "year_replay_usd": 82033.29058603701
+    },
+    "space_g2_par": {
+      "binding": true,
+      "mip_gap": 0.0,
+      "model_price_usd": 12205.625537991516,
+      "model_usd": -63763.4090926135,
+      "network_feasible": true,
+      "seconds": 1.756985167041421,
+      "solve_seconds": 0.00291300006210804,
+      "spec": {
+        "g": 2,
+        "kind": "spacing",
+        "scope": "par"
+      },
+      "starts": {
+        "J001": 6,
+        "J002": 10,
+        "J003": 10,
+        "J004": 6,
+        "J005": 6,
+        "J006": 10,
+        "J007": 12,
+        "J008": 12,
+        "J009": 11,
+        "J010": 16
+      },
+      "status": "optimal",
+      "year_price_usd": -8678.429872080393,
+      "year_replay_usd": 77848.18222284543
+    }
+  },
+  "seconds": 36.184691166039556,
+  "tag": "s42_j10_k1_narrow"
+}
