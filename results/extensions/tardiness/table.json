@@ -1,0 +1,1375 @@
+{
+ "unit": "USD above intact network; lambda in USD per job-week; tardiness in job-weeks",
+ "instances": {
+  "s42_j10_k2_narrow": {
+   "rows": [
+    {
+     "lambda": null,
+     "label": "hard",
+     "rep_priced": {
+      "rep_network_cost_usd": -147705.5761263296,
+      "full_year_cost_usd": 89711.73907072355,
+      "total_tardiness_job_weeks": 0,
+      "late_jobs": 0,
+      "max_tardiness_weeks": 0
+     },
+     "all_hour_priced": {
+      "rep_network_cost_usd": 57070.79111175984,
+      "full_year_cost_usd": 57070.79111175292,
+      "total_tardiness_job_weeks": 0,
+      "late_jobs": 0,
+      "max_tardiness_weeks": 0
+     }
+    },
+    {
+     "lambda": 0,
+     "label": "soft",
+     "rep_priced": {
+      "rep_network_cost_usd": -166379.0045451522,
+      "full_year_cost_usd": 112097.88652228614,
+      "total_tardiness_job_weeks": 12,
+      "late_jobs": 4,
+      "max_tardiness_weeks": 4
+     },
+     "all_hour_priced": {
+      "rep_network_cost_usd": 32548.768826253712,
+      "full_year_cost_usd": 32548.768826246625,
+      "total_tardiness_job_weeks": 19,
+      "late_jobs": 5,
+      "max_tardiness_weeks": 4
+     }
+    },
+    {
+     "lambda": 1000,
+     "label": "soft",
+     "rep_priced": {
+      "rep_network_cost_usd": -166188.00716511067,
+      "full_year_cost_usd": 77190.83913488257,
+      "total_tardiness_job_weeks": 6,
+      "late_jobs": 4,
+      "max_tardiness_weeks": 2
+     },
+     "all_hour_priced": {
+      "rep_network_cost_usd": 35562.159756001085,
+      "full_year_cost_usd": 35562.15975599267,
+      "total_tardiness_job_weeks": 8,
+      "late_jobs": 2,
+      "max_tardiness_weeks": 4
+     }
+    },
+    {
+     "lambda": 5000,
+     "label": "soft",
+     "rep_priced": {
+      "rep_network_cost_usd": -157858.36199893057,
+      "full_year_cost_usd": 83695.61104600868,
+      "total_tardiness_job_weeks": 1,
+      "late_jobs": 1,
+      "max_tardiness_weeks": 1
+     },
+     "all_hour_priced": {
+      "rep_network_cost_usd": 57070.79111175984,
+      "full_year_cost_usd": 57070.79111175292,
+      "total_tardiness_job_weeks": 0,
+      "late_jobs": 0,
+      "max_tardiness_weeks": 0
+     }
+    },
+    {
+     "lambda": 10000,
+     "label": "soft",
+     "rep_priced": {
+      "rep_network_cost_usd": -157858.36199893057,
+      "full_year_cost_usd": 83695.61104600868,
+      "total_tardiness_job_weeks": 1,
+      "late_jobs": 1,
+      "max_tardiness_weeks": 1
+     },
+     "all_hour_priced": {
+      "rep_network_cost_usd": 57070.79111175984,
+      "full_year_cost_usd": 57070.79111175292,
+      "total_tardiness_job_weeks": 0,
+      "late_jobs": 0,
+      "max_tardiness_weeks": 0
+     }
+    },
+    {
+     "lambda": 25000,
+     "label": "soft",
+     "rep_priced": {
+      "rep_network_cost_usd": -147705.5761263296,
+      "full_year_cost_usd": 89711.73907072355,
+      "total_tardiness_job_weeks": 0,
+      "late_jobs": 0,
+      "max_tardiness_weeks": 0
+     },
+     "all_hour_priced": {
+      "rep_network_cost_usd": 57070.79111175984,
+      "full_year_cost_usd": 57070.79111175292,
+      "total_tardiness_job_weeks": 0,
+      "late_jobs": 0,
+      "max_tardiness_weeks": 0
+     }
+    },
+    {
+     "lambda": 50000,
+     "label": "soft",
+     "rep_priced": {
+      "rep_network_cost_usd": -147705.5761263296,
+      "full_year_cost_usd": 89711.73907072355,
+      "total_tardiness_job_weeks": 0,
+      "late_jobs": 0,
+      "max_tardiness_weeks": 0
+     },
+     "all_hour_priced": {
+      "rep_network_cost_usd": 57070.79111175984,
+      "full_year_cost_usd": 57070.79111175292,
+      "total_tardiness_job_weeks": 0,
+      "late_jobs": 0,
+      "max_tardiness_weeks": 0
+     }
+    },
+    {
+     "lambda": 100000,
+     "label": "soft",
+     "rep_priced": {
+      "rep_network_cost_usd": -147705.5761263296,
+      "full_year_cost_usd": 89711.73907072355,
+      "total_tardiness_job_weeks": 0,
+      "late_jobs": 0,
+      "max_tardiness_weeks": 0
+     },
+     "all_hour_priced": {
+      "rep_network_cost_usd": 57070.79111175984,
+      "full_year_cost_usd": 57070.79111175292,
+      "total_tardiness_job_weeks": 0,
+      "late_jobs": 0,
+      "max_tardiness_weeks": 0
+     }
+    },
+    {
+     "lambda": 0.01,
+     "label": "soft_0plus",
+     "rep_priced": {
+      "rep_network_cost_usd": -166379.0045451522,
+      "full_year_cost_usd": 112097.88652228614,
+      "total_tardiness_job_weeks": 12,
+      "late_jobs": 4,
+      "max_tardiness_weeks": 4
+     },
+     "all_hour_priced": {
+      "rep_network_cost_usd": 32548.768826253712,
+      "full_year_cost_usd": 32548.768826246625,
+      "total_tardiness_job_weeks": 19,
+      "late_jobs": 5,
+      "max_tardiness_weeks": 4
+     }
+    }
+   ],
+   "value_of_flexibility_lambda0": {
+    "rep_priced": {
+     "optimized_objective_saving_usd": 18673.428418822587,
+     "full_year_saving_usd_solver_pick": -22386.14745156259,
+     "full_year_saving_usd_least_tardiness_tiebreak": -22386.14745156259,
+     "full_year_saving_pct_solver_pick": -24.953420459182766
+    },
+    "all_hour_priced": {
+     "optimized_objective_saving_usd": 24522.02228550613,
+     "full_year_saving_usd_solver_pick": 24522.022285506297,
+     "full_year_saving_usd_least_tardiness_tiebreak": 24522.022285506297,
+     "full_year_saving_pct_solver_pick": 42.967727988015106
+    }
+   },
+   "breakpoints_usd_per_weighted_job_week": {
+    "rep_priced": {
+     "unit": [
+      {
+       "tardiness_from": 1,
+       "tardiness_to": 0,
+       "crossing_lambda": 10152.785872600973
+      },
+      {
+       "tardiness_from": 3,
+       "tardiness_to": 1,
+       "crossing_lambda": 2490.736564002
+      },
+      {
+       "tardiness_from": 6,
+       "tardiness_to": 3,
+       "crossing_lambda": 1116.057346058699
+      },
+      {
+       "tardiness_from": 12,
+       "tardiness_to": 6,
+       "crossing_lambda": 31.83289667358622
+      }
+     ],
+     "duration": [
+      {
+       "tardiness_from": 3,
+       "tardiness_to": 0,
+       "crossing_lambda": 3384.2619575336576
+      },
+      {
+       "tardiness_from": 7,
+       "tardiness_to": 3,
+       "crossing_lambda": 1245.368282001
+      },
+      {
+       "tardiness_from": 13,
+       "tardiness_to": 7,
+       "crossing_lambda": 558.0286730293495
+      },
+      {
+       "tardiness_from": 27,
+       "tardiness_to": 13,
+       "crossing_lambda": 13.642670002965522
+      }
+     ]
+    },
+    "all_hour_priced": {
+     "unit": [
+      {
+       "tardiness_from": 3,
+       "tardiness_to": 0,
+       "crossing_lambda": 4384.070541563754
+      },
+      {
+       "tardiness_from": 4,
+       "tardiness_to": 3,
+       "crossing_lambda": 2426.4742801385
+      },
+      {
+       "tardiness_from": 8,
+       "tardiness_to": 4,
+       "crossing_lambda": 1482.4863627322484
+      },
+      {
+       "tardiness_from": 9,
+       "tardiness_to": 8,
+       "crossing_lambda": 775.360684572719
+      },
+      {
+       "tardiness_from": 11,
+       "tardiness_to": 9,
+       "crossing_lambda": 499.2982748891227
+      },
+      {
+       "tardiness_from": 19,
+       "tardiness_to": 11,
+       "crossing_lambda": 154.92921192455105
+      }
+     ],
+     "duration": [
+      {
+       "tardiness_from": 6,
+       "tardiness_to": 0,
+       "crossing_lambda": 2192.035270781877
+      },
+      {
+       "tardiness_from": 8,
+       "tardiness_to": 6,
+       "crossing_lambda": 1213.23714006925
+      },
+      {
+       "tardiness_from": 16,
+       "tardiness_to": 8,
+       "crossing_lambda": 741.2431813661242
+      },
+      {
+       "tardiness_from": 18,
+       "tardiness_to": 16,
+       "crossing_lambda": 387.6803422863595
+      },
+      {
+       "tardiness_from": 38,
+       "tardiness_to": 18,
+       "crossing_lambda": 111.9015122587327
+      }
+     ]
+    }
+   },
+   "weighted_rows": {
+    "rep_priced": [
+     {
+      "weighting": "duration",
+      "lambda_usd_per_job_week": null,
+      "label": "hard",
+      "rep_network_cost_usd": -147705.5761263296,
+      "full_year_cost_usd": 89711.73907072355,
+      "total_tardiness_job_weeks": 0,
+      "weighted_tardiness": 0,
+      "late_jobs": 0
+     },
+     {
+      "weighting": "duration",
+      "lambda_usd_per_job_week": 0,
+      "label": "soft",
+      "rep_network_cost_usd": -166379.0045451522,
+      "full_year_cost_usd": 112097.88652228614,
+      "total_tardiness_job_weeks": 12,
+      "weighted_tardiness": 27,
+      "late_jobs": 4
+     },
+     {
+      "weighting": "duration",
+      "lambda_usd_per_job_week": 250,
+      "label": "soft",
+      "rep_network_cost_usd": -166188.00716511067,
+      "full_year_cost_usd": 77190.83913488257,
+      "total_tardiness_job_weeks": 6,
+      "weighted_tardiness": 13,
+      "late_jobs": 4
+     },
+     {
+      "weighting": "duration",
+      "lambda_usd_per_job_week": 500,
+      "label": "soft",
+      "rep_network_cost_usd": -166188.00716511067,
+      "full_year_cost_usd": 77190.83913488257,
+      "total_tardiness_job_weeks": 6,
+      "weighted_tardiness": 13,
+      "late_jobs": 4
+     },
+     {
+      "weighting": "duration",
+      "lambda_usd_per_job_week": 1000,
+      "label": "soft",
+      "rep_network_cost_usd": -162839.83512693457,
+      "full_year_cost_usd": 80897.4252811203,
+      "total_tardiness_job_weeks": 3,
+      "weighted_tardiness": 7,
+      "late_jobs": 2
+     },
+     {
+      "weighting": "duration",
+      "lambda_usd_per_job_week": 2000,
+      "label": "soft",
+      "rep_network_cost_usd": -157858.36199893057,
+      "full_year_cost_usd": 83695.61104600868,
+      "total_tardiness_job_weeks": 1,
+      "weighted_tardiness": 3,
+      "late_jobs": 1
+     },
+     {
+      "weighting": "duration",
+      "lambda_usd_per_job_week": 3000,
+      "label": "soft",
+      "rep_network_cost_usd": -157858.36199893057,
+      "full_year_cost_usd": 83695.61104600868,
+      "total_tardiness_job_weeks": 1,
+      "weighted_tardiness": 3,
+      "late_jobs": 1
+     },
+     {
+      "weighting": "duration",
+      "lambda_usd_per_job_week": 5000,
+      "label": "soft",
+      "rep_network_cost_usd": -147705.5761263296,
+      "full_year_cost_usd": 89711.73907072355,
+      "total_tardiness_job_weeks": 0,
+      "weighted_tardiness": 0,
+      "late_jobs": 0
+     },
+     {
+      "weighting": "duration",
+      "lambda_usd_per_job_week": 7500,
+      "label": "soft",
+      "rep_network_cost_usd": -147705.5761263296,
+      "full_year_cost_usd": 89711.73907072355,
+      "total_tardiness_job_weeks": 0,
+      "weighted_tardiness": 0,
+      "late_jobs": 0
+     },
+     {
+      "weighting": "duration",
+      "lambda_usd_per_job_week": 10000,
+      "label": "soft",
+      "rep_network_cost_usd": -147705.5761263296,
+      "full_year_cost_usd": 89711.73907072355,
+      "total_tardiness_job_weeks": 0,
+      "weighted_tardiness": 0,
+      "late_jobs": 0
+     },
+     {
+      "weighting": "duration",
+      "lambda_usd_per_job_week": 12500,
+      "label": "soft",
+      "rep_network_cost_usd": -147705.5761263296,
+      "full_year_cost_usd": 89711.73907072355,
+      "total_tardiness_job_weeks": 0,
+      "weighted_tardiness": 0,
+      "late_jobs": 0
+     },
+     {
+      "weighting": "duration",
+      "lambda_usd_per_job_week": 15000,
+      "label": "soft",
+      "rep_network_cost_usd": -147705.5761263296,
+      "full_year_cost_usd": 89711.73907072355,
+      "total_tardiness_job_weeks": 0,
+      "weighted_tardiness": 0,
+      "late_jobs": 0
+     },
+     {
+      "weighting": "duration",
+      "lambda_usd_per_job_week": 17500,
+      "label": "soft",
+      "rep_network_cost_usd": -147705.5761263296,
+      "full_year_cost_usd": 89711.73907072355,
+      "total_tardiness_job_weeks": 0,
+      "weighted_tardiness": 0,
+      "late_jobs": 0
+     },
+     {
+      "weighting": "duration",
+      "lambda_usd_per_job_week": 20000,
+      "label": "soft",
+      "rep_network_cost_usd": -147705.5761263296,
+      "full_year_cost_usd": 89711.73907072355,
+      "total_tardiness_job_weeks": 0,
+      "weighted_tardiness": 0,
+      "late_jobs": 0
+     },
+     {
+      "weighting": "duration",
+      "lambda_usd_per_job_week": 25000,
+      "label": "soft",
+      "rep_network_cost_usd": -147705.5761263296,
+      "full_year_cost_usd": 89711.73907072355,
+      "total_tardiness_job_weeks": 0,
+      "weighted_tardiness": 0,
+      "late_jobs": 0
+     },
+     {
+      "weighting": "duration",
+      "lambda_usd_per_job_week": 30000,
+      "label": "soft",
+      "rep_network_cost_usd": -147705.5761263296,
+      "full_year_cost_usd": 89711.73907072355,
+      "total_tardiness_job_weeks": 0,
+      "weighted_tardiness": 0,
+      "late_jobs": 0
+     },
+     {
+      "weighting": "duration",
+      "lambda_usd_per_job_week": 40000,
+      "label": "soft",
+      "rep_network_cost_usd": -147705.5761263296,
+      "full_year_cost_usd": 89711.73907072355,
+      "total_tardiness_job_weeks": 0,
+      "weighted_tardiness": 0,
+      "late_jobs": 0
+     },
+     {
+      "weighting": "duration",
+      "lambda_usd_per_job_week": 50000,
+      "label": "soft",
+      "rep_network_cost_usd": -147705.5761263296,
+      "full_year_cost_usd": 89711.73907072355,
+      "total_tardiness_job_weeks": 0,
+      "weighted_tardiness": 0,
+      "late_jobs": 0
+     },
+     {
+      "weighting": "duration",
+      "lambda_usd_per_job_week": 100000,
+      "label": "soft",
+      "rep_network_cost_usd": -147705.5761263296,
+      "full_year_cost_usd": 89711.73907072355,
+      "total_tardiness_job_weeks": 0,
+      "weighted_tardiness": 0,
+      "late_jobs": 0
+     },
+     {
+      "weighting": "duration",
+      "lambda_usd_per_job_week": 0.01,
+      "label": "soft_0plus",
+      "rep_network_cost_usd": -166379.0045451522,
+      "full_year_cost_usd": 112097.88652228614,
+      "total_tardiness_job_weeks": 12,
+      "weighted_tardiness": 27,
+      "late_jobs": 4
+     }
+    ],
+    "all_hour_priced": [
+     {
+      "weighting": "duration",
+      "lambda_usd_per_job_week": null,
+      "label": "hard",
+      "rep_network_cost_usd": 57070.79111175984,
+      "full_year_cost_usd": 57070.79111175292,
+      "total_tardiness_job_weeks": 0,
+      "weighted_tardiness": 0,
+      "late_jobs": 0
+     },
+     {
+      "weighting": "duration",
+      "lambda_usd_per_job_week": 0,
+      "label": "soft",
+      "rep_network_cost_usd": 32548.768826253712,
+      "full_year_cost_usd": 32548.768826246625,
+      "total_tardiness_job_weeks": 19,
+      "weighted_tardiness": 38,
+      "late_jobs": 5
+     },
+     {
+      "weighting": "duration",
+      "lambda_usd_per_job_week": 250,
+      "label": "soft",
+      "rep_network_cost_usd": 34786.799071428366,
+      "full_year_cost_usd": 34786.799071420486,
+      "total_tardiness_job_weeks": 9,
+      "weighted_tardiness": 18,
+      "late_jobs": 3
+     },
+     {
+      "weighting": "duration",
+      "lambda_usd_per_job_week": 500,
+      "label": "soft",
+      "rep_network_cost_usd": 35562.159756001085,
+      "full_year_cost_usd": 35562.15975599267,
+      "total_tardiness_job_weeks": 8,
+      "weighted_tardiness": 16,
+      "late_jobs": 2
+     },
+     {
+      "weighting": "duration",
+      "lambda_usd_per_job_week": 1000,
+      "label": "soft",
+      "rep_network_cost_usd": 41492.10520693008,
+      "full_year_cost_usd": 41492.105206927525,
+      "total_tardiness_job_weeks": 4,
+      "weighted_tardiness": 8,
+      "late_jobs": 2
+     },
+     {
+      "weighting": "duration",
+      "lambda_usd_per_job_week": 2000,
+      "label": "soft",
+      "rep_network_cost_usd": 43918.57948706858,
+      "full_year_cost_usd": 43918.57948706682,
+      "total_tardiness_job_weeks": 3,
+      "weighted_tardiness": 6,
+      "late_jobs": 1
+     },
+     {
+      "weighting": "duration",
+      "lambda_usd_per_job_week": 3000,
+      "label": "soft",
+      "rep_network_cost_usd": 57070.79111175984,
+      "full_year_cost_usd": 57070.79111175292,
+      "total_tardiness_job_weeks": 0,
+      "weighted_tardiness": 0,
+      "late_jobs": 0
+     },
+     {
+      "weighting": "duration",
+      "lambda_usd_per_job_week": 5000,
+      "label": "soft",
+      "rep_network_cost_usd": 57070.79111175984,
+      "full_year_cost_usd": 57070.79111175292,
+      "total_tardiness_job_weeks": 0,
+      "weighted_tardiness": 0,
+      "late_jobs": 0
+     },
+     {
+      "weighting": "duration",
+      "lambda_usd_per_job_week": 7500,
+      "label": "soft",
+      "rep_network_cost_usd": 57070.79111175984,
+      "full_year_cost_usd": 57070.79111175292,
+      "total_tardiness_job_weeks": 0,
+      "weighted_tardiness": 0,
+      "late_jobs": 0
+     },
+     {
+      "weighting": "duration",
+      "lambda_usd_per_job_week": 10000,
+      "label": "soft",
+      "rep_network_cost_usd": 57070.79111175984,
+      "full_year_cost_usd": 57070.79111175292,
+      "total_tardiness_job_weeks": 0,
+      "weighted_tardiness": 0,
+      "late_jobs": 0
+     },
+     {
+      "weighting": "duration",
+      "lambda_usd_per_job_week": 12500,
+      "label": "soft",
+      "rep_network_cost_usd": 57070.79111175984,
+      "full_year_cost_usd": 57070.79111175292,
+      "total_tardiness_job_weeks": 0,
+      "weighted_tardiness": 0,
+      "late_jobs": 0
+     },
+     {
+      "weighting": "duration",
+      "lambda_usd_per_job_week": 15000,
+      "label": "soft",
+      "rep_network_cost_usd": 57070.79111175984,
+      "full_year_cost_usd": 57070.79111175292,
+      "total_tardiness_job_weeks": 0,
+      "weighted_tardiness": 0,
+      "late_jobs": 0
+     },
+     {
+      "weighting": "duration",
+      "lambda_usd_per_job_week": 17500,
+      "label": "soft",
+      "rep_network_cost_usd": 57070.79111175984,
+      "full_year_cost_usd": 57070.79111175292,
+      "total_tardiness_job_weeks": 0,
+      "weighted_tardiness": 0,
+      "late_jobs": 0
+     },
+     {
+      "weighting": "duration",
+      "lambda_usd_per_job_week": 20000,
+      "label": "soft",
+      "rep_network_cost_usd": 57070.79111175984,
+      "full_year_cost_usd": 57070.79111175292,
+      "total_tardiness_job_weeks": 0,
+      "weighted_tardiness": 0,
+      "late_jobs": 0
+     },
+     {
+      "weighting": "duration",
+      "lambda_usd_per_job_week": 25000,
+      "label": "soft",
+      "rep_network_cost_usd": 57070.79111175984,
+      "full_year_cost_usd": 57070.79111175292,
+      "total_tardiness_job_weeks": 0,
+      "weighted_tardiness": 0,
+      "late_jobs": 0
+     },
+     {
+      "weighting": "duration",
+      "lambda_usd_per_job_week": 30000,
+      "label": "soft",
+      "rep_network_cost_usd": 57070.79111175984,
+      "full_year_cost_usd": 57070.79111175292,
+      "total_tardiness_job_weeks": 0,
+      "weighted_tardiness": 0,
+      "late_jobs": 0
+     },
+     {
+      "weighting": "duration",
+      "lambda_usd_per_job_week": 40000,
+      "label": "soft",
+      "rep_network_cost_usd": 57070.79111175984,
+      "full_year_cost_usd": 57070.79111175292,
+      "total_tardiness_job_weeks": 0,
+      "weighted_tardiness": 0,
+      "late_jobs": 0
+     },
+     {
+      "weighting": "duration",
+      "lambda_usd_per_job_week": 50000,
+      "label": "soft",
+      "rep_network_cost_usd": 57070.79111175984,
+      "full_year_cost_usd": 57070.79111175292,
+      "total_tardiness_job_weeks": 0,
+      "weighted_tardiness": 0,
+      "late_jobs": 0
+     },
+     {
+      "weighting": "duration",
+      "lambda_usd_per_job_week": 100000,
+      "label": "soft",
+      "rep_network_cost_usd": 57070.79111175984,
+      "full_year_cost_usd": 57070.79111175292,
+      "total_tardiness_job_weeks": 0,
+      "weighted_tardiness": 0,
+      "late_jobs": 0
+     },
+     {
+      "weighting": "duration",
+      "lambda_usd_per_job_week": 0.01,
+      "label": "soft_0plus",
+      "rep_network_cost_usd": 32548.768826253712,
+      "full_year_cost_usd": 32548.768826246625,
+      "total_tardiness_job_weeks": 19,
+      "weighted_tardiness": 38,
+      "late_jobs": 5
+     }
+    ]
+   }
+  },
+  "s43_j10_k2_narrow": {
+   "rows": [
+    {
+     "lambda": null,
+     "label": "hard",
+     "rep_priced": {
+      "rep_network_cost_usd": 13242.932059844956,
+      "full_year_cost_usd": 201412.29424171377,
+      "total_tardiness_job_weeks": 0,
+      "late_jobs": 0,
+      "max_tardiness_weeks": 0
+     },
+     "all_hour_priced": {
+      "rep_network_cost_usd": 105545.44668166898,
+      "full_year_cost_usd": 105545.44668166555,
+      "total_tardiness_job_weeks": 0,
+      "late_jobs": 0,
+      "max_tardiness_weeks": 0
+     }
+    },
+    {
+     "lambda": 0,
+     "label": "soft",
+     "rep_priced": {
+      "rep_network_cost_usd": -8060.81372669898,
+      "full_year_cost_usd": 178754.75636741964,
+      "total_tardiness_job_weeks": 12,
+      "late_jobs": 5,
+      "max_tardiness_weeks": 4
+     },
+     "all_hour_priced": {
+      "rep_network_cost_usd": 40398.97518830653,
+      "full_year_cost_usd": 40398.975188314056,
+      "total_tardiness_job_weeks": 17,
+      "late_jobs": 7,
+      "max_tardiness_weeks": 4
+     }
+    },
+    {
+     "lambda": 1000,
+     "label": "soft",
+     "rep_priced": {
+      "rep_network_cost_usd": -7243.747941634618,
+      "full_year_cost_usd": 191280.66684696445,
+      "total_tardiness_job_weeks": 3,
+      "late_jobs": 3,
+      "max_tardiness_weeks": 1
+     },
+     "all_hour_priced": {
+      "rep_network_cost_usd": 43892.72845491767,
+      "full_year_cost_usd": 43892.72845491786,
+      "total_tardiness_job_weeks": 2,
+      "late_jobs": 2,
+      "max_tardiness_weeks": 1
+     }
+    },
+    {
+     "lambda": 5000,
+     "label": "soft",
+     "rep_priced": {
+      "rep_network_cost_usd": -4379.966754397377,
+      "full_year_cost_usd": 191729.0627766446,
+      "total_tardiness_job_weeks": 1,
+      "late_jobs": 1,
+      "max_tardiness_weeks": 1
+     },
+     "all_hour_priced": {
+      "rep_network_cost_usd": 47652.17634733487,
+      "full_year_cost_usd": 47652.1763473345,
+      "total_tardiness_job_weeks": 1,
+      "late_jobs": 1,
+      "max_tardiness_weeks": 1
+     }
+    },
+    {
+     "lambda": 10000,
+     "label": "soft",
+     "rep_priced": {
+      "rep_network_cost_usd": -4379.966754397377,
+      "full_year_cost_usd": 191729.0627766446,
+      "total_tardiness_job_weeks": 1,
+      "late_jobs": 1,
+      "max_tardiness_weeks": 1
+     },
+     "all_hour_priced": {
+      "rep_network_cost_usd": 47652.17634733487,
+      "full_year_cost_usd": 47652.1763473345,
+      "total_tardiness_job_weeks": 1,
+      "late_jobs": 1,
+      "max_tardiness_weeks": 1
+     }
+    },
+    {
+     "lambda": 25000,
+     "label": "soft",
+     "rep_priced": {
+      "rep_network_cost_usd": 13242.932059844956,
+      "full_year_cost_usd": 201412.29424171377,
+      "total_tardiness_job_weeks": 0,
+      "late_jobs": 0,
+      "max_tardiness_weeks": 0
+     },
+     "all_hour_priced": {
+      "rep_network_cost_usd": 47652.17634733487,
+      "full_year_cost_usd": 47652.1763473345,
+      "total_tardiness_job_weeks": 1,
+      "late_jobs": 1,
+      "max_tardiness_weeks": 1
+     }
+    },
+    {
+     "lambda": 50000,
+     "label": "soft",
+     "rep_priced": {
+      "rep_network_cost_usd": 13242.932059844956,
+      "full_year_cost_usd": 201412.29424171377,
+      "total_tardiness_job_weeks": 0,
+      "late_jobs": 0,
+      "max_tardiness_weeks": 0
+     },
+     "all_hour_priced": {
+      "rep_network_cost_usd": 47652.17634733487,
+      "full_year_cost_usd": 47652.1763473345,
+      "total_tardiness_job_weeks": 1,
+      "late_jobs": 1,
+      "max_tardiness_weeks": 1
+     }
+    },
+    {
+     "lambda": 100000,
+     "label": "soft",
+     "rep_priced": {
+      "rep_network_cost_usd": 13242.932059844956,
+      "full_year_cost_usd": 201412.29424171377,
+      "total_tardiness_job_weeks": 0,
+      "late_jobs": 0,
+      "max_tardiness_weeks": 0
+     },
+     "all_hour_priced": {
+      "rep_network_cost_usd": 105545.44668166898,
+      "full_year_cost_usd": 105545.44668166555,
+      "total_tardiness_job_weeks": 0,
+      "late_jobs": 0,
+      "max_tardiness_weeks": 0
+     }
+    },
+    {
+     "lambda": 0.01,
+     "label": "soft_0plus",
+     "rep_priced": {
+      "rep_network_cost_usd": -8060.8137267157435,
+      "full_year_cost_usd": 191956.3327572744,
+      "total_tardiness_job_weeks": 8,
+      "late_jobs": 4,
+      "max_tardiness_weeks": 3
+     },
+     "all_hour_priced": {
+      "rep_network_cost_usd": 40398.97518830653,
+      "full_year_cost_usd": 40398.975188314056,
+      "total_tardiness_job_weeks": 17,
+      "late_jobs": 7,
+      "max_tardiness_weeks": 4
+     }
+    }
+   ],
+   "value_of_flexibility_lambda0": {
+    "rep_priced": {
+     "optimized_objective_saving_usd": 21303.745786543936,
+     "full_year_saving_usd_solver_pick": 22657.537874294125,
+     "full_year_saving_usd_least_tardiness_tiebreak": 9455.96148443938,
+     "full_year_saving_pct_solver_pick": 11.249332102390403
+    },
+    "all_hour_priced": {
+     "optimized_objective_saving_usd": 65146.47149336245,
+     "full_year_saving_usd_solver_pick": 65146.47149335149,
+     "full_year_saving_usd_least_tardiness_tiebreak": 65146.47149335149,
+     "full_year_saving_pct_solver_pick": 61.72362100076097
+    }
+   },
+   "breakpoints_usd_per_weighted_job_week": {
+    "rep_priced": {
+     "unit": [
+      {
+       "tardiness_from": 1,
+       "tardiness_to": 0,
+       "crossing_lambda": 17622.898814242333
+      },
+      {
+       "tardiness_from": 3,
+       "tardiness_to": 1,
+       "crossing_lambda": 1431.8905936186202
+      },
+      {
+       "tardiness_from": 6,
+       "tardiness_to": 3,
+       "crossing_lambda": 258.3219171951835
+      },
+      {
+       "tardiness_from": 12,
+       "tardiness_to": 6,
+       "crossing_lambda": 7.016672246468564
+      }
+     ],
+     "duration": [
+      {
+       "tardiness_from": 2,
+       "tardiness_to": 0,
+       "crossing_lambda": 8811.449407121167
+      },
+      {
+       "tardiness_from": 3,
+       "tardiness_to": 2,
+       "crossing_lambda": 1016.2149897199124
+      },
+      {
+       "tardiness_from": 6,
+       "tardiness_to": 3,
+       "crossing_lambda": 615.8553991724426
+      },
+      {
+       "tardiness_from": 26,
+       "tardiness_to": 6,
+       "crossing_lambda": 40.8532892532181
+      }
+     ]
+    },
+    "all_hour_priced": {
+     "unit": [
+      {
+       "tardiness_from": 1,
+       "tardiness_to": 0,
+       "crossing_lambda": 57893.27033433411
+      },
+      {
+       "tardiness_from": 2,
+       "tardiness_to": 1,
+       "crossing_lambda": 3759.4478924172
+      },
+      {
+       "tardiness_from": 10,
+       "tardiness_to": 2,
+       "crossing_lambda": 315.9752574933227
+      },
+      {
+       "tardiness_from": 17,
+       "tardiness_to": 10,
+       "crossing_lambda": 137.99302952350783
+      }
+     ],
+     "duration": [
+      {
+       "tardiness_from": 2,
+       "tardiness_to": 0,
+       "crossing_lambda": 28946.635167167056
+      },
+      {
+       "tardiness_from": 4,
+       "tardiness_to": 2,
+       "crossing_lambda": 1879.7239462086
+      },
+      {
+       "tardiness_from": 34,
+       "tardiness_to": 4,
+       "crossing_lambda": 116.45844222037121
+      }
+     ]
+    }
+   },
+   "weighted_rows": {
+    "rep_priced": [
+     {
+      "weighting": "duration",
+      "lambda_usd_per_job_week": null,
+      "label": "hard",
+      "rep_network_cost_usd": 13242.932059844956,
+      "full_year_cost_usd": 201412.29424171377,
+      "total_tardiness_job_weeks": 0,
+      "weighted_tardiness": 0,
+      "late_jobs": 0
+     },
+     {
+      "weighting": "duration",
+      "lambda_usd_per_job_week": 0,
+      "label": "soft",
+      "rep_network_cost_usd": -8060.81372669898,
+      "full_year_cost_usd": 178754.75636741964,
+      "total_tardiness_job_weeks": 12,
+      "weighted_tardiness": 26,
+      "late_jobs": 5
+     },
+     {
+      "weighting": "duration",
+      "lambda_usd_per_job_week": 250,
+      "label": "soft",
+      "rep_network_cost_usd": -7243.747941634618,
+      "full_year_cost_usd": 191280.66684696445,
+      "total_tardiness_job_weeks": 3,
+      "weighted_tardiness": 6,
+      "late_jobs": 3
+     },
+     {
+      "weighting": "duration",
+      "lambda_usd_per_job_week": 500,
+      "label": "soft",
+      "rep_network_cost_usd": -7243.747941634618,
+      "full_year_cost_usd": 191280.66684696445,
+      "total_tardiness_job_weeks": 3,
+      "weighted_tardiness": 6,
+      "late_jobs": 3
+     },
+     {
+      "weighting": "duration",
+      "lambda_usd_per_job_week": 1000,
+      "label": "soft",
+      "rep_network_cost_usd": -5396.18174411729,
+      "full_year_cost_usd": 191627.75828606467,
+      "total_tardiness_job_weeks": 2,
+      "weighted_tardiness": 3,
+      "late_jobs": 2
+     },
+     {
+      "weighting": "duration",
+      "lambda_usd_per_job_week": 2000,
+      "label": "soft",
+      "rep_network_cost_usd": -4379.966754397377,
+      "full_year_cost_usd": 191729.0627766446,
+      "total_tardiness_job_weeks": 1,
+      "weighted_tardiness": 2,
+      "late_jobs": 1
+     },
+     {
+      "weighting": "duration",
+      "lambda_usd_per_job_week": 3000,
+      "label": "soft",
+      "rep_network_cost_usd": -4379.966754397377,
+      "full_year_cost_usd": 191729.0627766446,
+      "total_tardiness_job_weeks": 1,
+      "weighted_tardiness": 2,
+      "late_jobs": 1
+     },
+     {
+      "weighting": "duration",
+      "lambda_usd_per_job_week": 5000,
+      "label": "soft",
+      "rep_network_cost_usd": -4379.966754397377,
+      "full_year_cost_usd": 191729.0627766446,
+      "total_tardiness_job_weeks": 1,
+      "weighted_tardiness": 2,
+      "late_jobs": 1
+     },
+     {
+      "weighting": "duration",
+      "lambda_usd_per_job_week": 7500,
+      "label": "soft",
+      "rep_network_cost_usd": -4379.966754397377,
+      "full_year_cost_usd": 191729.0627766446,
+      "total_tardiness_job_weeks": 1,
+      "weighted_tardiness": 2,
+      "late_jobs": 1
+     },
+     {
+      "weighting": "duration",
+      "lambda_usd_per_job_week": 10000,
+      "label": "soft",
+      "rep_network_cost_usd": 13242.932059844956,
+      "full_year_cost_usd": 201412.29424171377,
+      "total_tardiness_job_weeks": 0,
+      "weighted_tardiness": 0,
+      "late_jobs": 0
+     },
+     {
+      "weighting": "duration",
+      "lambda_usd_per_job_week": 12500,
+      "label": "soft",
+      "rep_network_cost_usd": 13242.932059844956,
+      "full_year_cost_usd": 201412.29424171377,
+      "total_tardiness_job_weeks": 0,
+      "weighted_tardiness": 0,
+      "late_jobs": 0
+     },
+     {
+      "weighting": "duration",
+      "lambda_usd_per_job_week": 15000,
+      "label": "soft",
+      "rep_network_cost_usd": 13242.932059844956,
+      "full_year_cost_usd": 201412.29424171377,
+      "total_tardiness_job_weeks": 0,
+      "weighted_tardiness": 0,
+      "late_jobs": 0
+     },
+     {
+      "weighting": "duration",
+      "lambda_usd_per_job_week": 17500,
+      "label": "soft",
+      "rep_network_cost_usd": 13242.932059844956,
+      "full_year_cost_usd": 201412.29424171377,
+      "total_tardiness_job_weeks": 0,
+      "weighted_tardiness": 0,
+      "late_jobs": 0
+     },
+     {
+      "weighting": "duration",
+      "lambda_usd_per_job_week": 20000,
+      "label": "soft",
+      "rep_network_cost_usd": 13242.932059844956,
+      "full_year_cost_usd": 201412.29424171377,
+      "total_tardiness_job_weeks": 0,
+      "weighted_tardiness": 0,
+      "late_jobs": 0
+     },
+     {
+      "weighting": "duration",
+      "lambda_usd_per_job_week": 25000,
+      "label": "soft",
+      "rep_network_cost_usd": 13242.932059844956,
+      "full_year_cost_usd": 201412.29424171377,
+      "total_tardiness_job_weeks": 0,
+      "weighted_tardiness": 0,
+      "late_jobs": 0
+     },
+     {
+      "weighting": "duration",
+      "lambda_usd_per_job_week": 30000,
+      "label": "soft",
+      "rep_network_cost_usd": 13242.932059844956,
+      "full_year_cost_usd": 201412.29424171377,
+      "total_tardiness_job_weeks": 0,
+      "weighted_tardiness": 0,
+      "late_jobs": 0
+     },
+     {
+      "weighting": "duration",
+      "lambda_usd_per_job_week": 40000,
+      "label": "soft",
+      "rep_network_cost_usd": 13242.932059844956,
+      "full_year_cost_usd": 201412.29424171377,
+      "total_tardiness_job_weeks": 0,
+      "weighted_tardiness": 0,
+      "late_jobs": 0
+     },
+     {
+      "weighting": "duration",
+      "lambda_usd_per_job_week": 50000,
+      "label": "soft",
+      "rep_network_cost_usd": 13242.932059844956,
+      "full_year_cost_usd": 201412.29424171377,
+      "total_tardiness_job_weeks": 0,
+      "weighted_tardiness": 0,
+      "late_jobs": 0
+     },
+     {
+      "weighting": "duration",
+      "lambda_usd_per_job_week": 100000,
+      "label": "soft",
+      "rep_network_cost_usd": 13242.932059844956,
+      "full_year_cost_usd": 201412.29424171377,
+      "total_tardiness_job_weeks": 0,
+      "weighted_tardiness": 0,
+      "late_jobs": 0
+     },
+     {
+      "weighting": "duration",
+      "lambda_usd_per_job_week": 0.01,
+      "label": "soft_0plus",
+      "rep_network_cost_usd": -8060.8137267157435,
+      "full_year_cost_usd": 191956.3327572744,
+      "total_tardiness_job_weeks": 8,
+      "weighted_tardiness": 20,
+      "late_jobs": 4
+     }
+    ],
+    "all_hour_priced": [
+     {
+      "weighting": "duration",
+      "lambda_usd_per_job_week": null,
+      "label": "hard",
+      "rep_network_cost_usd": 105545.44668166898,
+      "full_year_cost_usd": 105545.44668166555,
+      "total_tardiness_job_weeks": 0,
+      "weighted_tardiness": 0,
+      "late_jobs": 0
+     },
+     {
+      "weighting": "duration",
+      "lambda_usd_per_job_week": 0,
+      "label": "soft",
+      "rep_network_cost_usd": 40398.97518830653,
+      "full_year_cost_usd": 40398.975188314056,
+      "total_tardiness_job_weeks": 17,
+      "weighted_tardiness": 34,
+      "late_jobs": 7
+     },
+     {
+      "weighting": "duration",
+      "lambda_usd_per_job_week": 250,
+      "label": "soft",
+      "rep_network_cost_usd": 43892.72845491767,
+      "full_year_cost_usd": 43892.72845491786,
+      "total_tardiness_job_weeks": 2,
+      "weighted_tardiness": 4,
+      "late_jobs": 2
+     },
+     {
+      "weighting": "duration",
+      "lambda_usd_per_job_week": 500,
+      "label": "soft",
+      "rep_network_cost_usd": 43892.72845491767,
+      "full_year_cost_usd": 43892.72845491786,
+      "total_tardiness_job_weeks": 2,
+      "weighted_tardiness": 4,
+      "late_jobs": 2
+     },
+     {
+      "weighting": "duration",
+      "lambda_usd_per_job_week": 1000,
+      "label": "soft",
+      "rep_network_cost_usd": 43892.72845491767,
+      "full_year_cost_usd": 43892.72845491786,
+      "total_tardiness_job_weeks": 2,
+      "weighted_tardiness": 4,
+      "late_jobs": 2
+     },
+     {
+      "weighting": "duration",
+      "lambda_usd_per_job_week": 2000,
+      "label": "soft",
+      "rep_network_cost_usd": 47652.17634733487,
+      "full_year_cost_usd": 47652.1763473345,
+      "total_tardiness_job_weeks": 1,
+      "weighted_tardiness": 2,
+      "late_jobs": 1
+     },
+     {
+      "weighting": "duration",
+      "lambda_usd_per_job_week": 3000,
+      "label": "soft",
+      "rep_network_cost_usd": 47652.17634733487,
+      "full_year_cost_usd": 47652.1763473345,
+      "total_tardiness_job_weeks": 1,
+      "weighted_tardiness": 2,
+      "late_jobs": 1
+     },
+     {
+      "weighting": "duration",
+      "lambda_usd_per_job_week": 5000,
+      "label": "soft",
+      "rep_network_cost_usd": 47652.17634733487,
+      "full_year_cost_usd": 47652.1763473345,
+      "total_tardiness_job_weeks": 1,
+      "weighted_tardiness": 2,
+      "late_jobs": 1
+     },
+     {
+      "weighting": "duration",
+      "lambda_usd_per_job_week": 7500,
+      "label": "soft",
+      "rep_network_cost_usd": 47652.17634733487,
+      "full_year_cost_usd": 47652.1763473345,
+      "total_tardiness_job_weeks": 1,
+      "weighted_tardiness": 2,
+      "late_jobs": 1
+     },
+     {
+      "weighting": "duration",
+      "lambda_usd_per_job_week": 10000,
+      "label": "soft",
+      "rep_network_cost_usd": 47652.17634733487,
+      "full_year_cost_usd": 47652.1763473345,
+      "total_tardiness_job_weeks": 1,
+      "weighted_tardiness": 2,
+      "late_jobs": 1
+     },
+     {
+      "weighting": "duration",
+      "lambda_usd_per_job_week": 12500,
+      "label": "soft",
+      "rep_network_cost_usd": 47652.17634733487,
+      "full_year_cost_usd": 47652.1763473345,
+      "total_tardiness_job_weeks": 1,
+      "weighted_tardiness": 2,
+      "late_jobs": 1
+     },
+     {
+      "weighting": "duration",
+      "lambda_usd_per_job_week": 15000,
+      "label": "soft",
+      "rep_network_cost_usd": 47652.17634733487,
+      "full_year_cost_usd": 47652.1763473345,
+      "total_tardiness_job_weeks": 1,
+      "weighted_tardiness": 2,
+      "late_jobs": 1
+     },
+     {
+      "weighting": "duration",
+      "lambda_usd_per_job_week": 17500,
+      "label": "soft",
+      "rep_network_cost_usd": 47652.17634733487,
+      "full_year_cost_usd": 47652.1763473345,
+      "total_tardiness_job_weeks": 1,
+      "weighted_tardiness": 2,
+      "late_jobs": 1
+     },
+     {
+      "weighting": "duration",
+      "lambda_usd_per_job_week": 20000,
+      "label": "soft",
+      "rep_network_cost_usd": 47652.17634733487,
+      "full_year_cost_usd": 47652.1763473345,
+      "total_tardiness_job_weeks": 1,
+      "weighted_tardiness": 2,
+      "late_jobs": 1
+     },
+     {
+      "weighting": "duration",
+      "lambda_usd_per_job_week": 25000,
+      "label": "soft",
+      "rep_network_cost_usd": 47652.17634733487,
+      "full_year_cost_usd": 47652.1763473345,
+      "total_tardiness_job_weeks": 1,
+      "weighted_tardiness": 2,
+      "late_jobs": 1
+     },
+     {
+      "weighting": "duration",
+      "lambda_usd_per_job_week": 30000,
+      "label": "soft",
+      "rep_network_cost_usd": 105545.44668166898,
+      "full_year_cost_usd": 105545.44668166555,
+      "total_tardiness_job_weeks": 0,
+      "weighted_tardiness": 0,
+      "late_jobs": 0
+     },
+     {
+      "weighting": "duration",
+      "lambda_usd_per_job_week": 40000,
+      "label": "soft",
+      "rep_network_cost_usd": 105545.44668166898,
+      "full_year_cost_usd": 105545.44668166555,
+      "total_tardiness_job_weeks": 0,
+      "weighted_tardiness": 0,
+      "late_jobs": 0
+     },
+     {
+      "weighting": "duration",
+      "lambda_usd_per_job_week": 50000,
+      "label": "soft",
+      "rep_network_cost_usd": 105545.44668166898,
+      "full_year_cost_usd": 105545.44668166555,
+      "total_tardiness_job_weeks": 0,
+      "weighted_tardiness": 0,
+      "late_jobs": 0
+     },
+     {
+      "weighting": "duration",
+      "lambda_usd_per_job_week": 100000,
+      "label": "soft",
+      "rep_network_cost_usd": 105545.44668166898,
+      "full_year_cost_usd": 105545.44668166555,
+      "total_tardiness_job_weeks": 0,
+      "weighted_tardiness": 0,
+      "late_jobs": 0
+     },
+     {
+      "weighting": "duration",
+      "lambda_usd_per_job_week": 0.01,
+      "label": "soft_0plus",
+      "rep_network_cost_usd": 40398.97518830653,
+      "full_year_cost_usd": 40398.975188314056,
+      "total_tardiness_job_weeks": 17,
+      "weighted_tardiness": 34,
+      "late_jobs": 7
+     }
+    ]
+   }
+  }
+ }
+}
