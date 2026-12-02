@@ -554,7 +554,22 @@ python -m rts_maintenance sweep [--config configs/feasibility_study_lte.json] --
 \end{verbatim}
 \end{footnotesize}
 
-{\sloppy \noindent Each extension runs as \code{python -m rts_maintenance.ext_<name>} and writes to \code{results/extensions/<name>/}, with \code{<name>} one of \code{hour_generation}, \code{local_search} (modes \code{rep}, \code{full}, \code{grid}), \code{tardiness} (\code{--full} for all-hour pricing; \code{ext_tardiness_report} draws the table and figure), \code{operating_rules --full-hour-core}, \code{preemption} (then \code{--full-hour-core}, \code{--full-hour}, \code{--summarize}), \code{stochastic} (\code{robust_full}, then \code{all}), \code{corrective_n1 all}, \code{generator_maintenance --full-hour-pricing}, \code{column_generation}, \code{unit_commitment --weeks 9 10} and \code{ac_check}.\par}
+\noindent Each extension writes to \texttt{results/extensions/<name>/}:
+\begin{small}
+\begin{verbatim}
+python -m rts_maintenance.ext_hour_generation
+python -m rts_maintenance.ext_local_search rep | full | grid | summary
+python -m rts_maintenance.ext_tardiness [--full]
+python -m rts_maintenance.ext_operating_rules --full-hour-core
+python -m rts_maintenance.ext_preemption [--full-hour-core | --full-hour | --summarize]
+python -m rts_maintenance.ext_stochastic robust_full ; ... all
+python -m rts_maintenance.ext_corrective_n1 all
+python -m rts_maintenance.ext_generator_maintenance --full-hour-pricing
+python -m rts_maintenance.ext_column_generation
+python -m rts_maintenance.ext_unit_commitment --weeks 9 10
+python -m rts_maintenance.ext_ac_check
+\end{verbatim}
+\end{small}
 
 \noindent Each instance stores SHA-256 hashes of its files and of the processed data, so the validator rejects hand edits. The sweep logs every verdict and resumes from the log. A test suite (\texttt{python -m unittest discover -s tests}, 41 tests) checks data preparation, instance validity, the dispatch and N-1 LPs, the capacity cuts and the classifier.
 
