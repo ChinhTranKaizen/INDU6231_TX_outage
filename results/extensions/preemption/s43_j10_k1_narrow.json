@@ -1,0 +1,533 @@
+{
+  "configurations": 191,
+  "full_hour_pricing": false,
+  "instance": "s43_j10_k1_narrow",
+  "nonpreemptive": {
+    "calendar": {
+      "J001": 14,
+      "J002": 17,
+      "J003": 12,
+      "J004": 17,
+      "J005": 14,
+      "J006": 15,
+      "J007": 18,
+      "J008": 21,
+      "J009": 15,
+      "J010": 20
+    },
+    "full_year_usd": 188601.88731023495,
+    "mip_status": 0,
+    "objective_usd": 15410.968043404631,
+    "replay_check_usd": 188601.88731023495
+  },
+  "pricing_seconds": 1.2532301669707522,
+  "runs": [
+    {
+      "blocks": {
+        "J001": [
+          [
+            13,
+            13
+          ],
+          [
+            15,
+            15
+          ]
+        ],
+        "J002": [
+          [
+            17,
+            17
+          ]
+        ],
+        "J003": [
+          [
+            12,
+            13
+          ]
+        ],
+        "J004": [
+          [
+            15,
+            15
+          ]
+        ],
+        "J005": [
+          [
+            13,
+            13
+          ]
+        ],
+        "J006": [
+          [
+            14,
+            14
+          ],
+          [
+            16,
+            16
+          ]
+        ],
+        "J007": [
+          [
+            14,
+            14
+          ],
+          [
+            18,
+            19
+          ]
+        ],
+        "J008": [
+          [
+            21,
+            23
+          ]
+        ],
+        "J009": [
+          [
+            16,
+            16
+          ],
+          [
+            20,
+            20
+          ]
+        ],
+        "J010": [
+          [
+            18,
+            18
+          ]
+        ]
+      },
+      "extra_week": false,
+      "full_year_net_usd": 108682.2894865644,
+      "full_year_operating_usd": 108682.2894865644,
+      "gap": 0.0,
+      "model_net_usd": 15225.329024325125,
+      "model_operating_usd": 15225.329024325125,
+      "setup_usd": 0,
+      "sigma_usd": 0,
+      "solve_seconds": 0.00360195804387331,
+      "split_job_ids": [
+        "J001",
+        "J006",
+        "J007",
+        "J009"
+      ],
+      "split_jobs": 4,
+      "status": 0,
+      "value_full_year_gross_usd": 79919.59782367054,
+      "value_full_year_net_usd": 79919.59782367054,
+      "value_model_usd": 185.6390190795064
+    },
+    {
+      "blocks": {
+        "J001": [
+          [
+            14,
+            15
+          ]
+        ],
+        "J002": [
+          [
+            17,
+            17
+          ]
+        ],
+        "J003": [
+          [
+            12,
+            13
+          ]
+        ],
+        "J004": [
+          [
+            17,
+            17
+          ]
+        ],
+        "J005": [
+          [
+            16,
+            16
+          ]
+        ],
+        "J006": [
+          [
+            14,
+            15
+          ]
+        ],
+        "J007": [
+          [
+            18,
+            20
+          ]
+        ],
+        "J008": [
+          [
+            21,
+            23
+          ]
+        ],
+        "J009": [
+          [
+            15,
+            16
+          ]
+        ],
+        "J010": [
+          [
+            20,
+            20
+          ]
+        ]
+      },
+      "extra_week": false,
+      "full_year_net_usd": 188601.88731023495,
+      "full_year_operating_usd": 188601.88731023495,
+      "gap": 0.0,
+      "model_net_usd": 15410.968043404631,
+      "model_operating_usd": 15410.968043404631,
+      "setup_usd": 0,
+      "sigma_usd": 5000,
+      "solve_seconds": 0.007088000071235001,
+      "split_job_ids": [],
+      "split_jobs": 0,
+      "status": 0,
+      "value_full_year_gross_usd": 0.0,
+      "value_full_year_net_usd": 0.0,
+      "value_model_usd": 0.0
+    },
+    {
+      "blocks": {
+        "J001": [
+          [
+            14,
+            15
+          ]
+        ],
+        "J002": [
+          [
+            17,
+            17
+          ]
+        ],
+        "J003": [
+          [
+            12,
+            13
+          ]
+        ],
+        "J004": [
+          [
+            17,
+            17
+          ]
+        ],
+        "J005": [
+          [
+            16,
+            16
+          ]
+        ],
+        "J006": [
+          [
+            14,
+            15
+          ]
+        ],
+        "J007": [
+          [
+            18,
+            20
+          ]
+        ],
+        "J008": [
+          [
+            21,
+            23
+          ]
+        ],
+        "J009": [
+          [
+            15,
+            16
+          ]
+        ],
+        "J010": [
+          [
+            20,
+            20
+          ]
+        ]
+      },
+      "extra_week": false,
+      "full_year_net_usd": 188601.88731023495,
+      "full_year_operating_usd": 188601.88731023495,
+      "gap": 0.0,
+      "model_net_usd": 15410.968043404631,
+      "model_operating_usd": 15410.968043404631,
+      "setup_usd": 0,
+      "sigma_usd": 20000,
+      "solve_seconds": 0.010094500030390918,
+      "split_job_ids": [],
+      "split_jobs": 0,
+      "status": 0,
+      "value_full_year_gross_usd": 0.0,
+      "value_full_year_net_usd": 0.0,
+      "value_model_usd": 0.0
+    },
+    {
+      "blocks": {
+        "J001": [
+          [
+            13,
+            13
+          ],
+          [
+            15,
+            16
+          ]
+        ],
+        "J002": [
+          [
+            17,
+            17
+          ]
+        ],
+        "J003": [
+          [
+            12,
+            13
+          ]
+        ],
+        "J004": [
+          [
+            17,
+            17
+          ]
+        ],
+        "J005": [
+          [
+            14,
+            14
+          ]
+        ],
+        "J006": [
+          [
+            15,
+            16
+          ]
+        ],
+        "J007": [
+          [
+            14,
+            14
+          ],
+          [
+            18,
+            20
+          ]
+        ],
+        "J008": [
+          [
+            21,
+            23
+          ]
+        ],
+        "J009": [
+          [
+            15,
+            16
+          ]
+        ],
+        "J010": [
+          [
+            20,
+            20
+          ]
+        ]
+      },
+      "extra_week": true,
+      "full_year_net_usd": 186123.57917250326,
+      "full_year_operating_usd": 186123.57917250326,
+      "gap": 0.0,
+      "model_net_usd": 15393.2081606742,
+      "model_operating_usd": 15393.2081606742,
+      "setup_usd": 0,
+      "sigma_usd": 0,
+      "solve_seconds": 0.012297541019506752,
+      "split_job_ids": [
+        "J001",
+        "J007"
+      ],
+      "split_jobs": 2,
+      "status": 0,
+      "value_full_year_gross_usd": 2478.308137731685,
+      "value_full_year_net_usd": 2478.308137731685,
+      "value_model_usd": 17.759882730431855
+    },
+    {
+      "blocks": {
+        "J001": [
+          [
+            14,
+            15
+          ]
+        ],
+        "J002": [
+          [
+            17,
+            17
+          ]
+        ],
+        "J003": [
+          [
+            12,
+            13
+          ]
+        ],
+        "J004": [
+          [
+            17,
+            17
+          ]
+        ],
+        "J005": [
+          [
+            16,
+            16
+          ]
+        ],
+        "J006": [
+          [
+            14,
+            15
+          ]
+        ],
+        "J007": [
+          [
+            18,
+            20
+          ]
+        ],
+        "J008": [
+          [
+            21,
+            23
+          ]
+        ],
+        "J009": [
+          [
+            15,
+            16
+          ]
+        ],
+        "J010": [
+          [
+            20,
+            20
+          ]
+        ]
+      },
+      "extra_week": true,
+      "full_year_net_usd": 188601.88731023495,
+      "full_year_operating_usd": 188601.88731023495,
+      "gap": 0.0,
+      "model_net_usd": 15410.968043404631,
+      "model_operating_usd": 15410.968043404631,
+      "setup_usd": 0,
+      "sigma_usd": 5000,
+      "solve_seconds": 0.0048639579908922315,
+      "split_job_ids": [],
+      "split_jobs": 0,
+      "status": 0,
+      "value_full_year_gross_usd": 0.0,
+      "value_full_year_net_usd": 0.0,
+      "value_model_usd": 0.0
+    },
+    {
+      "blocks": {
+        "J001": [
+          [
+            14,
+            15
+          ]
+        ],
+        "J002": [
+          [
+            17,
+            17
+          ]
+        ],
+        "J003": [
+          [
+            12,
+            13
+          ]
+        ],
+        "J004": [
+          [
+            17,
+            17
+          ]
+        ],
+        "J005": [
+          [
+            16,
+            16
+          ]
+        ],
+        "J006": [
+          [
+            14,
+            15
+          ]
+        ],
+        "J007": [
+          [
+            18,
+            20
+          ]
+        ],
+        "J008": [
+          [
+            21,
+            23
+          ]
+        ],
+        "J009": [
+          [
+            15,
+            16
+          ]
+        ],
+        "J010": [
+          [
+            20,
+            20
+          ]
+        ]
+      },
+      "extra_week": true,
+      "full_year_net_usd": 188601.88731023495,
+      "full_year_operating_usd": 188601.88731023495,
+      "gap": 0.0,
+      "model_net_usd": 15410.968043404631,
+      "model_operating_usd": 15410.968043404631,
+      "setup_usd": 0,
+      "sigma_usd": 20000,
+      "solve_seconds": 0.01515341701451689,
+      "split_job_ids": [],
+      "split_jobs": 0,
+      "status": 0,
+      "value_full_year_gross_usd": 0.0,
+      "value_full_year_net_usd": 0.0,
+      "value_model_usd": 0.0
+    }
+  ],
+  "total_seconds": 29.04893595795147
+}
