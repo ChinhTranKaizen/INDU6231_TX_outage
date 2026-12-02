@@ -1,0 +1,37 @@
+\subsection{Extension: unit commitment in the weekly configuration cost}\label{sec:ext-uc}
+
+Every model above prices an outage set $S$ with an hourly economic dispatch LP whose thermal units have zero minimum output and no commitment or ramping, so the 168 hours of a week are independent. We test that simplification by pricing $Q_t(S)$ with a 168-hour DC unit commitment (UC) for the 73 thermal units of RTS-GMLC. For week $t$ with hours $H_t$ and thermal set $\Theta$, binary commitment $u_{gh}$ and start indicator $v_{gh}\in[0,1]$,
+\begin{align}
+Q^{\mathrm{UC}}_t(S)=\min\ &\textstyle\sum_{h\in H_t}\Big[\sum_g c_g G_{gh}+\sum_{g\in\Theta} C^{\mathrm{SU}}_g v_{gh}\Big] \notag\\
+\text{s.t. }&\text{(N1)--(N3), (N6) on the topology without } S,\ \text{zero shedding} \tag{U0}\\
+&\underline P_g u_{gh}\le G_{gh}\le \overline P_g u_{gh} && g\in\Theta \tag{U1}\\
+&v_{gh}\ge u_{gh}-u_{g,h-1} && g\in\Theta,\ h>1 \tag{U2}\\
+&\textstyle\sum_{\tau=h-\mathrm{UT}_g+1}^{h} v_{g\tau}\le u_{gh},\quad \sum_{\tau=h-\mathrm{DT}_g+1}^{h} v_{g\tau}\le 1-u_{g,h-\mathrm{DT}_g} && g\in\Theta \tag{U3}\\
+&G_{gh}-G_{g,h-1}\le R_g u_{g,h-1}+\mathrm{SU}_g v_{gh},\quad G_{g,h-1}-G_{gh}\le R_g u_{gh}+\mathrm{SU}_g w_{gh} && g\in\Theta \tag{U4}
+\end{align}
+with $w_{gh}=u_{g,h-1}-u_{gh}+v_{gh}$. Minimum output $\underline P_g$, minimum up and down times (rounded up to whole hours), hourly ramp $R_g$ (60 times the source MW/min) and start cost come from \texttt{gen.csv}; $\mathrm{SU}_g=\max(\underline P_g,R_g)$. The start cost is the warm-start heat times the fuel price (cold-start heat for the nuclear unit, whose warm value is zero in the source). Energy keeps the linear full-load cost $c_g$ of the hourly LP, renewables stay curtailable below availability, and the commitment at the first hour of the week is free and identical for every $S$. Truncated windows in (U3) start at hour 1. With $\underline P_g=0$ and (U2)--(U4) dropped, the model reproduces the sum of the 168 hourly LPs to within \$0.01 per week, which checks the network rows.
+
+\paragraph{Scope.} One week has 83,664 variables, 12,264 of them binary, and 93,693 rows. HiGHS stops at its 240~s limit with a 1.4--1.5\% gap on the intact network, about \$95k per week, which exceeds every configuration increment. MILP pricing therefore cannot rank configurations within our budget, and we price each set two ways. \emph{UC-LP} solves the LP relaxation of (U0)--(U4), a full re-commitment with $u\in[0,1]$, in 3--6~s; its intact cost lies \$1.4k (week 9) and \$2.9k (week 10) below the MILP dual bound. \emph{UC-held} keeps the steam, combined-cycle and nuclear commitment of the intact MILP incumbent, lets the combustion turbines re-commit with $u\in[0,1]$, and re-dispatches in under 1~s. We price weeks 9 and 10 of the core case, which tie for the most configurations (112 each), on all 168 hours. Electrically identical sets, such as either circuit of a parallel pair, share one solve: 45 and 80 distinct topologies. Week 11 (112 topologies) did not fit in one 45-minute run.
+
+\begin{table}[ht]
+\centering\footnotesize
+\caption{Weekly configuration costs under the hourly LP and the weekly unit commitment, core case weeks 9 and 10, all 168 hours per week, USD. Increments are $Q_t(S)-Q_t(\varnothing)$ under the same model. ``Rank'' places the configuration that the full-hour LP calendar uses in that week among the 112 (1 = cheapest). Spearman correlations compare each UC increment with the hourly-LP increment over the 112 configurations. Source: \texttt{results/extensions/unit\_commitment/summary.json}.}\label{tab:ext-uc}
+\begin{tabular}{lrrrrrr}
+\toprule
+& \multicolumn{3}{c}{Week 9} & \multicolumn{3}{c}{Week 10}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+& Hourly LP & UC-LP & UC-held & Hourly LP & UC-LP & UC-held\\
+\midrule
+Intact $Q_t(\varnothing)$ & 5,530,670 & 6,442,206 & 6,537,423 & 5,465,649 & 6,392,163 & 6,488,384\\
+Mean increment & 28,658 & 303 & 7,213 & 59 & 545 & 685\\
+Max increment & 142,265 & 6,924 & 56,127 & 6,152 & 7,715 & 7,439\\
+Min increment & $-5{,}929$ & $-4{,}514$ & $-762$ & $-8{,}041$ & $-4{,}019$ & $-3{,}327$\\
+Spearman vs.\ hourly LP & 1 & 0.09 & 0.71 & 1 & $-0.96$ & $-0.97$\\
+Rank of LP-calendar set & 3 & 104 & 76 & 41 & 67 & 67\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Commitment raises the base cost and compresses the outage cost.} On the intact network the UC adds \$0.91--0.93M per week (16.5--17.0\%) under UC-LP and \$1.01--1.03M (18.2--18.8\%) at the MILP incumbent, of which \$0.41--0.44M is start cost. Minimum output and minimum up times keep coal and combined-cycle units running through low-load hours and curtail free wind and solar. The outage increments shrink instead of growing. In week 9, removing both C31 circuits adds \$73,700 under the hourly LP, \$2,231 under UC-LP and \$11,817 under UC-held, and the mean increment falls from \$28,658 to \$303 and \$7,213. Our reading is that congestion behind an outage mostly curtails renewables, and the UC already curtails them on the intact network, so the outage displaces less zero-cost energy. Several branch effects flip sign. We measure a branch's effect as the mean increment of the configurations that remove it minus the mean of those that keep it. In week 9, B33-1 has effect $-\$5{,}763$ under the hourly LP, $+\$1{,}662$ under UC-LP and $-\$69$ under UC-held. In week 10, AB2 moves from $+\$4{,}811$ to $-\$4{,}423$ and C15 from $-\$3{,}109$ to $+\$1{,}953$ under UC-LP, and UC-held agrees with UC-LP within \$550 on both. Week 10's ranking reverses (Spearman $-0.96$ and $-0.97$). The best set per week changes in both weeks under both UC pricings, and the set the LP calendar uses in week 9 (B33-1, B33-2) drops from rank 3 to rank 104 under UC-LP.
+
+\paragraph{The calendar changes.} We replaced the hourly-LP increments of weeks 9 and 10 with UC increments, kept the full-hour LP prices of the other 11 active weeks, and re-solved the configuration MILP. Under UC-LP prices, 7 of 10 jobs move (J001 5$\to$8, J002 6$\to$9, J003 9$\to$8, J004 9$\to$8, J006 11$\to$9, J007 10$\to$11, J009 11$\to$9). Under UC-held prices, 5 move (J003, J004, J006, J007, J009 as above). In weeks 9 and 10 the new calendars cost $-\$6{,}934$ (UC-LP) and $-\$2{,}029$ (UC-held) where the LP calendar costs $+\$5{,}370$ and $+\$6{,}532$, a UC saving of \$12.3k and \$8.6k. Replayed on all 8,736 hours with the hourly LP, the same calendars cost \$98,354 and \$67,448 against the LP optimum of \$57,071. Hour independence therefore changes the calendar on this system. Both UC pricings are approximations whose error against an exact UC (up to \$95k per week) exceeds the increments, so we trust the two findings both pricings share (the largest week-9 increments shrink, with the mean falling by a factor of 4 to 95, and the week-10 ranking reverses) and treat the individual increments and the new calendars as indicative. The hybrid calendars also mix two cost models across weeks. An exact answer needs a UC MILP closed to about $10^{-5}$ relative gap per configuration, or a decomposition that prices increments directly.
