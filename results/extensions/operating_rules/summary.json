@@ -1,0 +1,2654 @@
+{
+ "units": "USD above the unconstrained optimum of the same pricing resolution; 'year' = replay on all 8,736 hours; 'model' = MILP objective on the pricing hours",
+ "exact_column": "s42_j10_k2_narrow_fullhour: pricing and MILP on all 8,736 hours, price = optimum(rule) - optimum(none)",
+ "rep_columns": "representative-hour pricing (156 hours); year price = replay(rule calendar) - replay(unconstrained calendar)",
+ "instances": {
+  "s42_j10_k1_narrow": {
+   "full_hour_pricing": false,
+   "configurations": 230,
+   "pricing_seconds": 1.6528133749961853,
+   "base_year_usd": 86526.61209492582,
+   "base_model_usd": -75969.03463060502,
+   "base_starts": {
+    "J001": 8,
+    "J002": 6,
+    "J003": 6,
+    "J004": 7,
+    "J005": 7,
+    "J006": 10,
+    "J007": 10,
+    "J008": 12,
+    "J009": 9,
+    "J010": 16
+   },
+   "peak_concurrency_unconstrained": 3,
+   "parallel_pairs": [
+    [
+     "A32-1",
+     "A32-2"
+    ],
+    [
+     "B33-1",
+     "B33-2"
+    ],
+    [
+     "C31-1",
+     "C31-2"
+    ]
+   ],
+   "blackout_weeks": {
+    "blackout_greedy": [
+     5,
+     6,
+     14,
+     15
+    ],
+    "blackout_peak1": [
+     14
+    ],
+    "blackout_peak2": [
+     12,
+     14
+    ],
+    "blackout_peak3": [
+     6,
+     12,
+     14
+    ],
+    "blackout_peak5": [
+     6,
+     12,
+     14,
+     15,
+     17
+    ],
+    "blackout_stress1": [
+     7
+    ],
+    "blackout_stress3": [
+     7,
+     8,
+     10
+    ],
+    "blackout_summer": [
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36
+    ]
+   },
+   "rules": {
+    "blackout_greedy": {
+     "status": "optimal",
+     "binding": true,
+     "model_price_usd": 9256.839077053592,
+     "year_price_usd": -9940.280724312921,
+     "year_replay_usd": 76586.3313706129,
+     "why": null,
+     "starts": {
+      "J001": 7,
+      "J002": 9,
+      "J003": 10,
+      "J004": 7,
+      "J005": 7,
+      "J006": 9,
+      "J007": 11,
+      "J008": 11,
+      "J009": 11,
+      "J010": 16
+     }
+    },
+    "blackout_peak1": {
+     "status": "optimal",
+     "binding": true,
+     "model_price_usd": 2812.9500051298965,
+     "year_price_usd": -6354.102154837441,
+     "year_replay_usd": 80172.50994008838,
+     "why": null,
+     "starts": {
+      "J001": 6,
+      "J002": 8,
+      "J003": 6,
+      "J004": 7,
+      "J005": 7,
+      "J006": 9,
+      "J007": 10,
+      "J008": 11,
+      "J009": 9,
+      "J010": 16
+     }
+    },
+    "blackout_peak2": {
+     "status": "infeasible",
+     "binding": true,
+     "model_price_usd": null,
+     "year_price_usd": null,
+     "year_replay_usd": null,
+     "why": "J007 has no start that avoids weeks [12, 14]; J008 has no start that avoids weeks [12, 14]",
+     "starts": null
+    },
+    "blackout_peak3": {
+     "status": "infeasible",
+     "binding": true,
+     "model_price_usd": null,
+     "year_price_usd": null,
+     "year_replay_usd": null,
+     "why": "J007 has no start that avoids weeks [6, 12, 14]; J008 has no start that avoids weeks [6, 12, 14]",
+     "starts": null
+    },
+    "blackout_peak5": {
+     "status": "infeasible",
+     "binding": true,
+     "model_price_usd": null,
+     "year_price_usd": null,
+     "year_replay_usd": null,
+     "why": "J007 has no start that avoids weeks [6, 12, 14, 15, 17]; J008 has no start that avoids weeks [6, 12, 14, 15, 17]; J010 has no start that avoids weeks [6, 12, 14, 15, 17]",
+     "starts": null
+    },
+    "blackout_stress1": {
+     "status": "optimal",
+     "binding": true,
+     "model_price_usd": 9312.02876123134,
+     "year_price_usd": -3970.790378596983,
+     "year_replay_usd": 82555.82171632884,
+     "why": null,
+     "starts": {
+      "J001": 5,
+      "J002": 8,
+      "J003": 6,
+      "J004": 9,
+      "J005": 8,
+      "J006": 10,
+      "J007": 10,
+      "J008": 12,
+      "J009": 11,
+      "J010": 16
+     }
+    },
+    "blackout_stress3": {
+     "status": "infeasible",
+     "binding": true,
+     "model_price_usd": null,
+     "year_price_usd": null,
+     "year_replay_usd": null,
+     "why": "J004 has no start that avoids weeks [7, 8, 10]; J005 has no start that avoids weeks [7, 8, 10]",
+     "starts": null
+    },
+    "blackout_summer": {
+     "status": "base_calendar_satisfies_rule",
+     "binding": false,
+     "model_price_usd": 0.0,
+     "year_price_usd": 0.0,
+     "year_replay_usd": 86526.61209492582,
+     "why": null,
+     "starts": {
+      "J001": 8,
+      "J002": 6,
+      "J003": 6,
+      "J004": 7,
+      "J005": 7,
+      "J006": 10,
+      "J007": 10,
+      "J008": 12,
+      "J009": 9,
+      "J010": 16
+     }
+    },
+    "cap_U2": {
+     "status": "optimal",
+     "binding": true,
+     "model_price_usd": 3313.319651110083,
+     "year_price_usd": -11086.251154725585,
+     "year_replay_usd": 75440.36094020023,
+     "why": null,
+     "starts": {
+      "J001": 8,
+      "J002": 6,
+      "J003": 6,
+      "J004": 9,
+      "J005": 7,
+      "J006": 10,
+      "J007": 12,
+      "J008": 13,
+      "J009": 11,
+      "J010": 16
+     }
+    },
+    "cap_U3": {
+     "status": "base_calendar_satisfies_rule",
+     "binding": false,
+     "model_price_usd": 0.0,
+     "year_price_usd": 0.0,
+     "year_replay_usd": 86526.61209492582,
+     "why": null,
+     "starts": {
+      "J001": 8,
+      "J002": 6,
+      "J003": 6,
+      "J004": 7,
+      "J005": 7,
+      "J006": 10,
+      "J007": 10,
+      "J008": 12,
+      "J009": 9,
+      "J010": 16
+     }
+    },
+    "combined": {
+     "status": "optimal",
+     "binding": true,
+     "model_price_usd": 8702.850131778963,
+     "year_price_usd": -15692.672747447432,
+     "year_replay_usd": 70833.93934747839,
+     "why": null,
+     "starts": {
+      "J001": 5,
+      "J002": 8,
+      "J003": 10,
+      "J004": 6,
+      "J005": 6,
+      "J006": 9,
+      "J007": 10,
+      "J008": 11,
+      "J009": 11,
+      "J010": 16
+     }
+    },
+    "prec_12": {
+     "status": "optimal",
+     "binding": true,
+     "model_price_usd": 0.0,
+     "year_price_usd": 0.0,
+     "year_replay_usd": 86526.61209492582,
+     "why": null,
+     "starts": {
+      "J001": 6,
+      "J002": 8,
+      "J003": 6,
+      "J004": 7,
+      "J005": 7,
+      "J006": 10,
+      "J007": 10,
+      "J008": 12,
+      "J009": 9,
+      "J010": 16
+     }
+    },
+    "prec_21": {
+     "status": "infeasible",
+     "binding": true,
+     "model_price_usd": null,
+     "year_price_usd": null,
+     "year_replay_usd": null,
+     "why": "windows of J006 and J005 admit no C31-2-before-C31-1 order",
+     "starts": null
+    },
+    "prec_either": {
+     "status": "base_calendar_satisfies_rule",
+     "binding": false,
+     "model_price_usd": 0.0,
+     "year_price_usd": 0.0,
+     "year_replay_usd": 86526.61209492582,
+     "why": null,
+     "starts": {
+      "J001": 8,
+      "J002": 6,
+      "J003": 6,
+      "J004": 7,
+      "J005": 7,
+      "J006": 10,
+      "J007": 10,
+      "J008": 12,
+      "J009": 9,
+      "J010": 16
+     }
+    },
+    "space_g1_par": {
+     "status": "optimal",
+     "binding": true,
+     "model_price_usd": 5508.562535578385,
+     "year_price_usd": -4493.32150888881,
+     "year_replay_usd": 82033.29058603701,
+     "why": null,
+     "starts": {
+      "J001": 5,
+      "J002": 8,
+      "J003": 10,
+      "J004": 6,
+      "J005": 7,
+      "J006": 10,
+      "J007": 10,
+      "J008": 12,
+      "J009": 11,
+      "J010": 16
+     }
+    },
+    "space_g2_par": {
+     "status": "optimal",
+     "binding": true,
+     "model_price_usd": 12205.625537991516,
+     "year_price_usd": -8678.429872080393,
+     "year_replay_usd": 77848.18222284543,
+     "why": null,
+     "starts": {
+      "J001": 6,
+      "J002": 10,
+      "J003": 10,
+      "J004": 6,
+      "J005": 6,
+      "J006": 10,
+      "J007": 12,
+      "J008": 12,
+      "J009": 11,
+      "J010": 16
+     }
+    }
+   }
+  },
+  "s42_j10_k2_narrow": {
+   "full_hour_pricing": false,
+   "configurations": 586,
+   "pricing_seconds": 4.075426500057802,
+   "base_year_usd": 89711.73907072355,
+   "base_model_usd": -147705.57612632963,
+   "base_starts": {
+    "J001": 7,
+    "J002": 7,
+    "J003": 10,
+    "J004": 10,
+    "J005": 6,
+    "J006": 11,
+    "J007": 11,
+    "J008": 11,
+    "J009": 11,
+    "J010": 16
+   },
+   "peak_concurrency_unconstrained": 5,
+   "parallel_pairs": [
+    [
+     "A32-1",
+     "A32-2"
+    ],
+    [
+     "B33-1",
+     "B33-2"
+    ],
+    [
+     "C31-1",
+     "C31-2"
+    ]
+   ],
+   "blackout_weeks": {
+    "blackout_greedy": [
+     5,
+     6,
+     7,
+     13,
+     14,
+     15,
+     16,
+     17
+    ],
+    "blackout_peak1": [
+     14
+    ],
+    "blackout_peak2": [
+     12,
+     14
+    ],
+    "blackout_peak3": [
+     6,
+     12,
+     14
+    ],
+    "blackout_peak5": [
+     6,
+     12,
+     14,
+     15,
+     17
+    ],
+    "blackout_stress1": [
+     11
+    ],
+    "blackout_stress3": [
+     7,
+     11,
+     12
+    ],
+    "blackout_summer": [
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36
+    ]
+   },
+   "rules": {
+    "blackout_greedy": {
+     "status": "optimal",
+     "binding": true,
+     "model_price_usd": 272575.4975011032,
+     "year_price_usd": 99611.44351399406,
+     "year_replay_usd": 189323.1825847176,
+     "why": null,
+     "starts": {
+      "J001": 8,
+      "J002": 8,
+      "J003": 10,
+      "J004": 10,
+      "J005": 8,
+      "J006": 10,
+      "J007": 10,
+      "J008": 10,
+      "J009": 11,
+      "J010": 11
+     }
+    },
+    "blackout_peak1": {
+     "status": "base_calendar_satisfies_rule",
+     "binding": false,
+     "model_price_usd": 0.0,
+     "year_price_usd": 0.0,
+     "year_replay_usd": 89711.73907072355,
+     "why": null,
+     "starts": {
+      "J001": 7,
+      "J002": 7,
+      "J003": 10,
+      "J004": 10,
+      "J005": 6,
+      "J006": 11,
+      "J007": 11,
+      "J008": 11,
+      "J009": 11,
+      "J010": 16
+     }
+    },
+    "blackout_peak2": {
+     "status": "infeasible",
+     "binding": true,
+     "model_price_usd": null,
+     "year_price_usd": null,
+     "year_replay_usd": null,
+     "why": "J007 has no start that avoids weeks [12, 14]; J008 has no start that avoids weeks [12, 14]",
+     "starts": null
+    },
+    "blackout_peak3": {
+     "status": "infeasible",
+     "binding": true,
+     "model_price_usd": null,
+     "year_price_usd": null,
+     "year_replay_usd": null,
+     "why": "J007 has no start that avoids weeks [6, 12, 14]; J008 has no start that avoids weeks [6, 12, 14]",
+     "starts": null
+    },
+    "blackout_peak5": {
+     "status": "infeasible",
+     "binding": true,
+     "model_price_usd": null,
+     "year_price_usd": null,
+     "year_replay_usd": null,
+     "why": "J007 has no start that avoids weeks [6, 12, 14, 15, 17]; J008 has no start that avoids weeks [6, 12, 14, 15, 17]; J010 has no start that avoids weeks [6, 12, 14, 15, 17]",
+     "starts": null
+    },
+    "blackout_stress1": {
+     "status": "optimal",
+     "binding": true,
+     "model_price_usd": 8812.636469203077,
+     "year_price_usd": 19173.970042560366,
+     "year_replay_usd": 108885.70911328391,
+     "why": null,
+     "starts": {
+      "J001": 7,
+      "J002": 7,
+      "J003": 6,
+      "J004": 9,
+      "J005": 6,
+      "J006": 9,
+      "J007": 12,
+      "J008": 12,
+      "J009": 9,
+      "J010": 16
+     }
+    },
+    "blackout_stress3": {
+     "status": "infeasible",
+     "binding": true,
+     "model_price_usd": null,
+     "year_price_usd": null,
+     "year_replay_usd": null,
+     "why": "J007 has no start that avoids weeks [7, 11, 12]",
+     "starts": null
+    },
+    "blackout_summer": {
+     "status": "base_calendar_satisfies_rule",
+     "binding": false,
+     "model_price_usd": 0.0,
+     "year_price_usd": 0.0,
+     "year_replay_usd": 89711.73907072355,
+     "why": null,
+     "starts": {
+      "J001": 7,
+      "J002": 7,
+      "J003": 10,
+      "J004": 10,
+      "J005": 6,
+      "J006": 11,
+      "J007": 11,
+      "J008": 11,
+      "J009": 11,
+      "J010": 16
+     }
+    },
+    "cap_U2": {
+     "status": "optimal",
+     "binding": true,
+     "model_price_usd": 16171.348170732177,
+     "year_price_usd": 28911.79551142147,
+     "year_replay_usd": 118623.53458214502,
+     "why": null,
+     "starts": {
+      "J001": 8,
+      "J002": 8,
+      "J003": 10,
+      "J004": 6,
+      "J005": 6,
+      "J006": 10,
+      "J007": 12,
+      "J008": 13,
+      "J009": 11,
+      "J010": 16
+     }
+    },
+    "cap_U3": {
+     "status": "optimal",
+     "binding": true,
+     "model_price_usd": 469.93232840581913,
+     "year_price_usd": 3069.099445520813,
+     "year_replay_usd": 92780.83851624436,
+     "why": null,
+     "starts": {
+      "J001": 7,
+      "J002": 7,
+      "J003": 10,
+      "J004": 10,
+      "J005": 6,
+      "J006": 11,
+      "J007": 12,
+      "J008": 13,
+      "J009": 11,
+      "J010": 16
+     }
+    },
+    "combined": {
+     "status": "optimal",
+     "binding": true,
+     "model_price_usd": 73441.05945806767,
+     "year_price_usd": -12303.180342103282,
+     "year_replay_usd": 77408.55872862026,
+     "why": null,
+     "starts": {
+      "J001": 5,
+      "J002": 8,
+      "J003": 10,
+      "J004": 6,
+      "J005": 7,
+      "J006": 10,
+      "J007": 11,
+      "J008": 11,
+      "J009": 9,
+      "J010": 16
+     }
+    },
+    "prec_12": {
+     "status": "optimal",
+     "binding": true,
+     "model_price_usd": 68031.01646837968,
+     "year_price_usd": -13198.215364523217,
+     "year_replay_usd": 76513.52370620033,
+     "why": null,
+     "starts": {
+      "J001": 6,
+      "J002": 8,
+      "J003": 6,
+      "J004": 10,
+      "J005": 7,
+      "J006": 10,
+      "J007": 10,
+      "J008": 11,
+      "J009": 9,
+      "J010": 16
+     }
+    },
+    "prec_21": {
+     "status": "infeasible",
+     "binding": true,
+     "model_price_usd": null,
+     "year_price_usd": null,
+     "year_replay_usd": null,
+     "why": "windows of J006 and J005 admit no C31-2-before-C31-1 order",
+     "starts": null
+    },
+    "prec_either": {
+     "status": "optimal",
+     "binding": true,
+     "model_price_usd": 68031.01646837729,
+     "year_price_usd": -13198.215364523217,
+     "year_replay_usd": 76513.52370620033,
+     "why": null,
+     "starts": {
+      "J001": 8,
+      "J002": 6,
+      "J003": 6,
+      "J004": 10,
+      "J005": 7,
+      "J006": 10,
+      "J007": 10,
+      "J008": 11,
+      "J009": 9,
+      "J010": 16
+     }
+    },
+    "space_g1_par": {
+     "status": "optimal",
+     "binding": true,
+     "model_price_usd": 71604.02705872993,
+     "year_price_usd": -13280.787065438097,
+     "year_replay_usd": 76430.95200528545,
+     "why": null,
+     "starts": {
+      "J001": 5,
+      "J002": 8,
+      "J003": 6,
+      "J004": 10,
+      "J005": 7,
+      "J006": 10,
+      "J007": 10,
+      "J008": 11,
+      "J009": 9,
+      "J010": 16
+     }
+    },
+    "space_g2_par": {
+     "status": "optimal",
+     "binding": true,
+     "model_price_usd": 73330.9166496564,
+     "year_price_usd": -17177.41280090093,
+     "year_replay_usd": 72534.32626982262,
+     "why": null,
+     "starts": {
+      "J001": 8,
+      "J002": 12,
+      "J003": 6,
+      "J004": 10,
+      "J005": 6,
+      "J006": 10,
+      "J007": 10,
+      "J008": 11,
+      "J009": 9,
+      "J010": 16
+     }
+    }
+   }
+  },
+  "s42_j10_k2_narrow_fullhour": {
+   "full_hour_pricing": true,
+   "configurations": 586,
+   "pricing_seconds": 224.7329046250088,
+   "base_year_usd": 57070.79111175292,
+   "base_model_usd": 57070.79111175332,
+   "base_starts": {
+    "J001": 5,
+    "J002": 6,
+    "J003": 9,
+    "J004": 9,
+    "J005": 6,
+    "J006": 11,
+    "J007": 10,
+    "J008": 14,
+    "J009": 11,
+    "J010": 16
+   },
+   "peak_concurrency_unconstrained": 3,
+   "parallel_pairs": [
+    [
+     "A32-1",
+     "A32-2"
+    ],
+    [
+     "B33-1",
+     "B33-2"
+    ],
+    [
+     "C31-1",
+     "C31-2"
+    ]
+   ],
+   "blackout_weeks": {
+    "blackout_greedy": [
+     5,
+     6,
+     7,
+     13,
+     14,
+     15,
+     16,
+     17
+    ],
+    "blackout_peak1": [
+     14
+    ],
+    "blackout_peak2": [
+     12,
+     14
+    ],
+    "blackout_peak3": [
+     6,
+     12,
+     14
+    ],
+    "blackout_peak5": [
+     6,
+     12,
+     14,
+     15,
+     17
+    ],
+    "blackout_stress1": [
+     6
+    ],
+    "blackout_stress3": [
+     6,
+     11,
+     12
+    ],
+    "blackout_summer": [
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36
+    ]
+   },
+   "rules": {
+    "blackout_greedy": {
+     "status": "optimal",
+     "binding": true,
+     "model_price_usd": 98263.69562173821,
+     "year_price_usd": 98263.69562173894,
+     "year_replay_usd": 155334.48673349185,
+     "why": null,
+     "starts": {
+      "J001": 8,
+      "J002": 9,
+      "J003": 9,
+      "J004": 8,
+      "J005": 8,
+      "J006": 10,
+      "J007": 10,
+      "J008": 10,
+      "J009": 11,
+      "J010": 11
+     }
+    },
+    "blackout_peak1": {
+     "status": "optimal",
+     "binding": true,
+     "model_price_usd": 1989.5260020736605,
+     "year_price_usd": 1989.5260020735732,
+     "year_replay_usd": 59060.317113826495,
+     "why": null,
+     "starts": {
+      "J001": 5,
+      "J002": 6,
+      "J003": 9,
+      "J004": 9,
+      "J005": 6,
+      "J006": 11,
+      "J007": 10,
+      "J008": 11,
+      "J009": 11,
+      "J010": 16
+     }
+    },
+    "blackout_peak2": {
+     "status": "infeasible",
+     "binding": true,
+     "model_price_usd": null,
+     "year_price_usd": null,
+     "year_replay_usd": null,
+     "why": "J007 has no start that avoids weeks [12, 14]; J008 has no start that avoids weeks [12, 14]",
+     "starts": null
+    },
+    "blackout_peak3": {
+     "status": "infeasible",
+     "binding": true,
+     "model_price_usd": null,
+     "year_price_usd": null,
+     "year_replay_usd": null,
+     "why": "J007 has no start that avoids weeks [6, 12, 14]; J008 has no start that avoids weeks [6, 12, 14]",
+     "starts": null
+    },
+    "blackout_peak5": {
+     "status": "infeasible",
+     "binding": true,
+     "model_price_usd": null,
+     "year_price_usd": null,
+     "year_replay_usd": null,
+     "why": "J007 has no start that avoids weeks [6, 12, 14, 15, 17]; J008 has no start that avoids weeks [6, 12, 14, 15, 17]; J010 has no start that avoids weeks [6, 12, 14, 15, 17]",
+     "starts": null
+    },
+    "blackout_stress1": {
+     "status": "optimal",
+     "binding": true,
+     "model_price_usd": 6783.762529541738,
+     "year_price_usd": 6783.762529543477,
+     "year_replay_usd": 63854.5536412964,
+     "why": null,
+     "starts": {
+      "J001": 8,
+      "J002": 12,
+      "J003": 9,
+      "J004": 8,
+      "J005": 7,
+      "J006": 11,
+      "J007": 10,
+      "J008": 14,
+      "J009": 11,
+      "J010": 16
+     }
+    },
+    "blackout_stress3": {
+     "status": "infeasible",
+     "binding": true,
+     "model_price_usd": null,
+     "year_price_usd": null,
+     "year_replay_usd": null,
+     "why": "J007 has no start that avoids weeks [6, 11, 12]",
+     "starts": null
+    },
+    "blackout_summer": {
+     "status": "base_calendar_satisfies_rule",
+     "binding": false,
+     "model_price_usd": 0.0,
+     "year_price_usd": 0.0,
+     "year_replay_usd": 57070.79111175292,
+     "why": null,
+     "starts": {
+      "J001": 5,
+      "J002": 6,
+      "J003": 9,
+      "J004": 9,
+      "J005": 6,
+      "J006": 11,
+      "J007": 10,
+      "J008": 14,
+      "J009": 11,
+      "J010": 16
+     }
+    },
+    "cap_U2": {
+     "status": "optimal",
+     "binding": true,
+     "model_price_usd": 1817.121792782098,
+     "year_price_usd": 1817.1217927817415,
+     "year_replay_usd": 58887.91290453466,
+     "why": null,
+     "starts": {
+      "J001": 5,
+      "J002": 7,
+      "J003": 9,
+      "J004": 8,
+      "J005": 6,
+      "J006": 10,
+      "J007": 12,
+      "J008": 14,
+      "J009": 11,
+      "J010": 16
+     }
+    },
+    "cap_U3": {
+     "status": "base_calendar_satisfies_rule",
+     "binding": false,
+     "model_price_usd": 0.0,
+     "year_price_usd": 0.0,
+     "year_replay_usd": 57070.79111175292,
+     "why": null,
+     "starts": {
+      "J001": 5,
+      "J002": 6,
+      "J003": 9,
+      "J004": 9,
+      "J005": 6,
+      "J006": 11,
+      "J007": 10,
+      "J008": 14,
+      "J009": 11,
+      "J010": 16
+     }
+    },
+    "combined": {
+     "status": "optimal",
+     "binding": true,
+     "model_price_usd": 11451.05391267687,
+     "year_price_usd": 11451.05391267682,
+     "year_replay_usd": 68521.84502442974,
+     "why": null,
+     "starts": {
+      "J001": 5,
+      "J002": 12,
+      "J003": 6,
+      "J004": 9,
+      "J005": 6,
+      "J006": 10,
+      "J007": 11,
+      "J008": 11,
+      "J009": 9,
+      "J010": 16
+     }
+    },
+    "prec_12": {
+     "status": "optimal",
+     "binding": true,
+     "model_price_usd": 5103.006103760563,
+     "year_price_usd": 5103.006103761254,
+     "year_replay_usd": 62173.797215514176,
+     "why": null,
+     "starts": {
+      "J001": 5,
+      "J002": 12,
+      "J003": 9,
+      "J004": 10,
+      "J005": 6,
+      "J006": 11,
+      "J007": 10,
+      "J008": 14,
+      "J009": 11,
+      "J010": 16
+     }
+    },
+    "prec_21": {
+     "status": "infeasible",
+     "binding": true,
+     "model_price_usd": null,
+     "year_price_usd": null,
+     "year_replay_usd": null,
+     "why": "windows of J006 and J005 admit no C31-2-before-C31-1 order",
+     "starts": null
+    },
+    "prec_either": {
+     "status": "optimal",
+     "binding": true,
+     "model_price_usd": 5103.006103760563,
+     "year_price_usd": 5103.006103761254,
+     "year_replay_usd": 62173.797215514176,
+     "why": null,
+     "starts": {
+      "J001": 5,
+      "J002": 12,
+      "J003": 9,
+      "J004": 10,
+      "J005": 6,
+      "J006": 11,
+      "J007": 10,
+      "J008": 14,
+      "J009": 11,
+      "J010": 16
+     }
+    },
+    "space_g1_par": {
+     "status": "optimal",
+     "binding": true,
+     "model_price_usd": 5519.476058497094,
+     "year_price_usd": 5519.476058496934,
+     "year_replay_usd": 62590.267170249856,
+     "why": null,
+     "starts": {
+      "J001": 5,
+      "J002": 12,
+      "J003": 8,
+      "J004": 10,
+      "J005": 6,
+      "J006": 11,
+      "J007": 10,
+      "J008": 14,
+      "J009": 11,
+      "J010": 16
+     }
+    },
+    "space_g2_par": {
+     "status": "optimal",
+     "binding": true,
+     "model_price_usd": 6029.136539646424,
+     "year_price_usd": 6029.136539647625,
+     "year_replay_usd": 63099.92765140055,
+     "why": null,
+     "starts": {
+      "J001": 5,
+      "J002": 12,
+      "J003": 6,
+      "J004": 9,
+      "J005": 6,
+      "J006": 11,
+      "J007": 10,
+      "J008": 14,
+      "J009": 11,
+      "J010": 16
+     }
+    }
+   }
+  },
+  "s43_j10_k1_narrow": {
+   "full_hour_pricing": false,
+   "configurations": 191,
+   "pricing_seconds": 1.3819421249208972,
+   "base_year_usd": 188601.88731023495,
+   "base_model_usd": 15410.968043404631,
+   "base_starts": {
+    "J001": 14,
+    "J002": 17,
+    "J003": 12,
+    "J004": 17,
+    "J005": 14,
+    "J006": 15,
+    "J007": 18,
+    "J008": 21,
+    "J009": 15,
+    "J010": 20
+   },
+   "peak_concurrency_unconstrained": 3,
+   "parallel_pairs": [
+    [
+     "A32-1",
+     "A32-2"
+    ],
+    [
+     "B32-1",
+     "B32-2"
+    ],
+    [
+     "C25-1",
+     "C25-2"
+    ]
+   ],
+   "blackout_weeks": {
+    "blackout_greedy": [
+     21,
+     22,
+     23
+    ],
+    "blackout_peak1": [
+     23
+    ],
+    "blackout_peak2": [
+     21,
+     23
+    ],
+    "blackout_peak3": [
+     20,
+     21,
+     23
+    ],
+    "blackout_peak5": [
+     18,
+     20,
+     21,
+     22,
+     23
+    ],
+    "blackout_stress1": [
+     15
+    ],
+    "blackout_stress3": [
+     14,
+     15,
+     16
+    ],
+    "blackout_summer": [
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36
+    ]
+   },
+   "rules": {
+    "blackout_greedy": {
+     "status": "optimal",
+     "binding": true,
+     "model_price_usd": 2726.7057275539264,
+     "year_price_usd": 318.0761300806189,
+     "year_replay_usd": 188919.96344031557,
+     "why": null,
+     "starts": {
+      "J001": 12,
+      "J002": 17,
+      "J003": 12,
+      "J004": 17,
+      "J005": 16,
+      "J006": 14,
+      "J007": 14,
+      "J008": 18,
+      "J009": 15,
+      "J010": 20
+     }
+    },
+    "blackout_peak1": {
+     "status": "optimal",
+     "binding": true,
+     "model_price_usd": 2325.905298694037,
+     "year_price_usd": 1197.2154044067138,
+     "year_replay_usd": 189799.10271464166,
+     "why": null,
+     "starts": {
+      "J001": 13,
+      "J002": 15,
+      "J003": 12,
+      "J004": 17,
+      "J005": 16,
+      "J006": 14,
+      "J007": 17,
+      "J008": 20,
+      "J009": 15,
+      "J010": 20
+     }
+    },
+    "blackout_peak2": {
+     "status": "optimal",
+     "binding": true,
+     "model_price_usd": 2726.7057275539264,
+     "year_price_usd": 318.0761300806189,
+     "year_replay_usd": 188919.96344031557,
+     "why": null,
+     "starts": {
+      "J001": 12,
+      "J002": 17,
+      "J003": 12,
+      "J004": 17,
+      "J005": 16,
+      "J006": 14,
+      "J007": 14,
+      "J008": 18,
+      "J009": 15,
+      "J010": 20
+     }
+    },
+    "blackout_peak3": {
+     "status": "infeasible",
+     "binding": true,
+     "model_price_usd": null,
+     "year_price_usd": null,
+     "year_replay_usd": null,
+     "why": "J008 has no start that avoids weeks [20, 21, 23]",
+     "starts": null
+    },
+    "blackout_peak5": {
+     "status": "infeasible",
+     "binding": true,
+     "model_price_usd": null,
+     "year_price_usd": null,
+     "year_replay_usd": null,
+     "why": "J008 has no start that avoids weeks [18, 20, 21, 22, 23]",
+     "starts": null
+    },
+    "blackout_stress1": {
+     "status": "optimal",
+     "binding": true,
+     "model_price_usd": 43367.82173241768,
+     "year_price_usd": -68258.96523094138,
+     "year_replay_usd": 120342.92207929357,
+     "why": null,
+     "starts": {
+      "J001": 13,
+      "J002": 17,
+      "J003": 12,
+      "J004": 16,
+      "J005": 14,
+      "J006": 16,
+      "J007": 18,
+      "J008": 21,
+      "J009": 19,
+      "J010": 18
+     }
+    },
+    "blackout_stress3": {
+     "status": "infeasible",
+     "binding": true,
+     "model_price_usd": null,
+     "year_price_usd": null,
+     "year_replay_usd": null,
+     "why": "J006 has no start that avoids weeks [14, 15, 16]",
+     "starts": null
+    },
+    "blackout_summer": {
+     "status": "base_calendar_satisfies_rule",
+     "binding": false,
+     "model_price_usd": 0.0,
+     "year_price_usd": 0.0,
+     "year_replay_usd": 188601.88731023495,
+     "why": null,
+     "starts": {
+      "J001": 14,
+      "J002": 17,
+      "J003": 12,
+      "J004": 17,
+      "J005": 14,
+      "J006": 15,
+      "J007": 18,
+      "J008": 21,
+      "J009": 15,
+      "J010": 20
+     }
+    },
+    "cap_U2": {
+     "status": "optimal",
+     "binding": true,
+     "model_price_usd": 78.68947559315893,
+     "year_price_usd": 821.482178548933,
+     "year_replay_usd": 189423.36948878388,
+     "why": null,
+     "starts": {
+      "J001": 13,
+      "J002": 17,
+      "J003": 12,
+      "J004": 17,
+      "J005": 16,
+      "J006": 14,
+      "J007": 18,
+      "J008": 21,
+      "J009": 15,
+      "J010": 20
+     }
+    },
+    "cap_U3": {
+     "status": "base_calendar_satisfies_rule",
+     "binding": false,
+     "model_price_usd": 0.0,
+     "year_price_usd": 0.0,
+     "year_replay_usd": 188601.88731023495,
+     "why": null,
+     "starts": {
+      "J001": 14,
+      "J002": 17,
+      "J003": 12,
+      "J004": 17,
+      "J005": 14,
+      "J006": 15,
+      "J007": 18,
+      "J008": 21,
+      "J009": 15,
+      "J010": 20
+     }
+    },
+    "combined": {
+     "status": "optimal",
+     "binding": true,
+     "model_price_usd": 2566.3034912589937,
+     "year_price_usd": -691.7880894270784,
+     "year_replay_usd": 187910.09922080787,
+     "why": null,
+     "starts": {
+      "J001": 13,
+      "J002": 16,
+      "J003": 12,
+      "J004": 17,
+      "J005": 13,
+      "J006": 15,
+      "J007": 17,
+      "J008": 20,
+      "J009": 15,
+      "J010": 20
+     }
+    },
+    "prec_12": {
+     "status": "base_calendar_satisfies_rule",
+     "binding": false,
+     "model_price_usd": 0.0,
+     "year_price_usd": 0.0,
+     "year_replay_usd": 188601.88731023495,
+     "why": null,
+     "starts": {
+      "J001": 14,
+      "J002": 17,
+      "J003": 12,
+      "J004": 17,
+      "J005": 14,
+      "J006": 15,
+      "J007": 18,
+      "J008": 21,
+      "J009": 15,
+      "J010": 20
+     }
+    },
+    "prec_21": {
+     "status": "infeasible",
+     "binding": true,
+     "model_price_usd": null,
+     "year_price_usd": null,
+     "year_replay_usd": null,
+     "why": "windows of J002 and J001 admit no A32-2-before-A32-1 order; windows of J004 and J003 admit no B32-2-before-B32-1 order",
+     "starts": null
+    },
+    "prec_either": {
+     "status": "base_calendar_satisfies_rule",
+     "binding": false,
+     "model_price_usd": 0.0,
+     "year_price_usd": 0.0,
+     "year_replay_usd": 188601.88731023495,
+     "why": null,
+     "starts": {
+      "J001": 14,
+      "J002": 17,
+      "J003": 12,
+      "J004": 17,
+      "J005": 14,
+      "J006": 15,
+      "J007": 18,
+      "J008": 21,
+      "J009": 15,
+      "J010": 20
+     }
+    },
+    "space_g1_par": {
+     "status": "optimal",
+     "binding": true,
+     "model_price_usd": 98.6058952640742,
+     "year_price_usd": -815.9603335385618,
+     "year_replay_usd": 187785.92697669638,
+     "why": null,
+     "starts": {
+      "J001": 14,
+      "J002": 17,
+      "J003": 12,
+      "J004": 17,
+      "J005": 13,
+      "J006": 15,
+      "J007": 18,
+      "J008": 21,
+      "J009": 15,
+      "J010": 20
+     }
+    },
+    "space_g2_par": {
+     "status": "optimal",
+     "binding": true,
+     "model_price_usd": 436.6853986158967,
+     "year_price_usd": -1611.7101413335768,
+     "year_replay_usd": 186990.17716890137,
+     "why": null,
+     "starts": {
+      "J001": 13,
+      "J002": 17,
+      "J003": 12,
+      "J004": 17,
+      "J005": 13,
+      "J006": 16,
+      "J007": 18,
+      "J008": 21,
+      "J009": 15,
+      "J010": 20
+     }
+    }
+   }
+  },
+  "s43_j10_k2_narrow": {
+   "full_hour_pricing": false,
+   "configurations": 570,
+   "pricing_seconds": 4.0879767501028255,
+   "base_year_usd": 201412.29424171377,
+   "base_model_usd": 13242.932059844956,
+   "base_starts": {
+    "J001": 14,
+    "J002": 17,
+    "J003": 12,
+    "J004": 15,
+    "J005": 15,
+    "J006": 15,
+    "J007": 18,
+    "J008": 20,
+    "J009": 15,
+    "J010": 20
+   },
+   "peak_concurrency_unconstrained": 5,
+   "parallel_pairs": [
+    [
+     "A32-1",
+     "A32-2"
+    ],
+    [
+     "B32-1",
+     "B32-2"
+    ],
+    [
+     "C25-1",
+     "C25-2"
+    ]
+   ],
+   "blackout_weeks": {
+    "blackout_greedy": [
+     12,
+     13,
+     14,
+     17,
+     21,
+     22,
+     23
+    ],
+    "blackout_peak1": [
+     23
+    ],
+    "blackout_peak2": [
+     21,
+     23
+    ],
+    "blackout_peak3": [
+     20,
+     21,
+     23
+    ],
+    "blackout_peak5": [
+     18,
+     20,
+     21,
+     22,
+     23
+    ],
+    "blackout_stress1": [
+     15
+    ],
+    "blackout_stress3": [
+     15,
+     16,
+     20
+    ],
+    "blackout_summer": [
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36
+    ]
+   },
+   "rules": {
+    "blackout_greedy": {
+     "status": "optimal",
+     "binding": true,
+     "model_price_usd": 47107.56885042321,
+     "year_price_usd": -82797.30839846925,
+     "year_replay_usd": 118614.98584324452,
+     "why": null,
+     "starts": {
+      "J001": 15,
+      "J002": 15,
+      "J003": 15,
+      "J004": 16,
+      "J005": 16,
+      "J006": 15,
+      "J007": 18,
+      "J008": 18,
+      "J009": 19,
+      "J010": 19
+     }
+    },
+    "blackout_peak1": {
+     "status": "base_calendar_satisfies_rule",
+     "binding": false,
+     "model_price_usd": 0.0,
+     "year_price_usd": 0.0,
+     "year_replay_usd": 201412.29424171377,
+     "why": null,
+     "starts": {
+      "J001": 14,
+      "J002": 17,
+      "J003": 12,
+      "J004": 15,
+      "J005": 15,
+      "J006": 15,
+      "J007": 18,
+      "J008": 20,
+      "J009": 15,
+      "J010": 20
+     }
+    },
+    "blackout_peak2": {
+     "status": "optimal",
+     "binding": true,
+     "model_price_usd": 99.56408998276856,
+     "year_price_usd": 12.265623012383003,
+     "year_replay_usd": 201424.55986472615,
+     "why": null,
+     "starts": {
+      "J001": 14,
+      "J002": 17,
+      "J003": 12,
+      "J004": 15,
+      "J005": 15,
+      "J006": 15,
+      "J007": 18,
+      "J008": 18,
+      "J009": 15,
+      "J010": 20
+     }
+    },
+    "blackout_peak3": {
+     "status": "infeasible",
+     "binding": true,
+     "model_price_usd": null,
+     "year_price_usd": null,
+     "year_replay_usd": null,
+     "why": "J008 has no start that avoids weeks [20, 21, 23]",
+     "starts": null
+    },
+    "blackout_peak5": {
+     "status": "infeasible",
+     "binding": true,
+     "model_price_usd": null,
+     "year_price_usd": null,
+     "year_replay_usd": null,
+     "why": "J008 has no start that avoids weeks [18, 20, 21, 22, 23]",
+     "starts": null
+    },
+    "blackout_stress1": {
+     "status": "optimal",
+     "binding": true,
+     "model_price_usd": 25770.946202514693,
+     "year_price_usd": -27335.702535322926,
+     "year_replay_usd": 174076.59170639084,
+     "why": null,
+     "starts": {
+      "J001": 13,
+      "J002": 18,
+      "J003": 12,
+      "J004": 16,
+      "J005": 17,
+      "J006": 16,
+      "J007": 18,
+      "J008": 20,
+      "J009": 16,
+      "J010": 20
+     }
+    },
+    "blackout_stress3": {
+     "status": "infeasible",
+     "binding": true,
+     "model_price_usd": null,
+     "year_price_usd": null,
+     "year_replay_usd": null,
+     "why": "J006 has no start that avoids weeks [15, 16, 20]",
+     "starts": null
+    },
+    "blackout_summer": {
+     "status": "base_calendar_satisfies_rule",
+     "binding": false,
+     "model_price_usd": 0.0,
+     "year_price_usd": 0.0,
+     "year_replay_usd": 201412.29424171377,
+     "why": null,
+     "starts": {
+      "J001": 14,
+      "J002": 17,
+      "J003": 12,
+      "J004": 15,
+      "J005": 15,
+      "J006": 15,
+      "J007": 18,
+      "J008": 20,
+      "J009": 15,
+      "J010": 20
+     }
+    },
+    "cap_U2": {
+     "status": "optimal",
+     "binding": true,
+     "model_price_usd": 980.8748568957672,
+     "year_price_usd": -14193.400916731189,
+     "year_replay_usd": 187218.89332498258,
+     "why": null,
+     "starts": {
+      "J001": 13,
+      "J002": 17,
+      "J003": 12,
+      "J004": 15,
+      "J005": 14,
+      "J006": 16,
+      "J007": 18,
+      "J008": 21,
+      "J009": 15,
+      "J010": 20
+     }
+    },
+    "cap_U3": {
+     "status": "optimal",
+     "binding": true,
+     "model_price_usd": 40.20839833561331,
+     "year_price_usd": -13071.119628650311,
+     "year_replay_usd": 188341.17461306346,
+     "why": null,
+     "starts": {
+      "J001": 14,
+      "J002": 17,
+      "J003": 12,
+      "J004": 16,
+      "J005": 16,
+      "J006": 14,
+      "J007": 18,
+      "J008": 20,
+      "J009": 15,
+      "J010": 20
+     }
+    },
+    "combined": {
+     "status": "optimal",
+     "binding": true,
+     "model_price_usd": 138.81429359968752,
+     "year_price_usd": -13887.079962188873,
+     "year_replay_usd": 187525.2142795249,
+     "why": null,
+     "starts": {
+      "J001": 14,
+      "J002": 17,
+      "J003": 12,
+      "J004": 16,
+      "J005": 13,
+      "J006": 15,
+      "J007": 18,
+      "J008": 20,
+      "J009": 15,
+      "J010": 20
+     }
+    },
+    "prec_12": {
+     "status": "optimal",
+     "binding": true,
+     "model_price_usd": 20.338412331417203,
+     "year_price_usd": -13067.876775643876,
+     "year_replay_usd": 188344.4174660699,
+     "why": null,
+     "starts": {
+      "J001": 14,
+      "J002": 17,
+      "J003": 12,
+      "J004": 15,
+      "J005": 14,
+      "J006": 15,
+      "J007": 18,
+      "J008": 20,
+      "J009": 15,
+      "J010": 20
+     }
+    },
+    "prec_21": {
+     "status": "infeasible",
+     "binding": true,
+     "model_price_usd": null,
+     "year_price_usd": null,
+     "year_replay_usd": null,
+     "why": "windows of J002 and J001 admit no A32-2-before-A32-1 order; windows of J004 and J003 admit no B32-2-before-B32-1 order",
+     "starts": null
+    },
+    "prec_either": {
+     "status": "optimal",
+     "binding": true,
+     "model_price_usd": 20.338412331417203,
+     "year_price_usd": -13067.876775643876,
+     "year_replay_usd": 188344.4174660699,
+     "why": null,
+     "starts": {
+      "J001": 14,
+      "J002": 17,
+      "J003": 12,
+      "J004": 15,
+      "J005": 14,
+      "J006": 15,
+      "J007": 18,
+      "J008": 20,
+      "J009": 15,
+      "J010": 20
+     }
+    },
+    "space_g1_par": {
+     "status": "optimal",
+     "binding": true,
+     "model_price_usd": 118.94430759549141,
+     "year_price_usd": -13883.837109182437,
+     "year_replay_usd": 187528.45713253133,
+     "why": null,
+     "starts": {
+      "J001": 14,
+      "J002": 17,
+      "J003": 12,
+      "J004": 15,
+      "J005": 13,
+      "J006": 15,
+      "J007": 18,
+      "J008": 20,
+      "J009": 15,
+      "J010": 20
+     }
+    },
+    "space_g2_par": {
+     "status": "optimal",
+     "binding": true,
+     "model_price_usd": 1069.7920816419646,
+     "year_price_usd": -14603.867055406736,
+     "year_replay_usd": 186808.42718630703,
+     "why": null,
+     "starts": {
+      "J001": 13,
+      "J002": 17,
+      "J003": 12,
+      "J004": 16,
+      "J005": 13,
+      "J006": 16,
+      "J007": 18,
+      "J008": 20,
+      "J009": 15,
+      "J010": 20
+     }
+    }
+   }
+  },
+  "s44_j10_k1_narrow": {
+   "full_hour_pricing": false,
+   "configurations": 306,
+   "pricing_seconds": 2.363870249944739,
+   "base_year_usd": 131627.89741801418,
+   "base_model_usd": -63061.911019690335,
+   "base_starts": {
+    "J001": 7,
+    "J002": 9,
+    "J003": 10,
+    "J004": 12,
+    "J005": 10,
+    "J006": 12,
+    "J007": 15,
+    "J008": 18,
+    "J009": 15,
+    "J010": 14
+   },
+   "peak_concurrency_unconstrained": 3,
+   "parallel_pairs": [
+    [
+     "A31-1",
+     "A31-2"
+    ],
+    [
+     "B32-1",
+     "B32-2"
+    ],
+    [
+     "C31-1",
+     "C31-2"
+    ]
+   ],
+   "blackout_weeks": {
+    "blackout_greedy": [
+     7,
+     8,
+     18,
+     19,
+     20
+    ],
+    "blackout_peak1": [
+     20
+    ],
+    "blackout_peak2": [
+     18,
+     20
+    ],
+    "blackout_peak3": [
+     14,
+     18,
+     20
+    ],
+    "blackout_peak5": [
+     12,
+     14,
+     18,
+     19,
+     20
+    ],
+    "blackout_stress1": [
+     15
+    ],
+    "blackout_stress3": [
+     10,
+     12,
+     15
+    ],
+    "blackout_summer": [
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36
+    ]
+   },
+   "rules": {
+    "blackout_greedy": {
+     "status": "optimal",
+     "binding": true,
+     "model_price_usd": 278883.2200240679,
+     "year_price_usd": 64891.89319505775,
+     "year_replay_usd": 196519.79061307193,
+     "why": null,
+     "starts": {
+      "J001": 10,
+      "J002": 9,
+      "J003": 10,
+      "J004": 12,
+      "J005": 9,
+      "J006": 13,
+      "J007": 10,
+      "J008": 15,
+      "J009": 12,
+      "J010": 14
+     }
+    },
+    "blackout_peak1": {
+     "status": "optimal",
+     "binding": true,
+     "model_price_usd": 117812.14950289577,
+     "year_price_usd": 35431.83270426135,
+     "year_replay_usd": 167059.73012227553,
+     "why": null,
+     "starts": {
+      "J001": 7,
+      "J002": 9,
+      "J003": 12,
+      "J004": 10,
+      "J005": 10,
+      "J006": 12,
+      "J007": 14,
+      "J008": 17,
+      "J009": 14,
+      "J010": 14
+     }
+    },
+    "blackout_peak2": {
+     "status": "optimal",
+     "binding": true,
+     "model_price_usd": 276910.2732197428,
+     "year_price_usd": 70271.81697927674,
+     "year_replay_usd": 201899.71439729093,
+     "why": null,
+     "starts": {
+      "J001": 7,
+      "J002": 9,
+      "J003": 12,
+      "J004": 10,
+      "J005": 9,
+      "J006": 13,
+      "J007": 10,
+      "J008": 15,
+      "J009": 11,
+      "J010": 14
+     }
+    },
+    "blackout_peak3": {
+     "status": "infeasible",
+     "binding": true,
+     "model_price_usd": null,
+     "year_price_usd": null,
+     "year_replay_usd": null,
+     "why": null,
+     "starts": null
+    },
+    "blackout_peak5": {
+     "status": "infeasible",
+     "binding": true,
+     "model_price_usd": null,
+     "year_price_usd": null,
+     "year_replay_usd": null,
+     "why": null,
+     "starts": null
+    },
+    "blackout_stress1": {
+     "status": "optimal",
+     "binding": true,
+     "model_price_usd": 280334.506186408,
+     "year_price_usd": 83204.22168075782,
+     "year_replay_usd": 214832.119098772,
+     "why": null,
+     "starts": {
+      "J001": 7,
+      "J002": 9,
+      "J003": 11,
+      "J004": 13,
+      "J005": 9,
+      "J006": 13,
+      "J007": 10,
+      "J008": 17,
+      "J009": 11,
+      "J010": 17
+     }
+    },
+    "blackout_stress3": {
+     "status": "infeasible",
+     "binding": true,
+     "model_price_usd": null,
+     "year_price_usd": null,
+     "year_replay_usd": null,
+     "why": null,
+     "starts": null
+    },
+    "blackout_summer": {
+     "status": "base_calendar_satisfies_rule",
+     "binding": false,
+     "model_price_usd": 0.0,
+     "year_price_usd": 0.0,
+     "year_replay_usd": 131627.89741801418,
+     "why": null,
+     "starts": {
+      "J001": 7,
+      "J002": 9,
+      "J003": 10,
+      "J004": 12,
+      "J005": 10,
+      "J006": 12,
+      "J007": 15,
+      "J008": 18,
+      "J009": 15,
+      "J010": 14
+     }
+    },
+    "cap_U2": {
+     "status": "optimal",
+     "binding": true,
+     "model_price_usd": 235.38967802282423,
+     "year_price_usd": -726.431439706168,
+     "year_replay_usd": 130901.46597830801,
+     "why": null,
+     "starts": {
+      "J001": 7,
+      "J002": 9,
+      "J003": 12,
+      "J004": 10,
+      "J005": 10,
+      "J006": 12,
+      "J007": 15,
+      "J008": 18,
+      "J009": 15,
+      "J010": 17
+     }
+    },
+    "cap_U3": {
+     "status": "base_calendar_satisfies_rule",
+     "binding": false,
+     "model_price_usd": 0.0,
+     "year_price_usd": 0.0,
+     "year_replay_usd": 131627.89741801418,
+     "why": null,
+     "starts": {
+      "J001": 7,
+      "J002": 9,
+      "J003": 10,
+      "J004": 12,
+      "J005": 10,
+      "J006": 12,
+      "J007": 15,
+      "J008": 18,
+      "J009": 15,
+      "J010": 14
+     }
+    },
+    "combined": {
+     "status": "optimal",
+     "binding": true,
+     "model_price_usd": 122393.5563345598,
+     "year_price_usd": 34212.30693606284,
+     "year_replay_usd": 165840.20435407702,
+     "why": null,
+     "starts": {
+      "J001": 8,
+      "J002": 11,
+      "J003": 10,
+      "J004": 13,
+      "J005": 10,
+      "J006": 12,
+      "J007": 14,
+      "J008": 17,
+      "J009": 14,
+      "J010": 15
+     }
+    },
+    "prec_12": {
+     "status": "base_calendar_satisfies_rule",
+     "binding": false,
+     "model_price_usd": 0.0,
+     "year_price_usd": 0.0,
+     "year_replay_usd": 131627.89741801418,
+     "why": null,
+     "starts": {
+      "J001": 7,
+      "J002": 9,
+      "J003": 10,
+      "J004": 12,
+      "J005": 10,
+      "J006": 12,
+      "J007": 15,
+      "J008": 18,
+      "J009": 15,
+      "J010": 14
+     }
+    },
+    "prec_21": {
+     "status": "optimal",
+     "binding": true,
+     "model_price_usd": 7705.792788337916,
+     "year_price_usd": 3950.2649249261594,
+     "year_replay_usd": 135578.16234294034,
+     "why": null,
+     "starts": {
+      "J001": 10,
+      "J002": 9,
+      "J003": 12,
+      "J004": 10,
+      "J005": 11,
+      "J006": 9,
+      "J007": 15,
+      "J008": 18,
+      "J009": 15,
+      "J010": 14
+     }
+    },
+    "prec_either": {
+     "status": "base_calendar_satisfies_rule",
+     "binding": false,
+     "model_price_usd": 0.0,
+     "year_price_usd": 0.0,
+     "year_replay_usd": 131627.89741801418,
+     "why": null,
+     "starts": {
+      "J001": 7,
+      "J002": 9,
+      "J003": 10,
+      "J004": 12,
+      "J005": 10,
+      "J006": 12,
+      "J007": 15,
+      "J008": 18,
+      "J009": 15,
+      "J010": 14
+     }
+    },
+    "space_g1_par": {
+     "status": "optimal",
+     "binding": true,
+     "model_price_usd": 4573.250692800611,
+     "year_price_usd": -418.06690481095575,
+     "year_replay_usd": 131209.83051320323,
+     "why": null,
+     "starts": {
+      "J001": 8,
+      "J002": 11,
+      "J003": 10,
+      "J004": 13,
+      "J005": 10,
+      "J006": 12,
+      "J007": 15,
+      "J008": 18,
+      "J009": 15,
+      "J010": 15
+     }
+    },
+    "space_g2_par": {
+     "status": "optimal",
+     "binding": true,
+     "model_price_usd": 9427.254856018342,
+     "year_price_usd": 473.52955897327047,
+     "year_replay_usd": 132101.42697698745,
+     "why": null,
+     "starts": {
+      "J001": 8,
+      "J002": 13,
+      "J003": 9,
+      "J004": 13,
+      "J005": 10,
+      "J006": 13,
+      "J007": 15,
+      "J008": 18,
+      "J009": 15,
+      "J010": 15
+     }
+    }
+   }
+  },
+  "s44_j10_k2_narrow": {
+   "full_hour_pricing": false,
+   "configurations": 1097,
+   "pricing_seconds": 8.908887666999362,
+   "base_year_usd": 118420.75208349047,
+   "base_model_usd": -88134.85986296645,
+   "base_starts": {
+    "J001": 8,
+    "J002": 9,
+    "J003": 10,
+    "J004": 10,
+    "J005": 10,
+    "J006": 12,
+    "J007": 15,
+    "J008": 17,
+    "J009": 15,
+    "J010": 13
+   },
+   "peak_concurrency_unconstrained": 3,
+   "parallel_pairs": [
+    [
+     "A31-1",
+     "A31-2"
+    ],
+    [
+     "B32-1",
+     "B32-2"
+    ],
+    [
+     "C31-1",
+     "C31-2"
+    ]
+   ],
+   "blackout_weeks": {
+    "blackout_greedy": [
+     7,
+     8,
+     9,
+     12,
+     13,
+     14,
+     18,
+     19,
+     20
+    ],
+    "blackout_peak1": [
+     20
+    ],
+    "blackout_peak2": [
+     18,
+     20
+    ],
+    "blackout_peak3": [
+     14,
+     18,
+     20
+    ],
+    "blackout_peak5": [
+     12,
+     14,
+     18,
+     19,
+     20
+    ],
+    "blackout_stress1": [
+     10
+    ],
+    "blackout_stress3": [
+     9,
+     10,
+     11
+    ],
+    "blackout_summer": [
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36
+    ]
+   },
+   "rules": {
+    "blackout_greedy": {
+     "status": "optimal",
+     "binding": true,
+     "model_price_usd": 35594.3995021088,
+     "year_price_usd": 44658.148023820584,
+     "year_replay_usd": 163078.90010731106,
+     "why": null,
+     "starts": {
+      "J001": 10,
+      "J002": 10,
+      "J003": 10,
+      "J004": 10,
+      "J005": 11,
+      "J006": 10,
+      "J007": 15,
+      "J008": 15,
+      "J009": 15,
+      "J010": 15
+     }
+    },
+    "blackout_peak1": {
+     "status": "base_calendar_satisfies_rule",
+     "binding": false,
+     "model_price_usd": 0.0,
+     "year_price_usd": 0.0,
+     "year_replay_usd": 118420.75208349047,
+     "why": null,
+     "starts": {
+      "J001": 8,
+      "J002": 9,
+      "J003": 10,
+      "J004": 10,
+      "J005": 10,
+      "J006": 12,
+      "J007": 15,
+      "J008": 17,
+      "J009": 15,
+      "J010": 13
+     }
+    },
+    "blackout_peak2": {
+     "status": "optimal",
+     "binding": true,
+     "model_price_usd": 112.666134535335,
+     "year_price_usd": -19214.716217932248,
+     "year_replay_usd": 99206.03586555822,
+     "why": null,
+     "starts": {
+      "J001": 8,
+      "J002": 9,
+      "J003": 10,
+      "J004": 10,
+      "J005": 10,
+      "J006": 12,
+      "J007": 15,
+      "J008": 15,
+      "J009": 15,
+      "J010": 13
+     }
+    },
+    "blackout_peak3": {
+     "status": "optimal",
+     "binding": true,
+     "model_price_usd": 163.22021379506623,
+     "year_price_usd": -17360.54176948349,
+     "year_replay_usd": 101060.21031400698,
+     "why": null,
+     "starts": {
+      "J001": 8,
+      "J002": 9,
+      "J003": 10,
+      "J004": 10,
+      "J005": 10,
+      "J006": 12,
+      "J007": 15,
+      "J008": 15,
+      "J009": 15,
+      "J010": 15
+     }
+    },
+    "blackout_peak5": {
+     "status": "optimal",
+     "binding": true,
+     "model_price_usd": 4788.685415223241,
+     "year_price_usd": -13262.287991156962,
+     "year_replay_usd": 105158.46409233351,
+     "why": null,
+     "starts": {
+      "J001": 8,
+      "J002": 9,
+      "J003": 10,
+      "J004": 10,
+      "J005": 11,
+      "J006": 9,
+      "J007": 15,
+      "J008": 15,
+      "J009": 15,
+      "J010": 15
+     }
+    },
+    "blackout_stress1": {
+     "status": "optimal",
+     "binding": true,
+     "model_price_usd": 6013.857802513041,
+     "year_price_usd": 6932.930397049233,
+     "year_replay_usd": 125353.6824805397,
+     "why": null,
+     "starts": {
+      "J001": 8,
+      "J002": 9,
+      "J003": 11,
+      "J004": 12,
+      "J005": 11,
+      "J006": 12,
+      "J007": 15,
+      "J008": 17,
+      "J009": 15,
+      "J010": 13
+     }
+    },
+    "blackout_stress3": {
+     "status": "infeasible",
+     "binding": true,
+     "model_price_usd": null,
+     "year_price_usd": null,
+     "year_replay_usd": null,
+     "why": "J005 has no start that avoids weeks [9, 10, 11]",
+     "starts": null
+    },
+    "blackout_summer": {
+     "status": "base_calendar_satisfies_rule",
+     "binding": false,
+     "model_price_usd": 0.0,
+     "year_price_usd": 0.0,
+     "year_replay_usd": 118420.75208349047,
+     "why": null,
+     "starts": {
+      "J001": 8,
+      "J002": 9,
+      "J003": 10,
+      "J004": 10,
+      "J005": 10,
+      "J006": 12,
+      "J007": 15,
+      "J008": 17,
+      "J009": 15,
+      "J010": 13
+     }
+    },
+    "cap_U2": {
+     "status": "optimal",
+     "binding": true,
+     "model_price_usd": 4755.720401205108,
+     "year_price_usd": 4921.246654855742,
+     "year_replay_usd": 123341.99873834621,
+     "why": null,
+     "starts": {
+      "J001": 8,
+      "J002": 9,
+      "J003": 11,
+      "J004": 11,
+      "J005": 10,
+      "J006": 13,
+      "J007": 15,
+      "J008": 17,
+      "J009": 15,
+      "J010": 13
+     }
+    },
+    "cap_U3": {
+     "status": "base_calendar_satisfies_rule",
+     "binding": false,
+     "model_price_usd": 0.0,
+     "year_price_usd": 0.0,
+     "year_replay_usd": 118420.75208349047,
+     "why": null,
+     "starts": {
+      "J001": 8,
+      "J002": 9,
+      "J003": 10,
+      "J004": 10,
+      "J005": 10,
+      "J006": 12,
+      "J007": 15,
+      "J008": 17,
+      "J009": 15,
+      "J010": 13
+     }
+    },
+    "combined": {
+     "status": "optimal",
+     "binding": true,
+     "model_price_usd": 18813.328163571656,
+     "year_price_usd": 5275.970192013236,
+     "year_replay_usd": 123696.72227550371,
+     "why": null,
+     "starts": {
+      "J001": 8,
+      "J002": 11,
+      "J003": 10,
+      "J004": 13,
+      "J005": 10,
+      "J006": 12,
+      "J007": 15,
+      "J008": 17,
+      "J009": 15,
+      "J010": 13
+     }
+    },
+    "prec_12": {
+     "status": "optimal",
+     "binding": true,
+     "model_price_usd": 14256.736663555726,
+     "year_price_usd": 6367.466237172732,
+     "year_replay_usd": 124788.2183206632,
+     "why": null,
+     "starts": {
+      "J001": 7,
+      "J002": 9,
+      "J003": 10,
+      "J004": 12,
+      "J005": 10,
+      "J006": 12,
+      "J007": 15,
+      "J008": 17,
+      "J009": 15,
+      "J010": 13
+     }
+    },
+    "prec_21": {
+     "status": "optimal",
+     "binding": true,
+     "model_price_usd": 21962.18645583093,
+     "year_price_usd": 10253.984040624637,
+     "year_replay_usd": 128674.73612411511,
+     "why": null,
+     "starts": {
+      "J001": 10,
+      "J002": 9,
+      "J003": 12,
+      "J004": 10,
+      "J005": 11,
+      "J006": 9,
+      "J007": 15,
+      "J008": 17,
+      "J009": 15,
+      "J010": 13
+     }
+    },
+    "prec_either": {
+     "status": "optimal",
+     "binding": true,
+     "model_price_usd": 14256.736663555726,
+     "year_price_usd": 6367.466237172732,
+     "year_replay_usd": 124788.2183206632,
+     "why": null,
+     "starts": {
+      "J001": 7,
+      "J002": 9,
+      "J003": 12,
+      "J004": 10,
+      "J005": 10,
+      "J006": 12,
+      "J007": 15,
+      "J008": 17,
+      "J009": 15,
+      "J010": 13
+     }
+    },
+    "space_g1_par": {
+     "status": "optimal",
+     "binding": true,
+     "model_price_usd": 18813.328163571656,
+     "year_price_usd": 5275.970192013236,
+     "year_replay_usd": 123696.72227550371,
+     "why": null,
+     "starts": {
+      "J001": 8,
+      "J002": 11,
+      "J003": 10,
+      "J004": 13,
+      "J005": 10,
+      "J006": 12,
+      "J007": 15,
+      "J008": 17,
+      "J009": 15,
+      "J010": 13
+     }
+    },
+    "space_g2_par": {
+     "status": "optimal",
+     "binding": true,
+     "model_price_usd": 23667.565006262615,
+     "year_price_usd": 6201.3677549320855,
+     "year_replay_usd": 124622.11983842256,
+     "why": null,
+     "starts": {
+      "J001": 8,
+      "J002": 13,
+      "J003": 9,
+      "J004": 13,
+      "J005": 10,
+      "J006": 13,
+      "J007": 15,
+      "J008": 17,
+      "J009": 15,
+      "J010": 13
+     }
+    }
+   }
+  }
+ },
+ "table_aggregates_other5": {
+  "prec_either": {
+   "min_max": [
+    -13067.876775643876,
+    6367.466237172732
+   ],
+   "infeasible": 0
+  },
+  "prec_12": {
+   "min_max": [
+    -13067.876775643876,
+    6367.466237172732
+   ],
+   "infeasible": 0
+  },
+  "prec_21": {
+   "min_max": [
+    3950.2649249261594,
+    10253.984040624637
+   ],
+   "infeasible": 3
+  },
+  "space_g1_par": {
+   "min_max": [
+    -13883.837109182437,
+    5275.970192013236
+   ],
+   "infeasible": 0
+  },
+  "space_g2_par": {
+   "min_max": [
+    -14603.867055406736,
+    6201.3677549320855
+   ],
+   "infeasible": 0
+  },
+  "cap_U3": {
+   "min_max": [
+    -13071.119628650311,
+    0.0
+   ],
+   "infeasible": 0
+  },
+  "cap_U2": {
+   "min_max": [
+    -14193.400916731189,
+    4921.246654855742
+   ],
+   "infeasible": 0
+  },
+  "blackout_peak1": {
+   "min_max": [
+    -6354.102154837441,
+    35431.83270426135
+   ],
+   "infeasible": 0
+  },
+  "blackout_peak2": {
+   "min_max": [
+    -19214.716217932248,
+    70271.81697927674
+   ],
+   "infeasible": 1
+  },
+  "blackout_peak3": {
+   "min_max": [
+    -17360.54176948349,
+    -17360.54176948349
+   ],
+   "infeasible": 4
+  },
+  "blackout_stress1": {
+   "min_max": [
+    -68258.96523094138,
+    83204.22168075782
+   ],
+   "infeasible": 0
+  },
+  "blackout_greedy": {
+   "min_max": [
+    -82797.30839846925,
+    64891.89319505775
+   ],
+   "infeasible": 0
+  },
+  "blackout_summer": {
+   "min_max": [
+    0.0,
+    0.0
+   ],
+   "infeasible": 0
+  },
+  "combined": {
+   "min_max": [
+    -15692.672747447432,
+    34212.30693606284
+   ],
+   "infeasible": 0
+  }
+ }
+}
