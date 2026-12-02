@@ -1,0 +1,52 @@
+\subsection{Joint generator and transmission maintenance}\label{sec:ext-genmaint}
+
+Marwali and Shahidehpour \cite{marwali1998} schedule generator and transmission outages together because a unit overhaul and a line outage can reinforce or offset each other. We add six synthetic generator overhauls to the core 10-job case and ask how much a joint calendar saves over planning one asset class first.
+
+\paragraph{Generator jobs.} With seed 42 we draw, in each area, one 155~MW coal steam unit and one 350--400~MW unit (combined cycle, coal steam or nuclear) among thermal units of at least 150~MW. The draw picks 115\_STEAM\_3, 118\_CC\_1, 216\_STEAM\_1, 221\_CC\_1, 316\_STEAM\_1 and 321\_CC\_1 (1,530~MW in total). Each overhaul lasts 2 or 3 weeks inside a window that opens in weeks 5 to 10 and closes in weeks 11 to 16, all inside the branch-job horizon of weeks 5 to 17. Generator jobs use their own crew pool, one crew per area and week ($K^G_{at}=1$), separate from the two branch crews per area. A second, \emph{co-located} set keeps the same durations and windows and moves each area's two jobs to the thermal units nearest (in bus hops) to that area's maintained branches: 121\_NUCLEAR\_1, 118\_CC\_1, 223\_STEAM\_3, 223\_STEAM\_1, 318\_CC\_1 and 321\_CC\_1. Five of the six sit on an endpoint of a maintained branch.
+
+\paragraph{Formulation.} Let $\mathcal J^T$ and $\mathcal J^G$ be the branch and generator jobs. (S1) and (S2) hold for every job, (S3) holds for branch crews, and the generator pool adds
+\begin{align}
+&\textstyle\sum_{g\in\mathcal J^G:\,a(g)=a} y_{gt}\le K^G_{at} && \forall a,t. \tag{G1}
+\end{align}
+A weekly configuration becomes a pair $(B,U)$ of a branch set and a unit set, and its price $Q_t(B,U)$ is the representative-hour DC dispatch (N1)--(N6) with the branches of $B$ open and $\overline G_{uh}=0$ for $u\in U$. The configuration MILP keeps (C1) and (C2) over pairs:
+\begin{align}
+\min\ &\textstyle\sum_t\sum_{(B,U)\in\mathcal F_t}\big[Q_t(B,U)-Q_t(\varnothing,\varnothing)\big]\,z_{tBU} \tag{J0}\\
+\text{s.t. }&\textstyle\sum_{(B,U)\in\mathcal F_t} z_{tBU}=1,\quad y_{jt}=\sum_{(B,U)\in\mathcal F_t:\,j\in B\cup U} z_{tBU} && \forall j,t. \tag{J1}
+\end{align}
+We enumerate each crew pool's subsets within its limit before we form products, so the crews prune before any LP runs: 22,842 subsets shrink to 9,822 pairs, all electrically feasible, priced with 29,466 LPs in 66~s. The sequential plans solve (J0)--(J1) twice. \emph{Generators first} schedules $\mathcal J^G$ alone, priced either on a copper plate (merit order with no network, $CP_t(U)$) or on the intact transmission network ($Q_t(\varnothing,U)$), and then schedules $\mathcal J^T$ with the generator starts fixed. \emph{Transmission first} solves the core model ($Q_t(B,\varnothing)$) and then schedules $\mathcal J^G$ with the branch starts fixed. The value of coordination is the sequential plan's cost minus the joint plan's.
+
+\paragraph{Full-hour pricing.} Exhaustive pricing on all 8,736 hours would take $9{,}822\times168=1{,}650{,}096$ LPs. We price lazily and stay exact. For $U'\subseteq U$, removing units only shrinks the feasible set, and the copper plate relaxes the network, so per hour
+\begin{align}
+Q_h(B,U)\ \ge\ \max\big(Q_h(B,U'),\,CP_h(U)\big), \tag{J2}
+\end{align}
+with equality to $Q_h(B,U')$ whenever every unit in $U\setminus U'$ produces 0~MW in the optimal dispatch of $(B,U')$. We price every branch-only set first, run the MILP with exact costs where known and (J2) elsewhere, price the sets of its calendar, and repeat until the calendar uses only exact prices, which proves it optimal.
+
+\begin{table}[ht]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Cost above the intact network (USD) of the joint and sequential plans. ``Rep.'': the 156 representative hours. ``Year'': all 8,736 hours. ``Coord.'': plan cost minus joint cost in the column the plan optimizes (Rep. in panel A, Year in panel B). Every calendar is replayed with freshly built fixed-outage LPs. Source: \texttt{results/extensions/generator\_maintenance/summary.json}.}\label{tab:ext-genmaint}
+\begin{tabular}{lrrrrrr}
+\toprule
+& \multicolumn{3}{c}{Random units} & \multicolumn{3}{c}{Co-located units}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Plan & Rep. & Year & Coord. & Rep. & Year & Coord.\\
+\midrule
+\multicolumn{7}{l}{\emph{A. Optimized on representative hours}}\\
+Joint & 24,920 & 309,999 & 0 & 3,041,230 & 3,485,059 & 0\\
+Generators first, copper plate & 24,920 & 309,999 & 0 & 3,041,230 & 3,485,059 & 0\\
+Generators first, intact network & 24,920 & 309,999 & 0 & 3,041,230 & 3,485,059 & 0\\
+Transmission first & 25,003 & 306,723 & 84 & 3,041,357 & 3,480,383 & 127\\
+\multicolumn{7}{l}{\emph{B. Optimized on all 8,736 hours}}\\
+Joint & 122,813 & 274,880 & 0 & 3,172,467 & 3,448,840 & 0\\
+Generators first, copper plate & 122,813 & 274,880 & 0 & 3,251,505 & 3,452,555 & 3,715\\
+Generators first, intact network & 122,813 & 274,880 & 0 & 3,172,467 & 3,448,840 & 0\\
+Transmission first & 166,040 & 275,114 & 234 & 3,172,548 & 3,452,932 & 4,092\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Coordination is worth little for the random units and up to \$4.1k for the co-located ones.} Table~\ref{tab:ext-genmaint} lists every plan. Single configurations interact strongly: on representative hours $Q_t(B\cup U)-Q_t(B)-Q_t(U)+Q_t(\varnothing)$ ranges from $-\$19{,}239$ to $+\$26{,}234$ for the random units and from $-\$26{,}884$ to $+\$99{,}802$ for the co-located units, and 3,984 and 3,853 of the 9,130 mixed pairs exceed \$100 in absolute value. The optimizers avoid the costly pairs anyway. Every plan, in both panels, gives the random units the same calendar, and the joint plan saves \$84 over transmission first on representative hours and \$234 on the full year, under 0.1\% of its \$274,880 increment. With co-located units and full-hour pricing, transmission first costs \$4,092 more than the joint plan and generators first on the copper plate \$3,715 more, 7.2\% and 6.5\% of the \$57,071 branch-maintenance increment. The copper plate sends the nuclear overhaul to weeks 9 to 11; the joint plan keeps it in weeks 11 to 13 and maintains C15 in the same weeks, which transmission first places in weeks 14 to 16. Scheduling generators first on the intact network recovers the joint calendar in every case here, so the network matters more than the order of the two stages.
+
+\paragraph{Pricing hours outweigh coordination.} The representative-hour joint calendar costs \$309,999 over the full year, \$35,119 (12.8\%) above the full-hour joint optimum, and \$3,277 more than the representative-hour transmission-first calendar. The co-located case repeats the pattern: \$3,485,059 against \$3,480,383 for transmission first and \$3,448,840 at the full-hour optimum. A \$84 to \$127 coordination gain on 156 hours sits well inside the error of those hours, so the extension only measures coordination reliably under full-hour pricing.
+
+\paragraph{Lazy pricing makes full-hour coordination tractable.} The bounds (J2) let us prove the full-hour joint optimum after 93 iterations and 123,371 LPs for the random units, and 243 iterations and 197,658 LPs for the co-located units, 7.5\% and 12.0\% of the 1,650,096 LPs that exhaustive pricing needs. Idle-unit reuse supplies 23,629 and 25,446 hourly prices without an LP. Each full-hour case takes 6 and 10~minutes on one core, of which 98,448 LPs and 3.5 to 3.7~minutes price the branch-only sets. The transmission-first stage reproduces the core full-hour optimum of \$57,071, and the branch-only representative-hour stage reproduces the core optimum of $-\$147{,}706$. We replay every calendar on all 8,736 hours with newly built LPs, and every priced objective matches its replay within \$0.05 with no flow or unit-limit violation. The study covers one seed, one transmission instance and two unit placements, so the size of the coordination value should not be generalized.

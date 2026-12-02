@@ -1,0 +1,7 @@
+job_id,branch_id,generator_id,unit_type,nameplate_mw,marginal_cost_usd_per_mwh,area,crew_area,crew_demand,kind,duration_weeks,release_week,deadline_week
+G01,GEN:115_STEAM_3,115_STEAM_3,STEAM,155.0,23.667386443999998,1,G1,1,generator,3,9,14
+G02,GEN:118_CC_1,118_CC_1,CC,355.0,27.890839994430287,1,G1,1,generator,3,5,11
+G03,GEN:216_STEAM_1,216_STEAM_1,STEAM,155.0,22.015937455999996,2,G2,1,generator,2,8,13
+G04,GEN:221_CC_1,221_CC_1,CC,355.0,27.685565579312925,2,G2,1,generator,3,10,16
+G05,GEN:316_STEAM_1,316_STEAM_1,STEAM,155.0,23.952775093999996,3,G3,1,generator,3,5,11
+G06,GEN:321_CC_1,321_CC_1,CC,355.0,27.799207451858482,3,G3,1,generator,3,7,11
