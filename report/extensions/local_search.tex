@@ -1,0 +1,47 @@
+\subsection{Local search on the configuration table}\label{sec:ext-local-search}
+
+The one-pass rules place each job once and never revisit a choice. We add improvement heuristics that use the configuration table as an $O(1)$ cost oracle. A calendar $\sigma=(\sigma_j)_j$ with $\sigma_j\in S_j$ activates the job set $A_t(\sigma)=\{j:\sigma_j\le t<\sigma_j+p_j\}$ in week $t$. Its cost is a sum of table lookups,
+\begin{equation}
+f(\sigma)=\sum_{t}\big[Q_t(A_t(\sigma))-Q_t(\varnothing)\big],\qquad \sigma\ \text{feasible}\iff A_t(\sigma)\in\mathcal F_t\ \ \forall t. \tag{L1}
+\end{equation}
+The table $\mathcal F_t$ already drops sets that violate crews $K_{at}$, conflicts $\mathcal C$ or the DC network, so (L1) needs no separate feasibility check. A move $m$ changes the starts of one or two jobs and affects only the weeks where those jobs start or end, so its cost change $\Delta f(\sigma,m)$ costs a handful of lookups. We use three neighborhoods: \emph{shift} moves one job to any other start in $S_j$; \emph{swap} exchanges the starts of two jobs; \emph{joint} moves two jobs at once to any pair of new starts (it contains swap). A move is feasible only if every touched week stays in $\mathcal F_t$.
+
+Method (a) is first-improvement descent: scan shift, then swap, then joint, apply the first move with $\Delta f<0$, and stop when a full pass finds none. Method (b) is simulated annealing with a fixed seed (42), 3 million iterations capped at 10 s, geometric cooling from a start temperature at which the median uphill move is accepted with probability $1/2$, followed by one descent from the best calendar it saw (SA+LS). We start each method from the EDD, separable-greedy and network-greedy calendars. Tables use the 3 representative hours per week (core 10, 20, 30 jobs) and, for core 10, all 8{,}736 hours (98{,}448 LPs). Every final calendar is replayed on all 8{,}736 hours with fixed-outage LPs, and the full-hour optimum is re-priced after clearing the LP cache.
+
+\begin{table}[t]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Local search from the three one-pass calendars. ``Before'' and ``After'' are table objectives of the start and descent calendars in kUSD above the intact network (representative-hour tables for core 10/20/30, full-hour table for the last block). Gaps are in USD to the MILP table optimum. Representative-hour objectives carry the baseline offset of the three-hour estimate (the main results table shows the same negative values), so only their differences are meaningful. Moves and seconds refer to the descent; SA+LS gap and seconds include 10 s of annealing and a final descent. ``Year'' columns replay the start and descent calendars on all 8{,}736 hours (kUSD). Table build times: 4.3, 23.1, 49.5 s (representative) and 223.6 s (full-hour). Source: \texttt{results/extensions/local\_search/summary.json}.}
+\label{tab:ext-local-search}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrrrrrrr}
+\toprule
+Start rule & Before & After & Gap before & Gap after & Moves & Desc.\ s & SA+LS gap & SA+LS s & Year before & Year after \\
+\midrule
+\multicolumn{11}{l}{\emph{core10, representative-hour table: table optimum -147.7 kUSD, MILP calendar full-year 89.7 kUSD}} \\
+edd & 216.6 & -147.7 & 364284 & 0 & 22 & 0.004 & 0 & 7.6 & 180.7 & 89.7 \\
+separable greedy & -139.1 & -147.7 & 8610 & 0 & 7 & 0.004 & 0 & 7.0 & 97.9 & 89.7 \\
+network greedy & -131.3 & -147.7 & 16438 & 0 & 6 & 0.004 & 0 & 7.5 & 125.3 & 89.7 \\
+\midrule
+\multicolumn{11}{l}{\emph{core20, representative-hour table: table optimum -206.5 kUSD, MILP calendar full-year 24.6 kUSD}} \\
+edd & 174.2 & -206.5 & 380672 & 0 & 45 & 0.018 & 0 & 8.1 & 128.8 & 24.6 \\
+separable greedy & -196.3 & -206.5 & 10208 & 0 & 24 & 0.019 & 0 & 7.2 & 34.2 & 24.6 \\
+network greedy & -188.5 & -206.5 & 18035 & 0 & 16 & 0.018 & 0 & 7.3 & 61.3 & 24.6 \\
+\midrule
+\multicolumn{11}{l}{\emph{core30, representative-hour table: table optimum -189.2 kUSD, MILP calendar full-year 250.3 kUSD}} \\
+edd & 397.3 & -189.2 & 586472 & 0 & 50 & 0.054 & 0 & 7.4 & 381.6 & 255.3 \\
+separable greedy & -175.2 & -189.2 & 13947 & 0 & 20 & 0.061 & 0 & 8.4 & 267.3 & 257.0 \\
+network greedy & -171.2 & -189.2 & 17915 & 0 & 12 & 0.042 & 0 & 7.3 & 294.3 & 257.3 \\
+\midrule
+\multicolumn{11}{l}{\emph{core10, full-hour table: table optimum 57.1 kUSD, MILP calendar full-year 57.1 kUSD}} \\
+edd & 180.7 & 57.1 & 123580 & 0 & 14 & 0.002 & 0 & 7.3 & 180.7 & 57.1 \\
+separable greedy & 97.9 & 57.1 & 40875 & 0 & 11 & 0.002 & 0 & 7.0 & 97.9 & 57.1 \\
+network greedy & 59.1 & 57.1 & 1990 & 0 & 1 & 0.002 & 0 & 7.1 & 59.1 & 57.1 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\paragraph{Descent reaches the table optimum.} Descent from every start rule ends at the MILP optimum of the table in all four blocks of Table~\ref{tab:ext-local-search}, using 1 to 50 moves and 0.002 to 0.06 s. Annealing alone also reaches the optimum from all 12 starts. Twenty descents from random feasible calendars reach it 20 of 20 times on each of the four tables. The pair moves matter: shift-only descent stalls 3.2 to 8.7 kUSD above the optimum from every start on the three representative-hour cores, and shift plus swap still stalls 3.2 to 7.1 kUSD above it on core 20 and 30. Shift-only descent from random calendars reaches the optimum 1, 0 and 0 times out of 20 on core 10, 20 and 30. Descent on the other eleven 10-job instances (table objective only, no replay) is not always exact: from the 28 calendars the rules build it reaches the optimum 26 times, and it stops 2{,}257 USD above on \texttt{s43\_j10\_k2\_wide} from EDD and from separable greedy. Random-start descent reaches the optimum in 207 of 220 runs on those instances, with a worst gap of 3{,}470 USD.
+
+\paragraph{Local search repairs the myopia of the network greedy.} The network greedy leaves a table gap of 16.4, 18.0 and 17.9 kUSD on core 10, 20 and 30, and its full-year cost exceeds the MILP calendar by 35.6, 36.8 and 44.0 kUSD (125.3 vs 89.7, 61.3 vs 24.6, 294.3 vs 250.3 kUSD). Descent closes the table gap in 6, 16 and 12 moves, including one joint move on each instance; the shift neighborhood alone stalls 3.2 kUSD or more above the optimum from the network-greedy start on all three. The greedy commits jobs one at a time in least-slack order at their cheapest marginal cost $Q_t(S+j)-Q_t(S)$ and never revisits a job. The table cost is not separable across jobs that share a week, and we infer that a single move often leaves the partner job in a set the table prices higher or does not contain, so only a joint move reaches the better calendar. We did not test this mechanism job by job. Local search also removes the start rule from the outcome: the three starts end at calendars with equal table cost. On the full-hour table the network greedy sits 1{,}990 USD (3.5\%) above the exact optimum of 57{,}071 USD and one shift closes the gap. EDD needs 14 shifts and separable greedy 11. The best calendar re-priced from an empty LP cache costs 57{,}070.79 USD, matching the table optimum. On this table shift alone suffices from all three starts and from 20 of 20 random calendars.
+
+\paragraph{Limits.} The descent optimizes the table, and the table cost is the representative-hour estimate. On core 30 the three descent calendars and the MILP calendar tie on the table objective (gap below $10^{-6}$ USD) but cost 255.3, 257.0, 257.3 and 250.3 kUSD over the year (SA+LS: 255.1 kUSD from every start). The table cannot rank them, so a calendar with an equal table cost can lose 7.0 kUSD on the full-hour replay. The search itself takes milliseconds; the table is the expensive part (up to 223.6 s for core 10 at full-hour resolution, exponential in the number of jobs eligible per week). The descent looks up 228 to 291 of 586 entries on core 10, 628 to 882 of 3{,}126 on core 20 and 890 to 1{,}203 of 5{,}809 on core 30, so a lazy oracle that prices a set when first visited would skip 50 to 85 percent of the enumeration. We did not implement it. Runs used one core of a shared machine, so the wall-clock figures carry load noise.
