@@ -1,0 +1,532 @@
+{
+  "generator_jobs": [
+    {
+      "area": 1,
+      "branch_id": "GEN:115_STEAM_3",
+      "crew_area": "G1",
+      "crew_demand": 1,
+      "deadline_week": 14,
+      "duration_weeks": 3,
+      "generator_id": "115_STEAM_3",
+      "job_id": "G01",
+      "kind": "generator",
+      "marginal_cost_usd_per_mwh": 23.667386443999998,
+      "nameplate_mw": 155.0,
+      "release_week": 9,
+      "unit_type": "STEAM"
+    },
+    {
+      "area": 1,
+      "branch_id": "GEN:118_CC_1",
+      "crew_area": "G1",
+      "crew_demand": 1,
+      "deadline_week": 11,
+      "duration_weeks": 3,
+      "generator_id": "118_CC_1",
+      "job_id": "G02",
+      "kind": "generator",
+      "marginal_cost_usd_per_mwh": 27.890839994430287,
+      "nameplate_mw": 355.0,
+      "release_week": 5,
+      "unit_type": "CC"
+    },
+    {
+      "area": 2,
+      "branch_id": "GEN:216_STEAM_1",
+      "crew_area": "G2",
+      "crew_demand": 1,
+      "deadline_week": 13,
+      "duration_weeks": 2,
+      "generator_id": "216_STEAM_1",
+      "job_id": "G03",
+      "kind": "generator",
+      "marginal_cost_usd_per_mwh": 22.015937455999996,
+      "nameplate_mw": 155.0,
+      "release_week": 8,
+      "unit_type": "STEAM"
+    },
+    {
+      "area": 2,
+      "branch_id": "GEN:221_CC_1",
+      "crew_area": "G2",
+      "crew_demand": 1,
+      "deadline_week": 16,
+      "duration_weeks": 3,
+      "generator_id": "221_CC_1",
+      "job_id": "G04",
+      "kind": "generator",
+      "marginal_cost_usd_per_mwh": 27.685565579312925,
+      "nameplate_mw": 355.0,
+      "release_week": 10,
+      "unit_type": "CC"
+    },
+    {
+      "area": 3,
+      "branch_id": "GEN:316_STEAM_1",
+      "crew_area": "G3",
+      "crew_demand": 1,
+      "deadline_week": 11,
+      "duration_weeks": 3,
+      "generator_id": "316_STEAM_1",
+      "job_id": "G05",
+      "kind": "generator",
+      "marginal_cost_usd_per_mwh": 23.952775093999996,
+      "nameplate_mw": 155.0,
+      "release_week": 5,
+      "unit_type": "STEAM"
+    },
+    {
+      "area": 3,
+      "branch_id": "GEN:321_CC_1",
+      "crew_area": "G3",
+      "crew_demand": 1,
+      "deadline_week": 11,
+      "duration_weeks": 3,
+      "generator_id": "321_CC_1",
+      "job_id": "G06",
+      "kind": "generator",
+      "marginal_cost_usd_per_mwh": 27.799207451858482,
+      "nameplate_mw": 355.0,
+      "release_week": 7,
+      "unit_type": "CC"
+    }
+  ],
+  "instance": "s42_j10_k2_narrow",
+  "lazy_pricing": {
+    "crew_feasible_sets": 9822,
+    "dispatch_lps": 123371,
+    "exhaustive_lps_would_be": 1650096,
+    "hours_reused_from_idle_units": 23629,
+    "sets_found_infeasible": 0,
+    "sets_priced_exactly": 875,
+    "stage_a_seconds": 222.00142425007652
+  },
+  "placement": "random",
+  "plans": {
+    "gen_first_copper": {
+      "full_year_replay": {
+        "hours": "all_8736",
+        "incremental_cost_usd": 274879.59884392336,
+        "max_flow_or_unit_violation_mw": 0.0,
+        "network_feasible": true,
+        "weekly_incremental_usd": {
+          "5": -385.9086256799833,
+          "6": 26945.808944742024,
+          "7": 21525.370699078256,
+          "8": 56785.963455590696,
+          "9": 45080.0332256305,
+          "10": -3258.1951946656955,
+          "11": 3058.320121353845,
+          "12": 28690.665056801758,
+          "13": 17456.044948010087,
+          "14": 18266.502398941302,
+          "15": -5119.571502161821,
+          "16": 30831.401188286367,
+          "17": 35003.16412799607
+        }
+      },
+      "priced_objective_usd": 274879.59884392004,
+      "replay_seconds": 10.77290341607295,
+      "representative_replay": {
+        "hours": "156_representative",
+        "incremental_cost_usd": 122813.0424788572,
+        "max_flow_or_unit_violation_mw": 0.0,
+        "network_feasible": true,
+        "weekly_incremental_usd": {
+          "5": 407.13762436136676,
+          "6": 45588.600824097746,
+          "7": 6671.617755353043,
+          "8": 48095.54114673333,
+          "9": 40594.445916483026,
+          "10": -8133.523234345052,
+          "11": 4780.460629911171,
+          "12": 23539.492561273437,
+          "13": 14495.822464177407,
+          "14": 14442.537618785398,
+          "15": -85.35591557159933,
+          "16": 2141.8488648129533,
+          "17": -69725.58377721503
+        }
+      },
+      "stages": {
+        "lazy": {
+          "final_bound_usd": 274879.5988439184,
+          "iterations": 1,
+          "lazy_seconds": 0.12042433395981789,
+          "proven_optimal": true
+        },
+        "stage1": {
+          "configuration_columns": 119,
+          "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+          "mip_nodes": 1,
+          "objective_usd": 224003.88950867206,
+          "reported_mip_gap": 0.0,
+          "rows": 175,
+          "solve_seconds": 0.0019122499506920576,
+          "start_binaries": 27,
+          "status": 0
+        },
+        "stage1_starts": {
+          "G01": 12,
+          "G02": 5,
+          "G03": 8,
+          "G04": 14,
+          "G05": 6,
+          "G06": 9
+        },
+        "stage2": {
+          "configuration_columns": 9822,
+          "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+          "mip_nodes": 1,
+          "objective_usd": 274879.59884392004,
+          "reported_mip_gap": 0.0,
+          "rows": 445,
+          "solve_seconds": 0.09060729201883078,
+          "start_binaries": 73,
+          "status": 0
+        }
+      },
+      "starts": {
+        "G01": 12,
+        "G02": 5,
+        "G03": 8,
+        "G04": 14,
+        "G05": 6,
+        "G06": 9,
+        "J001": 5,
+        "J002": 6,
+        "J003": 10,
+        "J004": 10,
+        "J005": 6,
+        "J006": 10,
+        "J007": 10,
+        "J008": 14,
+        "J009": 11,
+        "J010": 16
+      }
+    },
+    "gen_first_intact": {
+      "full_year_replay": {
+        "hours": "all_8736",
+        "incremental_cost_usd": 274879.59884392336,
+        "max_flow_or_unit_violation_mw": 0.0,
+        "network_feasible": true,
+        "weekly_incremental_usd": {
+          "5": -385.9086256799833,
+          "6": 26945.808944742024,
+          "7": 21525.370699078256,
+          "8": 56785.963455590696,
+          "9": 45080.0332256305,
+          "10": -3258.1951946656955,
+          "11": 3058.320121353845,
+          "12": 28690.665056801758,
+          "13": 17456.044948010087,
+          "14": 18266.502398941302,
+          "15": -5119.571502161821,
+          "16": 30831.401188286367,
+          "17": 35003.16412799607
+        }
+      },
+      "priced_objective_usd": 274879.59884392004,
+      "replay_seconds": 10.444047500030138,
+      "representative_replay": {
+        "hours": "156_representative",
+        "incremental_cost_usd": 122813.0424788572,
+        "max_flow_or_unit_violation_mw": 0.0,
+        "network_feasible": true,
+        "weekly_incremental_usd": {
+          "5": 407.13762436136676,
+          "6": 45588.600824097746,
+          "7": 6671.617755353043,
+          "8": 48095.54114673333,
+          "9": 40594.445916483026,
+          "10": -8133.523234345052,
+          "11": 4780.460629911171,
+          "12": 23539.492561273437,
+          "13": 14495.822464177407,
+          "14": 14442.537618785398,
+          "15": -85.35591557159933,
+          "16": 2141.8488648129533,
+          "17": -69725.58377721503
+        }
+      },
+      "stages": {
+        "lazy": {
+          "final_bound_usd": 274879.59884392004,
+          "iterations": 1,
+          "lazy_seconds": 0.22033529204782099,
+          "proven_optimal": true
+        },
+        "stage1": {
+          "configuration_columns": 119,
+          "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+          "mip_nodes": 1,
+          "objective_usd": 217206.467571578,
+          "reported_mip_gap": 0.0,
+          "rows": 175,
+          "solve_seconds": 0.0019427090883255005,
+          "start_binaries": 27,
+          "status": 0
+        },
+        "stage1_lazy": {
+          "final_bound_usd": 217206.467571578,
+          "iterations": 2,
+          "lazy_seconds": 0.659375875024125,
+          "proven_optimal": true
+        },
+        "stage1_starts": {
+          "G01": 12,
+          "G02": 5,
+          "G03": 8,
+          "G04": 14,
+          "G05": 6,
+          "G06": 9
+        },
+        "stage2": {
+          "configuration_columns": 9822,
+          "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+          "mip_nodes": 1,
+          "objective_usd": 274879.59884392004,
+          "reported_mip_gap": 0.0,
+          "rows": 445,
+          "solve_seconds": 0.18832937499973923,
+          "start_binaries": 73,
+          "status": 0
+        }
+      },
+      "starts": {
+        "G01": 12,
+        "G02": 5,
+        "G03": 8,
+        "G04": 14,
+        "G05": 6,
+        "G06": 9,
+        "J001": 5,
+        "J002": 6,
+        "J003": 10,
+        "J004": 10,
+        "J005": 6,
+        "J006": 10,
+        "J007": 10,
+        "J008": 14,
+        "J009": 11,
+        "J010": 16
+      }
+    },
+    "joint": {
+      "full_year_replay": {
+        "hours": "all_8736",
+        "incremental_cost_usd": 274879.59884392336,
+        "max_flow_or_unit_violation_mw": 0.0,
+        "network_feasible": true,
+        "weekly_incremental_usd": {
+          "5": -385.9086256799833,
+          "6": 26945.808944742024,
+          "7": 21525.370699078256,
+          "8": 56785.963455590696,
+          "9": 45080.0332256305,
+          "10": -3258.1951946656955,
+          "11": 3058.320121353845,
+          "12": 28690.665056801758,
+          "13": 17456.044948010087,
+          "14": 18266.502398941302,
+          "15": -5119.571502161821,
+          "16": 30831.401188286367,
+          "17": 35003.16412799607
+        }
+      },
+      "priced_objective_usd": 274879.59884392004,
+      "replay_seconds": 13.968080124934204,
+      "representative_replay": {
+        "hours": "156_representative",
+        "incremental_cost_usd": 122813.0424788572,
+        "max_flow_or_unit_violation_mw": 0.0,
+        "network_feasible": true,
+        "weekly_incremental_usd": {
+          "5": 407.13762436136676,
+          "6": 45588.600824097746,
+          "7": 6671.617755353043,
+          "8": 48095.54114673333,
+          "9": 40594.445916483026,
+          "10": -8133.523234345052,
+          "11": 4780.460629911171,
+          "12": 23539.492561273437,
+          "13": 14495.822464177407,
+          "14": 14442.537618785398,
+          "15": -85.35591557159933,
+          "16": 2141.8488648129533,
+          "17": -69725.58377721503
+        }
+      },
+      "stages": {
+        "joint": {
+          "configuration_columns": 9822,
+          "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+          "mip_nodes": 1,
+          "objective_usd": 274879.59884392004,
+          "reported_mip_gap": 0.0,
+          "rows": 445,
+          "solve_seconds": 0.455757167073898,
+          "start_binaries": 73,
+          "status": 0
+        },
+        "lazy": {
+          "final_bound_usd": 274879.59884392,
+          "iterations": 93,
+          "lazy_seconds": 101.19980962492991,
+          "proven_optimal": true
+        }
+      },
+      "starts": {
+        "G01": 12,
+        "G02": 5,
+        "G03": 8,
+        "G04": 14,
+        "G05": 6,
+        "G06": 9,
+        "J001": 5,
+        "J002": 6,
+        "J003": 10,
+        "J004": 10,
+        "J005": 6,
+        "J006": 10,
+        "J007": 10,
+        "J008": 14,
+        "J009": 11,
+        "J010": 16
+      }
+    },
+    "tx_first": {
+      "full_year_replay": {
+        "hours": "all_8736",
+        "incremental_cost_usd": 275113.53096931486,
+        "max_flow_or_unit_violation_mw": 0.0,
+        "network_feasible": true,
+        "weekly_incremental_usd": {
+          "5": -385.9086256799833,
+          "6": 26945.808944742024,
+          "7": 21525.370699078256,
+          "8": 56785.963455590696,
+          "9": 40611.49944710595,
+          "10": 235.77992114720092,
+          "11": 3646.106822276097,
+          "12": 29311.36914398263,
+          "13": 17456.044948010087,
+          "14": 18266.502398941302,
+          "15": -5119.571502161821,
+          "16": 30831.401188286367,
+          "17": 35003.16412799607
+        }
+      },
+      "priced_objective_usd": 275113.5309693115,
+      "replay_seconds": 5.100801290944219,
+      "representative_replay": {
+        "hours": "156_representative",
+        "incremental_cost_usd": 166039.7873541384,
+        "max_flow_or_unit_violation_mw": 0.0,
+        "network_feasible": true,
+        "weekly_incremental_usd": {
+          "5": 407.13762436136676,
+          "6": 45588.600824097746,
+          "7": 6671.617755353043,
+          "8": 48095.54114673333,
+          "9": 74220.46155156102,
+          "10": 2718.3012198305432,
+          "11": 4877.655539788179,
+          "12": 22191.202437423945,
+          "13": 14495.822464177407,
+          "14": 14442.537618785398,
+          "15": -85.35591557159933,
+          "16": 2141.8488648129533,
+          "17": -69725.58377721503
+        }
+      },
+      "stages": {
+        "lazy": {
+          "final_bound_usd": 275113.5309693115,
+          "iterations": 1,
+          "lazy_seconds": 0.06742350000422448,
+          "proven_optimal": true
+        },
+        "stage1": {
+          "configuration_columns": 586,
+          "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+          "mip_nodes": 1,
+          "objective_usd": 57070.79111175146,
+          "reported_mip_gap": 0.0,
+          "rows": 283,
+          "solve_seconds": 0.005784958018921316,
+          "start_binaries": 46,
+          "status": 0
+        },
+        "stage1_lazy": {
+          "final_bound_usd": 57070.79111175146,
+          "iterations": 1,
+          "lazy_seconds": 0.008281750022433698,
+          "proven_optimal": true
+        },
+        "stage1_starts": {
+          "J001": 5,
+          "J002": 6,
+          "J003": 9,
+          "J004": 9,
+          "J005": 6,
+          "J006": 11,
+          "J007": 10,
+          "J008": 14,
+          "J009": 11,
+          "J010": 16
+        },
+        "stage2": {
+          "configuration_columns": 9822,
+          "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+          "mip_nodes": 1,
+          "objective_usd": 275113.5309693115,
+          "reported_mip_gap": 0.0,
+          "rows": 445,
+          "solve_seconds": 0.029470500070601702,
+          "start_binaries": 73,
+          "status": 0
+        }
+      },
+      "starts": {
+        "G01": 12,
+        "G02": 5,
+        "G03": 8,
+        "G04": 14,
+        "G05": 6,
+        "G06": 9,
+        "J001": 5,
+        "J002": 6,
+        "J003": 9,
+        "J004": 9,
+        "J005": 6,
+        "J006": 11,
+        "J007": 10,
+        "J008": 14,
+        "J009": 11,
+        "J010": 16
+      }
+    }
+  },
+  "pricing_hours": "all_8736",
+  "scipy_version": "1.17.0",
+  "seed": 42,
+  "total_seconds": 364.6232909579994,
+  "transmission_only_full_hour_objective_usd": 57070.79111175146,
+  "units": "USD above the intact network with every unit available; weeks of 2020, source-local time",
+  "value_of_coordination_usd": {
+    "gen_first_copper": {
+      "full_year": 0.0,
+      "representative": 0.0
+    },
+    "gen_first_intact": {
+      "full_year": 0.0,
+      "representative": 0.0
+    },
+    "tx_first": {
+      "full_year": 233.9321253914968,
+      "representative": 43226.74487528119
+    }
+  }
+}
