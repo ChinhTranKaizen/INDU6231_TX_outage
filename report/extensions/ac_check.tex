@@ -1,0 +1,33 @@
+\subsection{AC feasibility of the DC calendars}\label{sec:ext-ac-check}
+
+Tripathy et al.\ \cite{tripathy2026} schedule outages with a DC-OPF and then check AC feasibility. We run the same check on our calendars. A polar Newton-Raphson power flow takes each hour's DC dispatch for outage set $S$ as its active setpoints and solves, for every bus $n$,
+\begin{align}
+&\textstyle V_n\sum_{m}V_m\bigl(\mathcal G^S_{nm}\cos\theta_{nm}+\mathcal B^S_{nm}\sin\theta_{nm}\bigr)=\sum_{g\in G_n}G_{gh}+\mathrm{DCnet}_{nh}-D_{nh} && n\ne n_0 \tag{AC1}\\
+&\textstyle V_n\sum_{m}V_m\bigl(\mathcal G^S_{nm}\sin\theta_{nm}-\mathcal B^S_{nm}\cos\theta_{nm}\bigr)=Q^G_{nh}-\kappa_n D_{nh} && \forall n\ne n_0 \tag{AC2}\\
+&V_n=V^{\mathrm{set}}_n \ \text{if}\ \underline Q_n<Q^G_{nh}<\overline Q_n,\qquad Q^G_{nh}\in\{\underline Q_n,\overline Q_n\}\ \text{otherwise} && n\in\mathcal N^{PV}_h \tag{AC3}\\
+&|S_{\ell h}|=\max\bigl(|V_{o(\ell)}I^*_{o\ell}|,|V_{r(\ell)}I^*_{r\ell}|\bigr)\le F_\ell,\qquad 0.95\le V_n\le 1.05 && \text{(checked)} \tag{AC4}
+\end{align}
+where $\mathcal G^S+j\mathcal B^S$ is the bus admittance matrix of the in-service branches (pi model with source $R$, $X$, charging $B$ and off-nominal taps, plus the three 100~MVAR reactors), $n_0$ is source reference bus 113, which absorbs all losses, and $\kappa_n$ is the source MVAR/MW load ratio of bus $n$ (constant power factor). $\mathcal N^{PV}_h$ holds the buses of units with positive DC output and the three synchronous condensers. A bus that hits a reactive limit switches to PQ one at a time, and a PQ bus returns to PV when its voltage sits on the wrong side of its setpoint. HVDC enters as fixed lossless injections. Two sensitivities change one assumption each: ``all units on'' lets every available unit regulate voltage at its DC output, and ``loss-adjusted'' re-solves the DC dispatch (ordinary or preventive) with the AC branch losses added as nodal demand until bus 113 returns within 1~MW of its DC setpoint.
+
+\paragraph{Validation.} At the 27 buses without generators, the solved voltages published with the source case reproduce $-D_n$ and $-\kappa_nD_n$ within 0.009~MW and 0.072~MVAR. Driving our solver with the source case's implied injections returns its voltages within $6\times10^{-6}$~pu and $0.0006^\circ$. The source case itself has voltages in 1.010--1.050~pu, no branch above its continuous rating and 134.5~MW of losses.
+
+\begin{table}[ht]
+\centering\small
+\caption{AC power flow at the DC dispatch of representative hours (minimum, median and peak net load of each week with outages; source-local time). Primary configuration: bus-113 slack, units with positive DC output regulate. ``All on'': convergence when every available unit regulates. Losses in MW over converged cases. No case in any row meets all limits. Source: \texttt{results/extensions/ac\_check/summary.json} (\texttt{table}).}\label{tab:ext-ac-check}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Case set & Cases & Conv. & All on & $V<0.95$ & $V>1.05$ & $>F_\ell$ & Min $V$ (pu) & Losses (MW)\\
+\midrule
+Intact, all 156 rep.\ hours & 156 & 110 & 155 & 39 & 109 & 73 & 0.714 & 52--202\\
+Network calendar, ordinary & 27 & 14 & 27 & 3 & 14 & 14 & 0.900 & 59--187\\
+Secure calendar, preventive & 30 & 30 & 30 & 5 & 30 & 16 & 0.800 & 59--122\\
+Secure calendar, ordinary & 30 & 15 & 30 & 3 & 15 & 14 & 0.900 & 59--187\\
+Pocket hours, intact, ordinary & 20 & 0 & 20 & -- & -- & -- & -- & --\\
+Pocket hours, intact, preventive & 20 & 19 & 20 & 19 & 19 & 13 & 0.796 & 142--182\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Findings.} None of the 283 DC operating points passes the AC check, and the intact network fails as often as the calendars do. The failures come from the DC dispatch and the source data, not from maintenance. At light load the 106--110, 206--210 and 306--310 cables (246~MVAR of charging each, against a 175~MVA rating) push nearby buses above 1.05~pu and their own MVA flow past the rating, so C10 is the most loaded branch in three of the five converged rows. At peak net load the DC dispatch leaves few units online to regulate voltage, and 46 of 156 intact hours do not converge (29 of them peak hours). A bisection on a uniform load scale converges at 84\% to 99.98\% of the hour's load (median 93\%), so these hours sit just past the voltage-stability limit. Letting every available unit regulate makes 155 of 156 intact hours converge. Comparing each calendar case with the intact network at the same hour and dispatch rule isolates the effect of the outages. For the network-aware calendar, 13 of 27 pairs converge in both. The outages add an overload in 3 of them (A10, B10, C27 and C6) and add no bus below 0.95~pu. They change losses by $-38$ to $+41$~MW, and one hour goes from converging to diverging while another does the reverse. With every unit regulating, all 27 pairs converge, 8 gain an overload on AB1, C10, C27, C6 or CB-1, and losses change by $-29$ to $+38$~MW.
+
+The 20 pocket hours (summer peaks, 18 July to 26 August) fail outright under ordinary dispatch: no hour converges, and the solvable load scale is 0.85 to 0.997 (median 0.89). The DC dispatch imports the whole 207/208 pocket load over B12-1 and B13-2 and leaves the local CTs off, and the 138~kV pocket cannot import that much reactive power. With every unit on, all 20 hours converge, but bus 207 falls to 0.742~pu and B12-1 exceeds its rating in 14 of them. The preventive dispatch runs the bus-207 CTs at 40 to 58~MW and converges in 19 of 20 hours, but bus 207 or 307 still falls to 0.796~pu. The pocket that makes N-1 infeasible in the DC model is therefore also the binding AC constraint on the intact network. Losses run 52 to 202~MW (up to 4.8\% of demand) and bus 113 never needs more than its available capacity in the table's case sets. Loss-adjusted redispatch leaves the counts nearly unchanged (103 of 156 intact hours converge). In 10 intact and 3 secure-calendar cases a unit stays at a reactive limit on the wrong side of its setpoint by more than 0.01~pu, so their voltages carry extra uncertainty. A credible AC verdict on the calendars needs an AC-aware dispatch with commitment, reactor switching and transformer taps. The DC calendars, as dispatched, are not AC feasible at any hour we checked, intact network included.
