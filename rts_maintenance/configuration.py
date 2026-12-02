@@ -23,11 +23,11 @@ class ConfigurationModel(ScheduleModel):
 
     def __init__(self, instance="data/instances/s42_j10_k2_narrow", processed="data/processed",
                  screening="data/screening/core10", allow_shedding=False, n_minus_one=False, strict_contingencies=False,
-                 contingency_exceptions=None):
+                 contingency_exceptions=None, full_hour_pricing=False):
         started = time.perf_counter()
         super().__init__(instance, processed, screening, network=False, allow_shedding=allow_shedding,
                          n_minus_one=n_minus_one, strict_contingencies=strict_contingencies,
-                         contingency_exceptions=contingency_exceptions)
+                         contingency_exceptions=contingency_exceptions, full_hour_pricing=full_hour_pricing)
         self.model_label = "preventive_n_minus_1_configuration" if n_minus_one else "network_coupled_configuration"
         self.network = True
         self.configurations = []

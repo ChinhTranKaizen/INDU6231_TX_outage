@@ -5,6 +5,7 @@ included contingency. Constraint generation checks every monitored branch under
 every included contingency. B11, C11, B12-1 and B13-2 are explicit
 project-scope exceptions; CONTINGENCY_EXCEPTION_REASONS records why.
 """
+import csv
 from collections import OrderedDict
 from pathlib import Path
 import time
@@ -44,7 +45,8 @@ def exception_reasons(names):
 
 
 class SecurityDispatch(Dispatch):
-    def __init__(self, processed="data/processed", cache_size=128, contingency_exceptions=None):
+    def __init__(self, processed="data/processed", cache_size=128, contingency_exceptions=None,
+                 post_contingency_rating="continuous", raw="data/raw"):
         super().__init__(processed)
         self.cache_size = cache_size
         self.lp_solves = 0
@@ -55,7 +57,18 @@ class SecurityDispatch(Dispatch):
         if not exceptions <= set(self.ids):
             raise ValueError("Unknown contingency exception branch")
         self.contingency_exceptions = frozenset(exceptions)
-        self.ratings = np.array([float(b["rating_mw"]) for b in self.branches])
+        # Base-case flows always use the continuous rating (Dispatch.bounds).
+        # self.ratings is the post-contingency limit only: continuous, or the
+        # source long-term emergency (LTE) rating.
+        self.post_contingency_rating = post_contingency_rating
+        if post_contingency_rating == "continuous":
+            self.ratings = np.array([float(b["rating_mw"]) for b in self.branches])
+        elif post_contingency_rating == "lte":
+            with open(Path(raw) / "RTS_Data/SourceData/branch.csv") as handle:
+                lte = {r["UID"]: float(r["LTE Rating"]) for r in csv.DictReader(handle)}
+            self.ratings = np.array([lte[i] for i in self.ids])
+        else:
+            raise ValueError("post_contingency_rating must be 'continuous' or 'lte'")
         self.incidence = np.zeros((self.nl, self.nn))
         for k, b in enumerate(self.branches):
             self.incidence[k, int(b["from_index"])] = 1

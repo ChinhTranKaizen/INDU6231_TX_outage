@@ -1,0 +1,412 @@
+{
+  "cases": [
+    {
+      "configuration_pricing_seconds": 5.807995792012662,
+      "instance_id": "s42_j10_k2_narrow",
+      "jobs": 10,
+      "rules": {
+        "edd": {
+          "construction_seconds": 0.00024095899425446987,
+          "failed_job": null,
+          "full_hour_evaluation": {
+            "baseline_cost_usd": 432762743.416103,
+            "flow_audit": {
+              "max_ac_flow_limit_violation_mw": 0.0,
+              "max_ac_loading_ratio": 1.0,
+              "max_dc_flow_limit_violation_mw": 0.0,
+              "max_dc_loading_ratio": 1.0,
+              "max_equality_residual": 5.982984600668878e-10,
+              "max_outaged_branch_flow_mw": 0.0,
+              "most_loaded_ac_branch": "C6",
+              "most_loaded_ac_hour_index": 0
+            },
+            "incremental_cost_usd": 180650.3225168177,
+            "network_feasible": true,
+            "resolution": "all_8736_hours",
+            "security_audit": null,
+            "shed_mwh": 0.0,
+            "total_cost_usd": 432943393.7386198
+          },
+          "representative_evaluation": {
+            "baseline_cost_usd": 452382544.4739122,
+            "flow_audit": {
+              "max_ac_flow_limit_violation_mw": 0.0,
+              "max_ac_loading_ratio": 1.0,
+              "max_dc_flow_limit_violation_mw": 0.0,
+              "max_dc_loading_ratio": 1.0,
+              "max_equality_residual": 1.1388578968762886e-10,
+              "max_outaged_branch_flow_mw": 0.0,
+              "most_loaded_ac_branch": "C6",
+              "most_loaded_ac_hour_index": 105
+            },
+            "incremental_cost_usd": 216578.74234761906,
+            "network_feasible": true,
+            "resolution": "156_representative_hours",
+            "security_audit": null,
+            "shed_mwh": 0.0,
+            "total_cost_usd": 452599123.2162598
+          }
+        },
+        "network_greedy": {
+          "construction_seconds": 0.000501207890920341,
+          "failed_job": null,
+          "full_hour_evaluation": {
+            "baseline_cost_usd": 432762743.416103,
+            "flow_audit": {
+              "max_ac_flow_limit_violation_mw": 0.0,
+              "max_ac_loading_ratio": 1.0,
+              "max_dc_flow_limit_violation_mw": 0.0,
+              "max_dc_loading_ratio": 1.0,
+              "max_equality_residual": 5.982984600668878e-10,
+              "max_outaged_branch_flow_mw": 0.0,
+              "most_loaded_ac_branch": "C6",
+              "most_loaded_ac_hour_index": 0
+            },
+            "incremental_cost_usd": 125330.55272967699,
+            "network_feasible": true,
+            "resolution": "all_8736_hours",
+            "security_audit": null,
+            "shed_mwh": 0.0,
+            "total_cost_usd": 432888073.9688327
+          },
+          "representative_evaluation": {
+            "baseline_cost_usd": 452382544.4739122,
+            "flow_audit": {
+              "max_ac_flow_limit_violation_mw": 0.0,
+              "max_ac_loading_ratio": 1.0,
+              "max_dc_flow_limit_violation_mw": 0.0,
+              "max_dc_loading_ratio": 1.0,
+              "max_equality_residual": 1.1388578968762886e-10,
+              "max_outaged_branch_flow_mw": 0.0,
+              "most_loaded_ac_branch": "C6",
+              "most_loaded_ac_hour_index": 105
+            },
+            "incremental_cost_usd": -131268.0062227017,
+            "network_feasible": true,
+            "resolution": "156_representative_hours",
+            "security_audit": null,
+            "shed_mwh": 0.0,
+            "total_cost_usd": 452251276.46768945
+          }
+        },
+        "separable_greedy": {
+          "construction_seconds": 0.00041204201988875866,
+          "failed_job": null,
+          "full_hour_evaluation": {
+            "baseline_cost_usd": 432762743.416103,
+            "flow_audit": {
+              "max_ac_flow_limit_violation_mw": 0.0,
+              "max_ac_loading_ratio": 1.0,
+              "max_dc_flow_limit_violation_mw": 0.0,
+              "max_dc_loading_ratio": 1.0,
+              "max_equality_residual": 5.982984600668878e-10,
+              "max_outaged_branch_flow_mw": 0.0,
+              "most_loaded_ac_branch": "C6",
+              "most_loaded_ac_hour_index": 0
+            },
+            "incremental_cost_usd": 97946.07091949487,
+            "network_feasible": true,
+            "resolution": "all_8736_hours",
+            "security_audit": null,
+            "shed_mwh": 0.0,
+            "total_cost_usd": 432860689.48702246
+          },
+          "representative_evaluation": {
+            "baseline_cost_usd": 452382544.4739122,
+            "flow_audit": {
+              "max_ac_flow_limit_violation_mw": 0.0,
+              "max_ac_loading_ratio": 1.0,
+              "max_dc_flow_limit_violation_mw": 0.0,
+              "max_dc_loading_ratio": 1.0,
+              "max_equality_residual": 1.1388578968762886e-10,
+              "max_outaged_branch_flow_mw": 0.0,
+              "most_loaded_ac_branch": "C6",
+              "most_loaded_ac_hour_index": 105
+            },
+            "incremental_cost_usd": -139095.83270511834,
+            "network_feasible": true,
+            "resolution": "156_representative_hours",
+            "security_audit": null,
+            "shed_mwh": 0.0,
+            "total_cost_usd": 452243448.64120704
+          }
+        }
+      },
+      "weekly_configurations": 586
+    },
+    {
+      "configuration_pricing_seconds": 29.019902750034817,
+      "instance_id": "s42_j20_k2_narrow",
+      "jobs": 20,
+      "rules": {
+        "edd": {
+          "construction_seconds": 0.001579082920216024,
+          "failed_job": null,
+          "full_hour_evaluation": {
+            "baseline_cost_usd": 432762743.416103,
+            "flow_audit": {
+              "max_ac_flow_limit_violation_mw": 0.0,
+              "max_ac_loading_ratio": 1.0,
+              "max_dc_flow_limit_violation_mw": 0.0,
+              "max_dc_loading_ratio": 1.0,
+              "max_equality_residual": 5.982984600668878e-10,
+              "max_outaged_branch_flow_mw": 0.0,
+              "most_loaded_ac_branch": "C6",
+              "most_loaded_ac_hour_index": 0
+            },
+            "incremental_cost_usd": 128752.42280299503,
+            "network_feasible": true,
+            "resolution": "all_8736_hours",
+            "security_audit": null,
+            "shed_mwh": 0.0,
+            "total_cost_usd": 432891495.838906
+          },
+          "representative_evaluation": {
+            "baseline_cost_usd": 452382544.4739122,
+            "flow_audit": {
+              "max_ac_flow_limit_violation_mw": 0.0,
+              "max_ac_loading_ratio": 1.0,
+              "max_dc_flow_limit_violation_mw": 0.0,
+              "max_dc_loading_ratio": 1.0,
+              "max_equality_residual": 1.1388578968762886e-10,
+              "max_outaged_branch_flow_mw": 0.0,
+              "most_loaded_ac_branch": "C6",
+              "most_loaded_ac_hour_index": 105
+            },
+            "incremental_cost_usd": 174158.94968996415,
+            "network_feasible": true,
+            "resolution": "156_representative_hours",
+            "security_audit": null,
+            "shed_mwh": 0.0,
+            "total_cost_usd": 452556703.42360216
+          }
+        },
+        "network_greedy": {
+          "construction_seconds": 0.0026819159975275397,
+          "failed_job": null,
+          "full_hour_evaluation": {
+            "baseline_cost_usd": 432762743.416103,
+            "flow_audit": {
+              "max_ac_flow_limit_violation_mw": 0.0,
+              "max_ac_loading_ratio": 1.0,
+              "max_dc_flow_limit_violation_mw": 0.0,
+              "max_dc_loading_ratio": 1.0,
+              "max_equality_residual": 5.982984600668878e-10,
+              "max_outaged_branch_flow_mw": 0.0,
+              "most_loaded_ac_branch": "C6",
+              "most_loaded_ac_hour_index": 0
+            },
+            "incremental_cost_usd": 61346.02575861579,
+            "network_feasible": true,
+            "resolution": "all_8736_hours",
+            "security_audit": null,
+            "shed_mwh": 0.0,
+            "total_cost_usd": 432824089.44186157
+          },
+          "representative_evaluation": {
+            "baseline_cost_usd": 452382544.4739122,
+            "flow_audit": {
+              "max_ac_flow_limit_violation_mw": 0.0,
+              "max_ac_loading_ratio": 1.0,
+              "max_dc_flow_limit_violation_mw": 0.0,
+              "max_dc_loading_ratio": 1.0,
+              "max_equality_residual": 1.758593271006248e-10,
+              "max_outaged_branch_flow_mw": 0.0,
+              "most_loaded_ac_branch": "C6",
+              "most_loaded_ac_hour_index": 105
+            },
+            "incremental_cost_usd": -188478.39740981802,
+            "network_feasible": true,
+            "resolution": "156_representative_hours",
+            "security_audit": null,
+            "shed_mwh": 0.0,
+            "total_cost_usd": 452194066.0765024
+          }
+        },
+        "separable_greedy": {
+          "construction_seconds": 0.0019388750661164522,
+          "failed_job": null,
+          "full_hour_evaluation": {
+            "baseline_cost_usd": 432762743.416103,
+            "flow_audit": {
+              "max_ac_flow_limit_violation_mw": 0.0,
+              "max_ac_loading_ratio": 1.0,
+              "max_dc_flow_limit_violation_mw": 0.0,
+              "max_dc_loading_ratio": 1.0,
+              "max_equality_residual": 5.982984600668878e-10,
+              "max_outaged_branch_flow_mw": 0.0,
+              "most_loaded_ac_branch": "C6",
+              "most_loaded_ac_hour_index": 0
+            },
+            "incremental_cost_usd": 34205.03885152806,
+            "network_feasible": true,
+            "resolution": "all_8736_hours",
+            "security_audit": null,
+            "shed_mwh": 0.0,
+            "total_cost_usd": 432796948.4549545
+          },
+          "representative_evaluation": {
+            "baseline_cost_usd": 452382544.4739122,
+            "flow_audit": {
+              "max_ac_flow_limit_violation_mw": 0.0,
+              "max_ac_loading_ratio": 1.0,
+              "max_dc_flow_limit_violation_mw": 0.0,
+              "max_dc_loading_ratio": 1.0,
+              "max_equality_residual": 1.1388578968762886e-10,
+              "max_outaged_branch_flow_mw": 0.0,
+              "most_loaded_ac_branch": "C6",
+              "most_loaded_ac_hour_index": 105
+            },
+            "incremental_cost_usd": -196305.05775031826,
+            "network_feasible": true,
+            "resolution": "156_representative_hours",
+            "security_audit": null,
+            "shed_mwh": 0.0,
+            "total_cost_usd": 452186239.41616184
+          }
+        }
+      },
+      "weekly_configurations": 3126
+    },
+    {
+      "configuration_pricing_seconds": 69.77037449995987,
+      "instance_id": "s42_j30_k2_narrow",
+      "jobs": 30,
+      "rules": {
+        "edd": {
+          "construction_seconds": 0.004885709029622376,
+          "failed_job": null,
+          "full_hour_evaluation": {
+            "baseline_cost_usd": 432762743.416103,
+            "flow_audit": {
+              "max_ac_flow_limit_violation_mw": 0.0,
+              "max_ac_loading_ratio": 1.0,
+              "max_dc_flow_limit_violation_mw": 0.0,
+              "max_dc_loading_ratio": 1.0,
+              "max_equality_residual": 3.447880285807537e-10,
+              "max_outaged_branch_flow_mw": 0.0,
+              "most_loaded_ac_branch": "C6",
+              "most_loaded_ac_hour_index": 0
+            },
+            "incremental_cost_usd": 381560.42888898175,
+            "network_feasible": true,
+            "resolution": "all_8736_hours",
+            "security_audit": null,
+            "shed_mwh": 0.0,
+            "total_cost_usd": 433144303.844992
+          },
+          "representative_evaluation": {
+            "baseline_cost_usd": 452382544.4739122,
+            "flow_audit": {
+              "max_ac_flow_limit_violation_mw": 0.0,
+              "max_ac_loading_ratio": 1.0,
+              "max_dc_flow_limit_violation_mw": 0.0,
+              "max_dc_loading_ratio": 1.0,
+              "max_equality_residual": 1.1388578968762886e-10,
+              "max_outaged_branch_flow_mw": 0.0,
+              "most_loaded_ac_branch": "C6",
+              "most_loaded_ac_hour_index": 105
+            },
+            "incremental_cost_usd": 397309.9945395394,
+            "network_feasible": true,
+            "resolution": "156_representative_hours",
+            "security_audit": null,
+            "shed_mwh": 0.0,
+            "total_cost_usd": 452779854.46845174
+          }
+        },
+        "network_greedy": {
+          "construction_seconds": 0.0056030419655144215,
+          "failed_job": null,
+          "full_hour_evaluation": {
+            "baseline_cost_usd": 432762743.416103,
+            "flow_audit": {
+              "max_ac_flow_limit_violation_mw": 0.0,
+              "max_ac_loading_ratio": 1.0,
+              "max_dc_flow_limit_violation_mw": 0.0,
+              "max_dc_loading_ratio": 1.0,
+              "max_equality_residual": 2.3439383767254185e-10,
+              "max_outaged_branch_flow_mw": 0.0,
+              "most_loaded_ac_branch": "C6",
+              "most_loaded_ac_hour_index": 0
+            },
+            "incremental_cost_usd": 294334.02073463926,
+            "network_feasible": true,
+            "resolution": "all_8736_hours",
+            "security_audit": null,
+            "shed_mwh": 0.0,
+            "total_cost_usd": 433057077.4368376
+          },
+          "representative_evaluation": {
+            "baseline_cost_usd": 452382544.4739122,
+            "flow_audit": {
+              "max_ac_flow_limit_violation_mw": 0.0,
+              "max_ac_loading_ratio": 1.0,
+              "max_dc_flow_limit_violation_mw": 0.0,
+              "max_dc_loading_ratio": 1.0,
+              "max_equality_residual": 1.1388578968762886e-10,
+              "max_outaged_branch_flow_mw": 0.0,
+              "most_loaded_ac_branch": "C6",
+              "most_loaded_ac_hour_index": 105
+            },
+            "incremental_cost_usd": -171246.78413629878,
+            "network_feasible": true,
+            "resolution": "156_representative_hours",
+            "security_audit": null,
+            "shed_mwh": 0.0,
+            "total_cost_usd": 452211297.6897759
+          }
+        },
+        "separable_greedy": {
+          "construction_seconds": 0.0057334169978275895,
+          "failed_job": null,
+          "full_hour_evaluation": {
+            "baseline_cost_usd": 432762743.416103,
+            "flow_audit": {
+              "max_ac_flow_limit_violation_mw": 0.0,
+              "max_ac_loading_ratio": 1.0,
+              "max_dc_flow_limit_violation_mw": 0.0,
+              "max_dc_loading_ratio": 1.0,
+              "max_equality_residual": 2.3439383767254185e-10,
+              "max_outaged_branch_flow_mw": 0.0,
+              "most_loaded_ac_branch": "C6",
+              "most_loaded_ac_hour_index": 0
+            },
+            "incremental_cost_usd": 267343.22501275444,
+            "network_feasible": true,
+            "resolution": "all_8736_hours",
+            "security_audit": null,
+            "shed_mwh": 0.0,
+            "total_cost_usd": 433030086.6411157
+          },
+          "representative_evaluation": {
+            "baseline_cost_usd": 452382544.4739122,
+            "flow_audit": {
+              "max_ac_flow_limit_violation_mw": 0.0,
+              "max_ac_loading_ratio": 1.0,
+              "max_dc_flow_limit_violation_mw": 0.0,
+              "max_dc_loading_ratio": 1.0,
+              "max_equality_residual": 1.1388578968762886e-10,
+              "max_outaged_branch_flow_mw": 0.0,
+              "most_loaded_ac_branch": "C6",
+              "most_loaded_ac_hour_index": 105
+            },
+            "incremental_cost_usd": -175214.95470531014,
+            "network_feasible": true,
+            "resolution": "156_representative_hours",
+            "security_audit": null,
+            "shed_mwh": 0.0,
+            "total_cost_usd": 452207329.5192069
+          }
+        }
+      },
+      "weekly_configurations": 5809
+    }
+  ],
+  "note": "one-pass constructive rules, no backtracking; costs in USD above the intact network",
+  "rules": [
+    "edd",
+    "separable_greedy",
+    "network_greedy"
+  ]
+}

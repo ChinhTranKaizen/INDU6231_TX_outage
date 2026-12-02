@@ -95,6 +95,20 @@ def main():
     command.add_argument("--allow-shedding", action="store_true")
     command.add_argument("--full-hours", action="store_true")
     command.add_argument("--disp", action="store_true")
+    command = commands.add_parser("heuristics", help="EDD rule and greedy comparators on the nested 10/20/30-job cases")
+    command.add_argument("--jobs", nargs="+", type=int, choices=[10, 20, 30], default=[10, 20, 30])
+    command.add_argument("--processed", default="data/processed")
+    command.add_argument("--output", default="results/heuristics")
+    command.add_argument("--representative-only", action="store_true")
+    command = commands.add_parser("sensitivity", help="Seed, crew and window sensitivity on the 10-job instances")
+    command.add_argument("--seeds", nargs="+", type=int, default=[42, 43, 44])
+    command.add_argument("--processed", default="data/processed")
+    command.add_argument("--output", default="results/sensitivity")
+    command = commands.add_parser("full-hour", help="Configuration MILP priced on all 8,736 hours, with its separable counterpart")
+    command.add_argument("instances", nargs="+", help="Instance names under data/instances, already screened")
+    command.add_argument("--processed", default="data/processed")
+    command.add_argument("--output", default="results/sensitivity_full_hour")
+    command.add_argument("--workers", type=int, default=6)
     args = parser.parse_args()
     if args.command == "fetch":
         result = fetch(args.raw, args.lock)
@@ -134,6 +148,15 @@ def main():
     elif args.command == "benchmark-sizes":
         from .benchmarks import benchmark_sizes
         result = benchmark_sizes(args.jobs, args.processed, args.time_limit, not args.representative_only, args.disp)
+    elif args.command == "heuristics":
+        from .heuristics import run_heuristics
+        result = run_heuristics(args.jobs, args.processed, args.output, not args.representative_only)
+    elif args.command == "sensitivity":
+        from .sensitivity import run_sensitivity
+        result = run_sensitivity(args.seeds, processed=args.processed, output=args.output)
+    elif args.command == "full-hour":
+        from .sensitivity import run_full_hour
+        result = run_full_hour(args.instances, args.processed, args.output, workers=args.workers)
     else:
         from .power import screen, smoke
         if args.command == "smoke":

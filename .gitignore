@@ -22,3 +22,6 @@ results/ci_*/
 # Sweep caches; the sweep command rebuilds them from seeds
 results/**/workloads.jsonl
 results/**/single_outage_infeasible_hours.json
+
+# Course materials kept locally (samples, progress report)
+/*.pdf

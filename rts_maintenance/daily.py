@@ -46,8 +46,9 @@ def infeasible(dispatch, hour, outages):
     return False
 
 
-def _init_dispatch(processed, exceptions, cache_size):
-    _STATE["d"] = SecurityDispatch(processed, cache_size=cache_size, contingency_exceptions=exceptions)
+def _init_dispatch(processed, exceptions, cache_size, rating="continuous"):
+    _STATE["d"] = SecurityDispatch(processed, cache_size=cache_size, contingency_exceptions=exceptions,
+                                   post_contingency_rating=rating)
 
 
 def _single_task(branch, horizon_hours):
@@ -56,20 +57,22 @@ def _single_task(branch, horizon_hours):
     return branch, [h for h in range(horizon_hours) if infeasible(d, h, outages)]
 
 
-def single_outage_table(processed, exceptions, horizon_days, workers, cache):
+def single_outage_table(processed, exceptions, horizon_days, workers, cache, rating="continuous"):
     """Infeasible hours of the intact network ("") and of every one-branch planned outage."""
     cache = Path(cache)
     manifest = digest(Path(processed) / "manifest.json")
     if cache.exists():
         stored = json.loads(cache.read_text())
         if (stored["contingency_exceptions"] == sorted(exceptions) and stored["horizon_days"] == horizon_days
-                and stored["processed_manifest_sha256"] == manifest):
+                and stored["processed_manifest_sha256"] == manifest
+                and stored.get("post_contingency_rating", "continuous") == rating):
             return stored
     started = time.perf_counter()
     ids = [""] + [b["branch_id"] for b in SecurityDispatch(processed, contingency_exceptions=exceptions).branches]
-    with ProcessPoolExecutor(workers, initializer=_init_dispatch, initargs=(processed, exceptions, 4)) as pool:
+    with ProcessPoolExecutor(workers, initializer=_init_dispatch, initargs=(processed, exceptions, 4, rating)) as pool:
         bad = dict(pool.map(_single_task, ids, [horizon_days * 24] * len(ids)))
     table = {"contingency_exceptions": sorted(exceptions), "horizon_days": horizon_days,
+             "post_contingency_rating": rating,
              "processed_manifest_sha256": manifest, "lp_checks": len(ids) * horizon_days * 24,
              "elapsed_seconds": time.perf_counter() - started,
              "infeasible_hours": {k: bad[k] for k in ids}}
@@ -92,6 +95,8 @@ def capacity_cuts(dispatch, horizon_days, max_buses=9, max_cut=4):
         if size < max_buses:
             frontier = {c | {m} for c in frontier for n in c for m in neighbors[n] if m not in c}
     rating = {b["branch_id"]: float(b["rating_mw"]) for b in dispatch.branches}
+    post = dict(rating)  # post-contingency limits; continuous unless the dispatch says otherwise
+    post.update(zip(getattr(dispatch, "ids", ()), (float(r) for r in getattr(dispatch, "ratings", ()))))
     gen_bus = np.array([int(g["bus_index"]) for g in dispatch.generators])
     excepted = dispatch.contingency_exceptions
     found = {}
@@ -107,7 +112,7 @@ def capacity_cuts(dispatch, horizon_days, max_buses=9, max_cut=4):
         for r in range(len(boundary) + 1):
             for planned in itertools.combinations(boundary, r):
                 remaining = [t for t in boundary if t not in planned]
-                bound = min([sum(rating[t] for t in remaining)] + [sum(rating[t] for t in remaining if t != k)
+                bound = min([sum(rating[t] for t in remaining)] + [sum(post[t] for t in remaining if t != k)
                              for k in remaining if k not in excepted]) + hvdc
                 bad = np.flatnonzero(need - bound > 1e-6)
                 if len(bad):
@@ -306,8 +311,8 @@ class DailyClassifier:
             added |= new
 
 
-def _init_classifier(processed, exceptions, table, horizon_days, crews, time_limit, cuts):
-    d = SecurityDispatch(processed, cache_size=1024, contingency_exceptions=exceptions)
+def _init_classifier(processed, exceptions, table, horizon_days, crews, time_limit, cuts, rating="continuous"):
+    d = SecurityDispatch(processed, cache_size=1024, contingency_exceptions=exceptions, post_contingency_rating=rating)
     _STATE["d"] = d
     _STATE["c"] = DailyClassifier(d, table, horizon_days, crews, time_limit, cuts)
 
@@ -332,9 +337,10 @@ def classify_sweep(settings, processed, output, cells, seeds, workers=None, time
     workers = workers or max(1, (os.cpu_count() or 2) - 1)
     exceptions = sorted(settings["contingency_exceptions"])
     horizon, window = settings["horizon_days"], settings["seasonal_window_days"]
-    table = single_outage_table(processed, exceptions, horizon, workers, path / "single_outage_infeasible_hours.json")
-    cuts = capacity_cuts(SecurityDispatch(processed, contingency_exceptions=exceptions), horizon)
-    DailyClassifier(SecurityDispatch(processed, contingency_exceptions=exceptions), table, horizon,
+    rating = settings.get("post_contingency_rating", "continuous")
+    table = single_outage_table(processed, exceptions, horizon, workers, path / "single_outage_infeasible_hours.json", rating)
+    cuts = capacity_cuts(SecurityDispatch(processed, contingency_exceptions=exceptions, post_contingency_rating=rating), horizon)
+    DailyClassifier(SecurityDispatch(processed, contingency_exceptions=exceptions, post_contingency_rating=rating), table, horizon,
                     settings["crews_per_area"], time_limit, cuts)  # validates cuts against the LP table
     (path / "capacity_cuts.json").write_text(json.dumps(
         [{"planned_outages": sorted(k), "infeasible_hours": len(v), "first_day": min(v) // 24 + 1,
@@ -367,7 +373,7 @@ def classify_sweep(settings, processed, output, cells, seeds, workers=None, time
     if tasks:
         with ProcessPoolExecutor(workers, initializer=_init_classifier,
                                  initargs=(processed, exceptions, table, horizon,
-                                           settings["crews_per_area"], time_limit, cuts)) as pool, log.open("a") as handle:
+                                           settings["crews_per_area"], time_limit, cuts, rating)) as pool, log.open("a") as handle:
             futures = [pool.submit(_workload_task, mean, x, seed, sorted(ns), horizon, window)
                        for (mean, x, seed), ns in tasks]
             for future in as_completed(futures):

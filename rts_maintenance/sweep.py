@@ -31,6 +31,8 @@ def capacity_cut_certificate(dispatch, bus_ids=("207", "208"), horizon_days=364)
     if not set(bus_ids) <= set(lookup):
         raise ValueError("Capacity-cut buses not found")
     nodes = {lookup[b] for b in bus_ids}
+    post = {b["branch_id"]: float(b["rating_mw"]) for b in dispatch.branches}
+    post.update(zip(getattr(dispatch, "ids", ()), (float(r) for r in getattr(dispatch, "ratings", ()))))
     if not 1 <= horizon_days * 24 <= len(dispatch.demand):
         raise ValueError("Cut horizon exceeds the hourly profiles")
     boundary = [b for b in dispatch.branches if
@@ -45,7 +47,8 @@ def capacity_cut_certificate(dispatch, bus_ids=("207", "208"), horizon_days=364)
         available = [b for b, bit in zip(boundary, bits) if not bit]
         scenarios = [None] + [b["branch_id"] for b in available
                               if b["branch_id"] not in dispatch.contingency_exceptions]
-        capacities = [(sum(float(b["rating_mw"]) for b in available
+        # Intact case: continuous ratings. After a further failure: the post-contingency rating.
+        capacities = [(sum((float(b["rating_mw"]) if failed is None else post[b["branch_id"]]) for b in available
                            if b["branch_id"] != failed) + hvdc, failed) for failed in scenarios]
         limit, failed = min(capacities, key=lambda x: x[0])
         patterns.append({"maintained_boundary_branches": maintained,
@@ -94,7 +97,8 @@ def run_sweep(config="configs/feasibility_study.json", processed="data/processed
         raise ValueError("Unsupported branch sampling rule")
     if settings["truncate_or_resample_durations"] or settings["synthetic_pair_conflicts"]:
         raise ValueError("This sweep requires unconditioned durations and no synthetic conflicts")
-    d = SecurityDispatch(processed, contingency_exceptions=settings["contingency_exceptions"])
+    d = SecurityDispatch(processed, contingency_exceptions=settings["contingency_exceptions"],
+                         post_contingency_rating=settings.get("post_contingency_rating", "continuous"))
     certificate = capacity_cut_certificate(d, horizon_days=settings["horizon_days"])
     certified = certificate["proves_all_maintenance_calendars_infeasible"]
     if certified:

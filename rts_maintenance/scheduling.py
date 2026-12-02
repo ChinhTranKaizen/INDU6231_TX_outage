@@ -63,7 +63,8 @@ def angle_bounds(branches, job_branches, nn):
 class ScheduleModel:
     def __init__(self, instance="data/instances/s42_j10_k2_narrow", processed="data/processed",
                  screening="data/screening/core10", network=True, allow_shedding=False,
-                 n_minus_one=False, strict_contingencies=False, contingency_exceptions=None):
+                 n_minus_one=False, strict_contingencies=False, contingency_exceptions=None,
+                 full_hour_pricing=False):
         if n_minus_one and (network or allow_shedding):
             raise ValueError("N-1 requires the configuration formulation and zero shedding")
         validate_instance(instance, processed)
@@ -76,6 +77,12 @@ class ScheduleModel:
                       else SecurityDispatch(processed, contingency_exceptions=exceptions))
         else:
             self.d = Dispatch(processed)
+        self.full_hour_pricing = full_hour_pricing
+        if full_hour_pricing:
+            # Every hour of the year stands for itself: the objective is then the
+            # exact full-year increment instead of a three-hour-per-week estimate.
+            self.d.reps = [{"hour_index": h, "week": h // 168 + 1, "weight_hours": 1}
+                           for h in range(len(self.d.demand))]
         self.jobs = read_csv(self.instance / "jobs.csv")
         for job in self.jobs:
             for key in ("duration_weeks", "crew_area", "crew_demand", "release_week", "deadline_week"):
