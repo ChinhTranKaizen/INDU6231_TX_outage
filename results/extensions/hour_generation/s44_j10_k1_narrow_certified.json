@@ -1,0 +1,235 @@
+{
+  "active_hours": 2352,
+  "calendar": {
+    "J001": 8,
+    "J002": 11,
+    "J003": 8,
+    "J004": 10,
+    "J005": 11,
+    "J006": 12,
+    "J007": 15,
+    "J008": 18,
+    "J009": 13,
+    "J010": 13
+  },
+  "configurations": 306,
+  "cost_usd": 126715.50607897059,
+  "full_hour_pairs": 51408,
+  "history": [
+    {
+      "calendar_feasible": true,
+      "incumbent_usd": 139806.6923571725,
+      "iteration": 1,
+      "lower_bound_usd": -12566.547308462326,
+      "lps": 4198,
+      "priced_usd": -12566.547308462326
+    },
+    {
+      "calendar_feasible": true,
+      "incumbent_usd": 135915.9282494289,
+      "iteration": 2,
+      "lower_bound_usd": 37202.35807641095,
+      "lps": 4986,
+      "priced_usd": 37202.35807641095
+    },
+    {
+      "calendar_feasible": true,
+      "incumbent_usd": 132295.36109731448,
+      "iteration": 3,
+      "lower_bound_usd": 50308.34186465188,
+      "lps": 5669,
+      "priced_usd": 50308.34186465188
+    },
+    {
+      "calendar_feasible": true,
+      "incumbent_usd": 132295.36109731448,
+      "iteration": 4,
+      "lower_bound_usd": 75872.09824288175,
+      "lps": 6444,
+      "priced_usd": 75872.09824288175
+    },
+    {
+      "calendar_feasible": true,
+      "incumbent_usd": 130179.52243039667,
+      "iteration": 5,
+      "lower_bound_usd": 87171.02470289986,
+      "lps": 7021,
+      "priced_usd": 87171.02470289986
+    },
+    {
+      "calendar_feasible": true,
+      "incumbent_usd": 130179.52243039667,
+      "iteration": 6,
+      "lower_bound_usd": 88503.36216981559,
+      "lps": 7385,
+      "priced_usd": 88503.36216981559
+    },
+    {
+      "calendar_feasible": true,
+      "incumbent_usd": 130179.52243039667,
+      "iteration": 7,
+      "lower_bound_usd": 91673.55717651302,
+      "lps": 8194,
+      "priced_usd": 91673.55717651302
+    },
+    {
+      "calendar_feasible": true,
+      "incumbent_usd": 130179.52243039667,
+      "iteration": 8,
+      "lower_bound_usd": 94304.17048894915,
+      "lps": 8505,
+      "priced_usd": 94304.17048894917
+    },
+    {
+      "calendar_feasible": true,
+      "incumbent_usd": 130179.52243039667,
+      "iteration": 9,
+      "lower_bound_usd": 95197.10349351981,
+      "lps": 8867,
+      "priced_usd": 95197.10349351981
+    },
+    {
+      "calendar_feasible": true,
+      "incumbent_usd": 130179.52243039667,
+      "iteration": 10,
+      "lower_bound_usd": 100515.76250924716,
+      "lps": 9218,
+      "priced_usd": 100515.76250924716
+    },
+    {
+      "calendar_feasible": true,
+      "incumbent_usd": 130179.52243039667,
+      "iteration": 11,
+      "lower_bound_usd": 101122.34955336234,
+      "lps": 9906,
+      "priced_usd": 101122.34955336234
+    },
+    {
+      "calendar_feasible": true,
+      "incumbent_usd": 130179.52243039667,
+      "iteration": 12,
+      "lower_bound_usd": 102758.38002900944,
+      "lps": 10193,
+      "priced_usd": 102758.38002900944
+    },
+    {
+      "calendar_feasible": true,
+      "incumbent_usd": 130179.52243039667,
+      "iteration": 13,
+      "lower_bound_usd": 107877.08258946655,
+      "lps": 10607,
+      "priced_usd": 107877.08258946655
+    },
+    {
+      "calendar_feasible": true,
+      "incumbent_usd": 130179.52243039667,
+      "iteration": 14,
+      "lower_bound_usd": 107955.69383132951,
+      "lps": 10860,
+      "priced_usd": 107955.69383132951
+    },
+    {
+      "calendar_feasible": true,
+      "incumbent_usd": 128824.41149006577,
+      "iteration": 15,
+      "lower_bound_usd": 109026.78639352927,
+      "lps": 11144,
+      "priced_usd": 109026.78639352927
+    },
+    {
+      "calendar_feasible": true,
+      "incumbent_usd": 128824.41149006577,
+      "iteration": 16,
+      "lower_bound_usd": 111443.27852843216,
+      "lps": 11371,
+      "priced_usd": 111443.27852843216
+    },
+    {
+      "calendar_feasible": true,
+      "incumbent_usd": 128824.41149006577,
+      "iteration": 17,
+      "lower_bound_usd": 111655.86753223214,
+      "lps": 11585,
+      "priced_usd": 111655.86753223214
+    },
+    {
+      "calendar_feasible": true,
+      "incumbent_usd": 128824.41149006577,
+      "iteration": 18,
+      "lower_bound_usd": 112481.32907736662,
+      "lps": 11957,
+      "priced_usd": 112481.32907736662
+    },
+    {
+      "calendar_feasible": true,
+      "incumbent_usd": 128824.41149006577,
+      "iteration": 19,
+      "lower_bound_usd": 119264.62429799134,
+      "lps": 12184,
+      "priced_usd": 119264.62429799134
+    },
+    {
+      "calendar_feasible": true,
+      "incumbent_usd": 128824.41149006577,
+      "iteration": 20,
+      "lower_bound_usd": 119359.7957459297,
+      "lps": 12480,
+      "priced_usd": 119359.7957459297
+    },
+    {
+      "calendar_feasible": true,
+      "incumbent_usd": 128824.41149006577,
+      "iteration": 21,
+      "lower_bound_usd": 123081.53484912454,
+      "lps": 12705,
+      "priced_usd": 123081.53484912454
+    },
+    {
+      "calendar_feasible": true,
+      "incumbent_usd": 128824.41149006577,
+      "iteration": 22,
+      "lower_bound_usd": 123817.47178937936,
+      "lps": 12919,
+      "priced_usd": 123817.47178937934
+    },
+    {
+      "calendar_feasible": true,
+      "incumbent_usd": 126715.50607897059,
+      "iteration": 23,
+      "lower_bound_usd": 124988.71182600936,
+      "lps": 12990,
+      "priced_usd": 124988.71182600936
+    },
+    {
+      "calendar_feasible": true,
+      "incumbent_usd": 126715.50607897059,
+      "iteration": 24,
+      "lower_bound_usd": 125438.74402610338,
+      "lps": 13147,
+      "priced_usd": 125438.74402610338
+    },
+    {
+      "calendar_feasible": true,
+      "incumbent_usd": 126715.50607897059,
+      "iteration": 25,
+      "lower_bound_usd": 126715.50607897277,
+      "lps": 13147,
+      "priced_usd": 126715.50607897277
+    }
+  ],
+  "instance": "s44_j10_k1_narrow",
+  "iterations": 25,
+  "lower_bound_usd": 126715.50607897277,
+  "lps_after_sample": 3228,
+  "lps_after_screen": 2352,
+  "lps_outage": 10795,
+  "lps_total": 13147,
+  "mode": "certified",
+  "nonempty_pairs": 49056,
+  "replay_shed_mwh": 0.0,
+  "replay_year_usd": 126715.50607896045,
+  "sample_hours_per_week": 3,
+  "seconds": 35.09859445807524,
+  "uncongested_hours": 1555,
+  "zero_certificates": 25738
+}

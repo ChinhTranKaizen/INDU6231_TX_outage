@@ -1,0 +1,51 @@
+\subsection{Hour generation: exact full-year pricing on demand}\label{sec:ext-hour-generation}
+
+Full-hour pricing makes the configuration MILP exact on the year, but it solves one dispatch LP for every hour $h$ of week $t$ and every set $S\in\mathcal F_t$. We reach the same optimum, with a certificate, by solving LPs only where the MILP needs them. Write $c_h(S)$ for the optimal cost of the fixed-topology DC dispatch (N1)--(N6) in hour $h$ with the branches of $S$ out, and $\Delta_h(S)=c_h(S)-c_h(\varnothing)$, so that $Q_t(S)-Q_t(\varnothing)=\sum_{h\in t}\Delta_h(S)$. We solve the intact LP once per active-week hour and keep, for every pair $(h,S)$, either the exact $\Delta_h(S)$ or a valid lower bound $\underline\Delta_h(S)$ from three sources.
+
+\paragraph{Copper plate and zero certificates.} The merit-order cost $\underline c_h$ of the hour without a network bounds $c_h(S)$ from below for every $S$. If the intact network is uncongested, $c_h(\varnothing)-\underline c_h\le\varepsilon$ with $\varepsilon=\$10^{-3}$/h, and if the intact injections, run through a DC power flow on the topology without $S$, respect every rating, that dispatch is feasible for $S$:
+\begin{equation}
+-\varepsilon\le\Delta_h(S)\le 0 . \tag{H1}
+\end{equation}
+We record $\Delta_h(S)=0$ without an LP. In other uncongested hours $\underline\Delta_h(S)=-\varepsilon$, and in congested hours $\underline\Delta_h(S)=\underline c_h-c_h(\varnothing)$.
+
+\paragraph{Dual bounds across hours.} For a topology $S$ the constraint matrix $A_S$ of (N1)--(N6) does not depend on the hour; only demand $D_h$ and availability $\overline G_h$ do. For any multipliers $u$ of the equality rows, with reduced costs $r=c-A_S^\top u$, weak Lagrangian duality gives
+\begin{equation}
+c_h(S)\ \ge\ D_h^\top u_{\text{KCL}}+\textstyle\sum_g\min(0,\,r_g\overline G_{gh})+\kappa_S(u)\qquad\forall h, \tag{H2}
+\end{equation}
+where $\kappa_S(u)$ collects the hour-independent box terms of flows, HVDC transfers and angles, the angles boxed by (N7). Every LP we solve for $S$ adds its optimal $u$ to a pool, and each unsolved hour of any week takes the best bound in the pool. We seed the pool with three congested hours per week (lowest, median and highest load).
+
+\paragraph{Lazy exact pricing.} With $E_{tS}$ the hours already known exactly, each set gets the lower price
+\begin{equation}
+\underline Q_t(S)=\textstyle\sum_{h\in E_{tS}}\Delta_h(S)+\sum_{h\notin E_{tS}}\underline\Delta_h(S)\ \le\ Q_t(S)-Q_t(\varnothing). \tag{H3}
+\end{equation}
+The configuration MILP (S1)--(S4), (C1)--(C2) with prices $\underline Q$ returns a calendar and a bound $z_{\text{LB}}$ on the full-hour optimum $z^\star$. We then solve LPs for the chosen sets: all their unknown hours (variant ``full'') or the 8 unknown hours farthest in net load from the hours already solved for that set (variant ``batched''), which tightens (H2) before we pay for a replay. Once the chosen calendar has every hour exact, its price equals its full-year cost $z_{\text{UB}}\ge z^\star$. We stop when $z_{\text{UB}}-z_{\text{LB}}\le\$1$. Each iteration that does not stop adds at least one exact pair, so the loop ends after finitely many steps.
+
+\paragraph{What the method guarantees.} The returned calendar's cost is exact on all 8,736 hours, and $z_{\text{LB}}$ is a valid bound on the full-hour optimum: (H2) holds for any multipliers, so inexact LP duals weaken the bound without invalidating it, and (H1) is exact up to $\varepsilon$ per hour. At termination the calendar is optimal for the full-hour model within \$1. For comparison we also ran the sampling heuristic without bounds: each week prices sets on a sample $H_t$ of hours, weighted by the number of week hours nearest in net load (iteration 1 is the three-hour model), and we add to $H_t$ the three hours where the replayed set deviates most from its sampled value. It gives an exact incumbent and no bound.
+
+\begin{table}[ht]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\caption{Hour generation on the 10-job instances, seed and crews per area as listed, narrow windows unless marked. All costs are USD above the intact network over all 8,736 hours. ``Full-hour'': LPs of exhaustive full-hour pricing (pairs for the wide case, which was never run). ``Zero'': share of outage pairs certified by (H1) without an LP. LP counts include one intact LP per active-week hour; ``it.'': MILP iterations. ``Optimum'': certified cost of both lazy variants, equal to the exhaustive full-hour optimum within \$$10^{-7}$ on all six narrow instances. Source: \texttt{results/extensions/hour\_generation/summary.json}.}\label{tab:ext-hour-generation}
+\begin{tabular}{rcrrrrrrrrr}
+\toprule
+& & & Full-hour & Zero & \multicolumn{2}{c}{Lazy LPs (it.)} & Certified & \multicolumn{2}{c}{Sampling heuristic} & 3-hour\\
+\cmidrule(lr){6-7}\cmidrule(lr){9-10}
+Seed & Crews & Sets & LPs & (\%) & full & batched & optimum & cost & LPs & calendar\\
+\midrule
+42 & 1 & 230 & 38,640 & 52.3 & 12,610 (32) & 7,848 (112) & 62,739 & 68,839 & 8,670 & 86,527\\
+42 & 2 & 586 & 98,448 & 49.6 & 24,558 (81) & 12,386 (210) & 57,071 & 60,756 & 11,092 & 89,712\\
+43 & 1 & 191 & 32,088 & 55.1 & 10,383 (37) & 7,378 (160) & 109,912 & 120,012 & 4,967 & 188,602\\
+43 & 2 & 570 & 95,760 & 46.4 & 27,662 (115) & 13,051 (326) & 105,545 & 106,822 & 18,681 & 201,412\\
+44 & 1 & 306 & 51,408 & 52.5 & 13,147 (25) & 8,664 (118) & 126,716 & 127,255 & 8,282 & 131,628\\
+44 & 2 & 1,097 & 184,296 & 45.2 & 20,755 (56) & 11,435 (133) & 76,577 & 79,576 & 18,249 & 118,421\\
+\midrule
+42 wide & 2 & 8,936 & 1,501,248 & 43.0 & -- & 43,052 (285) & $-$33,302 & -- & -- & 76,376\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Both lazy variants certify the exhaustive full-hour optimum on all six narrow instances, to within \$$10^{-7}$ of \texttt{results/sensitivity\_full\_hour}, and an independent replay of the returned calendar on all 8,736 hours with fresh LPs reproduces each cost. The full-replay variant needs 10.4k to 27.7k LPs, 11 to 33\% of exhaustive pricing. The batched variant needs 7.4k to 13.1k LPs, 6 to 23\%, and the saving grows with the instance: 4.3 times fewer LPs on the smallest instance and 16.1 times fewer on the largest (seed 44, two crews). Three mechanisms carry the saving. The intact network is uncongested in 61 to 76\% of active hours, and (H1) settles 45 to 55\% of all outage pairs with one power flow each. The Lagrangian (H2) built from a dual at one hour reproduces that hour's LP optimum within \$$3.4\times10^{-8}$/h and bounds every other hour of the same topology, so a few LPs per set price most of its week. The MILP then asks for exact values only on the sets it wants to use. Wall time on the shared machine was 23 to 92~s per narrow instance, against 84 to 459~s for exhaustive pricing in an earlier run under different load.
+
+The sampling heuristic, the starting idea of this extension, uses a similar number of LPs (5.0k to 18.7k) and stops \$540 to \$10,100 above the optimum, with no bound to reveal the gap. Its first iteration is the three-hour model and reproduces that calendar's full-year cost exactly. Adding the worst hours of the replayed sets corrects the sets the MILP chose and leaves the others mispriced. In all six instances the loop stopped after 4 to 13 iterations because the calendar repeated, while the weekly realized-minus-priced errors of the final calendar still summed to \$25k to \$175k. Valid bounds direct LPs to the sets that could still beat the incumbent, which sampling cannot do.
+
+On the wide instance s42\_j10\_k2\_wide, where exhaustive pricing would need 1.5M LPs, the batched variant certifies the full-hour optimum with 43,052 LPs (2.9\%) in 608~s. The optimal calendar costs $-$\$33,302 over the year: it schedules outages that lower dispatch cost below the intact network, a transmission-switching effect that the three-hour model misses. The replay confirms the cost with zero shedding. The three-hour MILP calendar costs \$76,376 on the full year, so exact pricing saves \$109,678 on this instance, more than on any narrow one. The method still enumerates every crew- and conflict-feasible set per week; at 20 or 30 jobs that enumeration, not the LPs, becomes the limit, and column generation over sets would be the next step.
