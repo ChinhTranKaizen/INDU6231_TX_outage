@@ -1,0 +1,100 @@
+{
+  "active_hours": 2184,
+  "batch": 8,
+  "calendar": {
+    "J001": 8,
+    "J002": 6,
+    "J003": 10,
+    "J004": 8,
+    "J005": 6,
+    "J006": 9,
+    "J007": 11,
+    "J008": 11,
+    "J009": 11,
+    "J010": 16
+  },
+  "configurations": 230,
+  "cost_usd": 68839.41123084858,
+  "full_hour_pairs": 38640,
+  "history": [
+    {
+      "abs_error_usd": 188746.0404952765,
+      "iteration": 1,
+      "lps": 3531,
+      "priced_usd": -75969.03463060096,
+      "realized_usd": 86526.6120949476,
+      "sample_hours": 72
+    },
+    {
+      "abs_error_usd": 137936.5876406271,
+      "iteration": 2,
+      "lps": 5024,
+      "priced_usd": 46242.92551955753,
+      "realized_usd": 116672.89843638467,
+      "sample_hours": 105
+    },
+    {
+      "abs_error_usd": 111237.5277290815,
+      "iteration": 3,
+      "lps": 5857,
+      "priced_usd": 106988.01824005165,
+      "realized_usd": 78386.79415467105,
+      "sample_hours": 132
+    },
+    {
+      "abs_error_usd": 152474.3867653044,
+      "iteration": 4,
+      "lps": 6577,
+      "priced_usd": 32595.525187249612,
+      "realized_usd": 73332.23001101421,
+      "sample_hours": 162
+    },
+    {
+      "abs_error_usd": 140830.54117325955,
+      "iteration": 5,
+      "lps": 7199,
+      "priced_usd": 1867.4651257784737,
+      "realized_usd": 68839.41123084858,
+      "sample_hours": 192
+    },
+    {
+      "abs_error_usd": 158439.13430889594,
+      "iteration": 6,
+      "lps": 7570,
+      "priced_usd": -26139.248005901496,
+      "realized_usd": 76408.88448206188,
+      "sample_hours": 225
+    },
+    {
+      "abs_error_usd": 81359.84081685064,
+      "iteration": 7,
+      "lps": 8278,
+      "priced_usd": 30456.441134941808,
+      "realized_usd": 72312.37021157224,
+      "sample_hours": 255
+    },
+    {
+      "abs_error_usd": 78304.6422994882,
+      "iteration": 8,
+      "lps": 8670,
+      "priced_usd": 64312.94091729719,
+      "realized_usd": 72312.37021157224,
+      "sample_hours": 285
+    }
+  ],
+  "instance": "s42_j10_k1_narrow",
+  "iterations": 8,
+  "lower_bound_usd": null,
+  "lps_after_sample": 2184,
+  "lps_after_screen": 2184,
+  "lps_outage": 6486,
+  "lps_total": 8670,
+  "mode": "sampled",
+  "nonempty_pairs": 36456,
+  "replay_shed_mwh": 0.0,
+  "replay_year_usd": 68839.411230854,
+  "sample_hours_per_week": 3,
+  "seconds": 18.279608333017677,
+  "uncongested_hours": 1328,
+  "zero_certificates": 19065
+}

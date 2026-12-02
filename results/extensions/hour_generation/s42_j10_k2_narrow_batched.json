@@ -1,0 +1,1716 @@
+{
+  "active_hours": 2184,
+  "batch": 8,
+  "calendar": {
+    "J001": 5,
+    "J002": 6,
+    "J003": 9,
+    "J004": 9,
+    "J005": 6,
+    "J006": 11,
+    "J007": 10,
+    "J008": 14,
+    "J009": 11,
+    "J010": 16
+  },
+  "configurations": 586,
+  "cost_usd": 57070.79111177141,
+  "full_hour_pairs": 98448,
+  "history": [
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 1,
+      "lower_bound_usd": -148747.02091230906,
+      "lps": 4007,
+      "priced_usd": -148747.02091230906
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 2,
+      "lower_bound_usd": -123585.95197499846,
+      "lps": 4111,
+      "priced_usd": -123585.95197499846
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 3,
+      "lower_bound_usd": -99100.09294380699,
+      "lps": 4199,
+      "priced_usd": -99100.09294380699
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 4,
+      "lower_bound_usd": -91562.07174620927,
+      "lps": 4295,
+      "priced_usd": -91562.07174620927
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 5,
+      "lower_bound_usd": -88167.17405647623,
+      "lps": 4375,
+      "priced_usd": -88167.17405647623
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 6,
+      "lower_bound_usd": -81036.35866170561,
+      "lps": 4455,
+      "priced_usd": -81036.35866170561
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 7,
+      "lower_bound_usd": -74773.51506288652,
+      "lps": 4543,
+      "priced_usd": -74773.51506288652
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 8,
+      "lower_bound_usd": -59600.39222956431,
+      "lps": 4631,
+      "priced_usd": -59600.39222956431
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 9,
+      "lower_bound_usd": -54445.24663926639,
+      "lps": 4711,
+      "priced_usd": -54445.24663926639
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 10,
+      "lower_bound_usd": -50774.40692873677,
+      "lps": 4799,
+      "priced_usd": -50774.40692873677
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 11,
+      "lower_bound_usd": -44629.381732606256,
+      "lps": 4869,
+      "priced_usd": -44629.381732606256
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 12,
+      "lower_bound_usd": -42262.475803891146,
+      "lps": 4957,
+      "priced_usd": -42262.475803891146
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 13,
+      "lower_bound_usd": -40815.80421643378,
+      "lps": 5045,
+      "priced_usd": -40815.80421643378
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 14,
+      "lower_bound_usd": -38124.432074716475,
+      "lps": 5108,
+      "priced_usd": -38124.432074716475
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 15,
+      "lower_bound_usd": -36155.11339533756,
+      "lps": 5180,
+      "priced_usd": -36155.11339533756
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 16,
+      "lower_bound_usd": -33954.84297957901,
+      "lps": 5249,
+      "priced_usd": -33954.84297957901
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 17,
+      "lower_bound_usd": -28013.87420836064,
+      "lps": 5329,
+      "priced_usd": -28013.87420836064
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 18,
+      "lower_bound_usd": -21890.180515258788,
+      "lps": 5395,
+      "priced_usd": -21890.180515258788
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 19,
+      "lower_bound_usd": -19812.358004216025,
+      "lps": 5467,
+      "priced_usd": -19812.358004216025
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 20,
+      "lower_bound_usd": -16686.406574613768,
+      "lps": 5531,
+      "priced_usd": -16686.406574613768
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 21,
+      "lower_bound_usd": -16441.97807970548,
+      "lps": 5587,
+      "priced_usd": -16441.97807970548
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 22,
+      "lower_bound_usd": -13384.226354581811,
+      "lps": 5659,
+      "priced_usd": -13384.226354581811
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 23,
+      "lower_bound_usd": -12911.08434311767,
+      "lps": 5720,
+      "priced_usd": -12911.08434311767
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 24,
+      "lower_bound_usd": -12563.007405791066,
+      "lps": 5778,
+      "priced_usd": -12563.007405791066
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 25,
+      "lower_bound_usd": -9265.222653408295,
+      "lps": 5826,
+      "priced_usd": -9265.222653408295
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 26,
+      "lower_bound_usd": -8860.179073092128,
+      "lps": 5890,
+      "priced_usd": -8860.179073092128
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 27,
+      "lower_bound_usd": -7990.907370537089,
+      "lps": 5940,
+      "priced_usd": -7990.907370537089
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 28,
+      "lower_bound_usd": -6762.15259164874,
+      "lps": 5980,
+      "priced_usd": -6762.15259164874
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 29,
+      "lower_bound_usd": -3367.2715484197047,
+      "lps": 6044,
+      "priced_usd": -3367.2715484197047
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 30,
+      "lower_bound_usd": -531.8159976316158,
+      "lps": 6100,
+      "priced_usd": -531.8159976316158
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 31,
+      "lower_bound_usd": 2162.533949181994,
+      "lps": 6148,
+      "priced_usd": 2162.533949181994
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 32,
+      "lower_bound_usd": 2349.2943614911987,
+      "lps": 6196,
+      "priced_usd": 2349.2943614911987
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 33,
+      "lower_bound_usd": 3036.7388747427003,
+      "lps": 6252,
+      "priced_usd": 3036.7388747427003
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 34,
+      "lower_bound_usd": 3695.5175801314836,
+      "lps": 6292,
+      "priced_usd": 3695.5175801314836
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 35,
+      "lower_bound_usd": 4446.049138256611,
+      "lps": 6348,
+      "priced_usd": 4446.049138256611
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 36,
+      "lower_bound_usd": 4869.013578935822,
+      "lps": 6400,
+      "priced_usd": 4869.013578935822
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 37,
+      "lower_bound_usd": 5083.4204330560115,
+      "lps": 6456,
+      "priced_usd": 5083.4204330560115
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 38,
+      "lower_bound_usd": 5785.57526729489,
+      "lps": 6520,
+      "priced_usd": 5785.57526729489
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 39,
+      "lower_bound_usd": 6711.663049406785,
+      "lps": 6584,
+      "priced_usd": 6711.663049406785
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 40,
+      "lower_bound_usd": 8059.751290466227,
+      "lps": 6645,
+      "priced_usd": 8059.751290466227
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 41,
+      "lower_bound_usd": 9424.892972686963,
+      "lps": 6701,
+      "priced_usd": 9424.892972686963
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 42,
+      "lower_bound_usd": 9875.846605125314,
+      "lps": 6757,
+      "priced_usd": 9875.846605125314
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 43,
+      "lower_bound_usd": 10505.772231076779,
+      "lps": 6805,
+      "priced_usd": 10505.772231076779
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 44,
+      "lower_bound_usd": 11867.460782823293,
+      "lps": 6868,
+      "priced_usd": 11867.460782823293
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 45,
+      "lower_bound_usd": 13573.331903635812,
+      "lps": 6900,
+      "priced_usd": 13573.331903635812
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 46,
+      "lower_bound_usd": 14088.591310837312,
+      "lps": 6956,
+      "priced_usd": 14088.591310837312
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 47,
+      "lower_bound_usd": 14418.90695780849,
+      "lps": 7036,
+      "priced_usd": 14418.90695780849
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 48,
+      "lower_bound_usd": 14925.950797314425,
+      "lps": 7092,
+      "priced_usd": 14925.950797314425
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 49,
+      "lower_bound_usd": 15528.935781081316,
+      "lps": 7145,
+      "priced_usd": 15528.935781081316
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 50,
+      "lower_bound_usd": 16571.55337201523,
+      "lps": 7193,
+      "priced_usd": 16571.55337201523
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 51,
+      "lower_bound_usd": 17036.942799378136,
+      "lps": 7251,
+      "priced_usd": 17036.942799378136
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 52,
+      "lower_bound_usd": 18166.61897254952,
+      "lps": 7307,
+      "priced_usd": 18166.61897254952
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 53,
+      "lower_bound_usd": 18728.09279617102,
+      "lps": 7347,
+      "priced_usd": 18728.09279617102
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 54,
+      "lower_bound_usd": 20742.67632783193,
+      "lps": 7395,
+      "priced_usd": 20742.67632783193
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 55,
+      "lower_bound_usd": 23388.456320890986,
+      "lps": 7431,
+      "priced_usd": 23388.456320890986
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 56,
+      "lower_bound_usd": 24040.276870140442,
+      "lps": 7471,
+      "priced_usd": 24040.276870140442
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 57,
+      "lower_bound_usd": 24115.84988076158,
+      "lps": 7527,
+      "priced_usd": 24115.84988076158
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 58,
+      "lower_bound_usd": 24953.782252101064,
+      "lps": 7583,
+      "priced_usd": 24953.782252101064
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 59,
+      "lower_bound_usd": 25994.79958758806,
+      "lps": 7632,
+      "priced_usd": 25994.79958758806
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 60,
+      "lower_bound_usd": 26397.895459650234,
+      "lps": 7672,
+      "priced_usd": 26397.895459650234
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 61,
+      "lower_bound_usd": 26481.12474010918,
+      "lps": 7716,
+      "priced_usd": 26481.12474010918
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 62,
+      "lower_bound_usd": 27121.00212255329,
+      "lps": 7764,
+      "priced_usd": 27121.00212255329
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 63,
+      "lower_bound_usd": 27492.130675344284,
+      "lps": 7812,
+      "priced_usd": 27492.130675344284
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 64,
+      "lower_bound_usd": 27587.590066224075,
+      "lps": 7844,
+      "priced_usd": 27587.590066224075
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 65,
+      "lower_bound_usd": 27970.304245486885,
+      "lps": 7884,
+      "priced_usd": 27970.304245486885
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 66,
+      "lower_bound_usd": 28554.534229262943,
+      "lps": 7916,
+      "priced_usd": 28554.534229262943
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 67,
+      "lower_bound_usd": 29013.42193279088,
+      "lps": 7972,
+      "priced_usd": 29013.42193279088
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 68,
+      "lower_bound_usd": 29158.58331108836,
+      "lps": 8012,
+      "priced_usd": 29158.58331108836
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 69,
+      "lower_bound_usd": 29751.08750672083,
+      "lps": 8051,
+      "priced_usd": 29751.08750672083
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 70,
+      "lower_bound_usd": 29921.188886032778,
+      "lps": 8091,
+      "priced_usd": 29921.188886032778
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 71,
+      "lower_bound_usd": 30711.974839260605,
+      "lps": 8123,
+      "priced_usd": 30711.974839260605
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 72,
+      "lower_bound_usd": 30939.050155532797,
+      "lps": 8163,
+      "priced_usd": 30939.050155532797
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 73,
+      "lower_bound_usd": 31143.712830478446,
+      "lps": 8203,
+      "priced_usd": 31143.712830478446
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 74,
+      "lower_bound_usd": 32814.652045014474,
+      "lps": 8243,
+      "priced_usd": 32814.652045014474
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 75,
+      "lower_bound_usd": 32988.39502244248,
+      "lps": 8299,
+      "priced_usd": 32988.39502244248
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 76,
+      "lower_bound_usd": 34406.34112562101,
+      "lps": 8331,
+      "priced_usd": 34406.34112562101
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 77,
+      "lower_bound_usd": 34877.17777158504,
+      "lps": 8379,
+      "priced_usd": 34877.17777158504
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 78,
+      "lower_bound_usd": 35016.02274826339,
+      "lps": 8419,
+      "priced_usd": 35016.02274826339
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 79,
+      "lower_bound_usd": 35312.77953228496,
+      "lps": 8451,
+      "priced_usd": 35312.77953228496
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 80,
+      "lower_bound_usd": 35712.64658904663,
+      "lps": 8475,
+      "priced_usd": 35712.64658904663
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 81,
+      "lower_bound_usd": 35745.480493677074,
+      "lps": 8515,
+      "priced_usd": 35745.480493677074
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 82,
+      "lower_bound_usd": 35959.32549731652,
+      "lps": 8555,
+      "priced_usd": 35959.32549731652
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 83,
+      "lower_bound_usd": 35981.806275703566,
+      "lps": 8603,
+      "priced_usd": 35981.806275703566
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 84,
+      "lower_bound_usd": 36348.71489905317,
+      "lps": 8627,
+      "priced_usd": 36348.71489905317
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 85,
+      "lower_bound_usd": 36862.86120636288,
+      "lps": 8659,
+      "priced_usd": 36862.86120636288
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 86,
+      "lower_bound_usd": 37078.18982685888,
+      "lps": 8699,
+      "priced_usd": 37078.18982685888
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 87,
+      "lower_bound_usd": 37329.78676318089,
+      "lps": 8747,
+      "priced_usd": 37329.78676318089
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 88,
+      "lower_bound_usd": 37783.98965096054,
+      "lps": 8795,
+      "priced_usd": 37783.98965096054
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 89,
+      "lower_bound_usd": 37889.19633427077,
+      "lps": 8843,
+      "priced_usd": 37889.19633427077
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 90,
+      "lower_bound_usd": 37939.189416918016,
+      "lps": 8875,
+      "priced_usd": 37939.189416918016
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 91,
+      "lower_bound_usd": 37970.26462491924,
+      "lps": 8907,
+      "priced_usd": 37970.26462491924
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 92,
+      "lower_bound_usd": 38070.69376946439,
+      "lps": 8955,
+      "priced_usd": 38070.69376946439
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 93,
+      "lower_bound_usd": 38902.09948615896,
+      "lps": 8987,
+      "priced_usd": 38902.09948615896
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 94,
+      "lower_bound_usd": 38925.77262696466,
+      "lps": 9019,
+      "priced_usd": 38925.77262696466
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 95,
+      "lower_bound_usd": 38969.9566656277,
+      "lps": 9051,
+      "priced_usd": 38969.9566656277
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 96,
+      "lower_bound_usd": 39573.985470821215,
+      "lps": 9075,
+      "priced_usd": 39573.985470821215
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 97,
+      "lower_bound_usd": 40387.327188073155,
+      "lps": 9107,
+      "priced_usd": 40387.327188073155
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 98,
+      "lower_bound_usd": 40514.3576544622,
+      "lps": 9139,
+      "priced_usd": 40514.3576544622
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 99,
+      "lower_bound_usd": 40548.42008345104,
+      "lps": 9155,
+      "priced_usd": 40548.42008345104
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 100,
+      "lower_bound_usd": 40819.194902519885,
+      "lps": 9195,
+      "priced_usd": 40819.194902519885
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 101,
+      "lower_bound_usd": 41127.79375788978,
+      "lps": 9226,
+      "priced_usd": 41127.79375788978
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 102,
+      "lower_bound_usd": 41367.625852123885,
+      "lps": 9258,
+      "priced_usd": 41367.625852123885
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 103,
+      "lower_bound_usd": 41627.358659108715,
+      "lps": 9298,
+      "priced_usd": 41627.358659108715
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 104,
+      "lower_bound_usd": 42615.409397937234,
+      "lps": 9346,
+      "priced_usd": 42615.409397937234
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 105,
+      "lower_bound_usd": 42693.40159423291,
+      "lps": 9370,
+      "priced_usd": 42693.40159423291
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 106,
+      "lower_bound_usd": 42731.53413701855,
+      "lps": 9418,
+      "priced_usd": 42731.53413701855
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 107,
+      "lower_bound_usd": 43276.345590623394,
+      "lps": 9450,
+      "priced_usd": 43276.345590623394
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 108,
+      "lower_bound_usd": 43602.39379310875,
+      "lps": 9506,
+      "priced_usd": 43602.39379310875
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 109,
+      "lower_bound_usd": 43977.977340764664,
+      "lps": 9554,
+      "priced_usd": 43977.977340764664
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 110,
+      "lower_bound_usd": 44107.656127070215,
+      "lps": 9586,
+      "priced_usd": 44107.656127070215
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 111,
+      "lower_bound_usd": 44145.23479270663,
+      "lps": 9626,
+      "priced_usd": 44145.23479270663
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 112,
+      "lower_bound_usd": 44422.116899346154,
+      "lps": 9666,
+      "priced_usd": 44422.116899346154
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 113,
+      "lower_bound_usd": 44518.63094261657,
+      "lps": 9706,
+      "priced_usd": 44518.63094261657
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 114,
+      "lower_bound_usd": 44693.94660611653,
+      "lps": 9746,
+      "priced_usd": 44693.94660611653
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 115,
+      "lower_bound_usd": 44819.29417810032,
+      "lps": 9794,
+      "priced_usd": 44819.29417810032
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 116,
+      "lower_bound_usd": 44852.33216723429,
+      "lps": 9834,
+      "priced_usd": 44852.33216723429
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 117,
+      "lower_bound_usd": 45162.18100971828,
+      "lps": 9882,
+      "priced_usd": 45162.18100971828
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 118,
+      "lower_bound_usd": 45721.43302161113,
+      "lps": 9920,
+      "priced_usd": 45721.43302161113
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 119,
+      "lower_bound_usd": 45766.41154510374,
+      "lps": 9960,
+      "priced_usd": 45766.41154510374
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 120,
+      "lower_bound_usd": 45809.13267270048,
+      "lps": 9998,
+      "priced_usd": 45809.13267270662
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 121,
+      "lower_bound_usd": 46737.2292719277,
+      "lps": 10027,
+      "priced_usd": 46737.2292719277
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 122,
+      "lower_bound_usd": 47053.04028359106,
+      "lps": 10075,
+      "priced_usd": 47053.04028359106
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 123,
+      "lower_bound_usd": 47156.07717063984,
+      "lps": 10107,
+      "priced_usd": 47156.07717063984
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 124,
+      "lower_bound_usd": 47350.772316205745,
+      "lps": 10147,
+      "priced_usd": 47350.772316205745
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 125,
+      "lower_bound_usd": 47587.13467830453,
+      "lps": 10171,
+      "priced_usd": 47587.13467830453
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 126,
+      "lower_bound_usd": 47683.67817711554,
+      "lps": 10219,
+      "priced_usd": 47683.67817711554
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 127,
+      "lower_bound_usd": 47922.24411577455,
+      "lps": 10267,
+      "priced_usd": 47922.24411577455
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 128,
+      "lower_bound_usd": 47984.14284957876,
+      "lps": 10304,
+      "priced_usd": 47984.14284957876
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 129,
+      "lower_bound_usd": 48627.66537990426,
+      "lps": 10328,
+      "priced_usd": 48627.66537990426
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 130,
+      "lower_bound_usd": 48728.910394278675,
+      "lps": 10360,
+      "priced_usd": 48728.910394278675
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 131,
+      "lower_bound_usd": 48863.17588849183,
+      "lps": 10400,
+      "priced_usd": 48863.17588849183
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 132,
+      "lower_bound_usd": 48865.644903524895,
+      "lps": 10424,
+      "priced_usd": 48865.644903524895
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 133,
+      "lower_bound_usd": 48881.74624523734,
+      "lps": 10456,
+      "priced_usd": 48881.74624523734
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 134,
+      "lower_bound_usd": 49237.984418302425,
+      "lps": 10496,
+      "priced_usd": 49237.984418302425
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 135,
+      "lower_bound_usd": 49471.16316624079,
+      "lps": 10528,
+      "priced_usd": 49471.16316624079
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 136,
+      "lower_bound_usd": 49577.43713393172,
+      "lps": 10576,
+      "priced_usd": 49577.43713393172
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 137,
+      "lower_bound_usd": 50164.41030541399,
+      "lps": 10608,
+      "priced_usd": 50164.41030541399
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 138,
+      "lower_bound_usd": 50435.14376584515,
+      "lps": 10640,
+      "priced_usd": 50435.14376584515
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 139,
+      "lower_bound_usd": 50508.82654179535,
+      "lps": 10672,
+      "priced_usd": 50508.82654179535
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 140,
+      "lower_bound_usd": 50578.81497277715,
+      "lps": 10696,
+      "priced_usd": 50578.81497277715
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 141,
+      "lower_bound_usd": 50964.04370336041,
+      "lps": 10728,
+      "priced_usd": 50964.04370336041
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 142,
+      "lower_bound_usd": 51102.71908531103,
+      "lps": 10760,
+      "priced_usd": 51102.71908531103
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 143,
+      "lower_bound_usd": 51414.46574588803,
+      "lps": 10792,
+      "priced_usd": 51414.46574588803
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 144,
+      "lower_bound_usd": 51469.28346373649,
+      "lps": 10832,
+      "priced_usd": 51469.28346373649
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 145,
+      "lower_bound_usd": 51611.25820676854,
+      "lps": 10872,
+      "priced_usd": 51611.25820676854
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 146,
+      "lower_bound_usd": 51754.95876157612,
+      "lps": 10912,
+      "priced_usd": 51754.95876157612
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 147,
+      "lower_bound_usd": 51775.130523317326,
+      "lps": 10944,
+      "priced_usd": 51775.130523317326
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 148,
+      "lower_bound_usd": 52098.327007546526,
+      "lps": 10969,
+      "priced_usd": 52098.327007546526
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 149,
+      "lower_bound_usd": 52174.005895337425,
+      "lps": 10998,
+      "priced_usd": 52174.005895337425
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 150,
+      "lower_bound_usd": 52215.2511307362,
+      "lps": 11030,
+      "priced_usd": 52215.2511307362
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 151,
+      "lower_bound_usd": 52868.007122805364,
+      "lps": 11070,
+      "priced_usd": 52868.007122805364
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 152,
+      "lower_bound_usd": 53002.60627030921,
+      "lps": 11110,
+      "priced_usd": 53002.60627030921
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 153,
+      "lower_bound_usd": 53326.805967624634,
+      "lps": 11126,
+      "priced_usd": 53326.805967624634
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 154,
+      "lower_bound_usd": 53485.199579639375,
+      "lps": 11150,
+      "priced_usd": 53485.199579639375
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 155,
+      "lower_bound_usd": 53527.38141149695,
+      "lps": 11182,
+      "priced_usd": 53527.38141149695
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 156,
+      "lower_bound_usd": 54073.483610769814,
+      "lps": 11198,
+      "priced_usd": 54073.483610769814
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 157,
+      "lower_bound_usd": 54093.461886618694,
+      "lps": 11233,
+      "priced_usd": 54093.461886618694
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 158,
+      "lower_bound_usd": 54209.01923775548,
+      "lps": 11265,
+      "priced_usd": 54209.01923775548
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 159,
+      "lower_bound_usd": 54209.96695384221,
+      "lps": 11281,
+      "priced_usd": 54209.96695384221
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 160,
+      "lower_bound_usd": 54488.99287249803,
+      "lps": 11300,
+      "priced_usd": 54488.99287249803
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 161,
+      "lower_bound_usd": 54550.8035738566,
+      "lps": 11324,
+      "priced_usd": 54550.8035738566
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 162,
+      "lower_bound_usd": 54643.714555367565,
+      "lps": 11356,
+      "priced_usd": 54643.714555367565
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 163,
+      "lower_bound_usd": 54648.76827756354,
+      "lps": 11380,
+      "priced_usd": 54648.76827756354
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 164,
+      "lower_bound_usd": 54679.94085551199,
+      "lps": 11420,
+      "priced_usd": 54679.94085551199
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 165,
+      "lower_bound_usd": 54866.43746674572,
+      "lps": 11436,
+      "priced_usd": 54866.43746674572
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 166,
+      "lower_bound_usd": 55071.89717001068,
+      "lps": 11468,
+      "priced_usd": 55071.89717001068
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 167,
+      "lower_bound_usd": 55102.44745841702,
+      "lps": 11484,
+      "priced_usd": 55102.44745841702
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 168,
+      "lower_bound_usd": 55226.14971448805,
+      "lps": 11516,
+      "priced_usd": 55226.14971448805
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 169,
+      "lower_bound_usd": 55248.95666809857,
+      "lps": 11532,
+      "priced_usd": 55248.95666809857
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 170,
+      "lower_bound_usd": 55261.877301061046,
+      "lps": 11548,
+      "priced_usd": 55261.877301061046
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 171,
+      "lower_bound_usd": 55276.76235248334,
+      "lps": 11564,
+      "priced_usd": 55276.76235248334
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 172,
+      "lower_bound_usd": 55343.750276537765,
+      "lps": 11588,
+      "priced_usd": 55343.750276537765
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 173,
+      "lower_bound_usd": 55392.18091116699,
+      "lps": 11620,
+      "priced_usd": 55392.18091116699
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 174,
+      "lower_bound_usd": 55436.46778275902,
+      "lps": 11652,
+      "priced_usd": 55436.46778275902
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 175,
+      "lower_bound_usd": 55517.704473632315,
+      "lps": 11676,
+      "priced_usd": 55517.704473632315
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 176,
+      "lower_bound_usd": 55579.55518889204,
+      "lps": 11708,
+      "priced_usd": 55579.55518889204
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 177,
+      "lower_bound_usd": 55602.023620224165,
+      "lps": 11724,
+      "priced_usd": 55602.023620224165
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 178,
+      "lower_bound_usd": 55664.83445554073,
+      "lps": 11748,
+      "priced_usd": 55664.83445554073
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 179,
+      "lower_bound_usd": 55713.06902589359,
+      "lps": 11764,
+      "priced_usd": 55713.06902589359
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 180,
+      "lower_bound_usd": 55718.37652579199,
+      "lps": 11804,
+      "priced_usd": 55718.37652579199
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 181,
+      "lower_bound_usd": 55788.5490184407,
+      "lps": 11828,
+      "priced_usd": 55788.5490184407
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 182,
+      "lower_bound_usd": 55807.62841033699,
+      "lps": 11844,
+      "priced_usd": 55807.62841033699
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 183,
+      "lower_bound_usd": 55843.60210349703,
+      "lps": 11860,
+      "priced_usd": 55843.60210349703
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 184,
+      "lower_bound_usd": 55965.45621239856,
+      "lps": 11879,
+      "priced_usd": 55965.45621239856
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 185,
+      "lower_bound_usd": 55969.022417630425,
+      "lps": 11895,
+      "priced_usd": 55969.022417630425
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 186,
+      "lower_bound_usd": 56018.35345798028,
+      "lps": 11935,
+      "priced_usd": 56018.35345798028
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 187,
+      "lower_bound_usd": 56080.312341650824,
+      "lps": 11959,
+      "priced_usd": 56080.312341650824
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 188,
+      "lower_bound_usd": 56112.575116085696,
+      "lps": 11984,
+      "priced_usd": 56112.575116085696
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 189,
+      "lower_bound_usd": 56203.57401008312,
+      "lps": 12000,
+      "priced_usd": 56203.57401008312
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 190,
+      "lower_bound_usd": 56272.523184098936,
+      "lps": 12024,
+      "priced_usd": 56272.523184098936
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 191,
+      "lower_bound_usd": 56288.27663136559,
+      "lps": 12048,
+      "priced_usd": 56288.27663136559
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 192,
+      "lower_bound_usd": 56325.78200431055,
+      "lps": 12064,
+      "priced_usd": 56325.78200431055
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 193,
+      "lower_bound_usd": 56401.9722557981,
+      "lps": 12088,
+      "priced_usd": 56401.9722557981
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 194,
+      "lower_bound_usd": 56448.12948667347,
+      "lps": 12104,
+      "priced_usd": 56448.12948667347
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 195,
+      "lower_bound_usd": 56504.45012111439,
+      "lps": 12136,
+      "priced_usd": 56504.45012111439
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 196,
+      "lower_bound_usd": 56553.80639825666,
+      "lps": 12152,
+      "priced_usd": 56553.80639825666
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 197,
+      "lower_bound_usd": 56583.316181183036,
+      "lps": 12168,
+      "priced_usd": 56583.316181183036
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 198,
+      "lower_bound_usd": 56705.9465187177,
+      "lps": 12184,
+      "priced_usd": 56705.9465187177
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 199,
+      "lower_bound_usd": 56767.559724808605,
+      "lps": 12208,
+      "priced_usd": 56767.559724808605
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 200,
+      "lower_bound_usd": 56831.13247007918,
+      "lps": 12224,
+      "priced_usd": 56831.13247007919
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 201,
+      "lower_bound_usd": 56884.46449300074,
+      "lps": 12236,
+      "priced_usd": 56884.46449300074
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 202,
+      "lower_bound_usd": 56899.0399342177,
+      "lps": 12244,
+      "priced_usd": 56899.0399342177
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 203,
+      "lower_bound_usd": 56967.51015319266,
+      "lps": 12277,
+      "priced_usd": 56967.51015319266
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 204,
+      "lower_bound_usd": 56972.02033615889,
+      "lps": 12293,
+      "priced_usd": 56972.02033615889
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 205,
+      "lower_bound_usd": 56982.95446305109,
+      "lps": 12309,
+      "priced_usd": 56982.95446305109
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 206,
+      "lower_bound_usd": 56999.56886723444,
+      "lps": 12337,
+      "priced_usd": 56999.56886723444
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 207,
+      "lower_bound_usd": 57002.22455548439,
+      "lps": 12353,
+      "priced_usd": 57002.22455548439
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 208,
+      "lower_bound_usd": 57036.99563648137,
+      "lps": 12369,
+      "priced_usd": 57036.99563648137
+    },
+    {
+      "calendar_feasible": false,
+      "incumbent_usd": null,
+      "iteration": 209,
+      "lower_bound_usd": 57052.54753689304,
+      "lps": 12385,
+      "priced_usd": 57052.54753689304
+    },
+    {
+      "calendar_feasible": true,
+      "incumbent_usd": 57070.79111177141,
+      "iteration": 210,
+      "lower_bound_usd": 57070.79111176863,
+      "lps": 12386,
+      "priced_usd": 57070.79111176863
+    }
+  ],
+  "instance": "s42_j10_k2_narrow",
+  "iterations": 210,
+  "lower_bound_usd": 57070.79111176863,
+  "lps_after_sample": 3903,
+  "lps_after_screen": 2184,
+  "lps_outage": 10202,
+  "lps_total": 12386,
+  "mode": "batched",
+  "nonempty_pairs": 96264,
+  "replay_shed_mwh": 0.0,
+  "replay_year_usd": 57070.79111175292,
+  "sample_hours_per_week": 3,
+  "seconds": 91.96363295894116,
+  "uncongested_hours": 1328,
+  "zero_certificates": 47773
+}

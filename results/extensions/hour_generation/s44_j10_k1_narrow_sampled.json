@@ -1,0 +1,84 @@
+{
+  "active_hours": 2352,
+  "batch": 8,
+  "calendar": {
+    "J001": 8,
+    "J002": 11,
+    "J003": 9,
+    "J004": 11,
+    "J005": 11,
+    "J006": 12,
+    "J007": 15,
+    "J008": 18,
+    "J009": 13,
+    "J010": 13
+  },
+  "configurations": 306,
+  "cost_usd": 127255.06242557237,
+  "full_hour_pairs": 51408,
+  "history": [
+    {
+      "abs_error_usd": 202038.7649434742,
+      "iteration": 1,
+      "lps": 3955,
+      "priced_usd": -63061.91101962638,
+      "realized_usd": 131627.89741802012,
+      "sample_hours": 84
+    },
+    {
+      "abs_error_usd": 321725.25571564655,
+      "iteration": 2,
+      "lps": 5276,
+      "priced_usd": 233645.8995200429,
+      "realized_usd": 128513.3289990279,
+      "sample_hours": 123
+    },
+    {
+      "abs_error_usd": 276531.6757917033,
+      "iteration": 3,
+      "lps": 6438,
+      "priced_usd": 118416.20987861734,
+      "realized_usd": 131622.4484408736,
+      "sample_hours": 162
+    },
+    {
+      "abs_error_usd": 97593.40398895694,
+      "iteration": 4,
+      "lps": 7165,
+      "priced_usd": 56537.074992319576,
+      "realized_usd": 129999.5519419219,
+      "sample_hours": 201
+    },
+    {
+      "abs_error_usd": 135243.8518660069,
+      "iteration": 5,
+      "lps": 7816,
+      "priced_usd": 4696.627215225928,
+      "realized_usd": 127255.06242557237,
+      "sample_hours": 240
+    },
+    {
+      "abs_error_usd": 99840.79537877695,
+      "iteration": 6,
+      "lps": 8282,
+      "priced_usd": 60302.93654783347,
+      "realized_usd": 127255.06242557237,
+      "sample_hours": 279
+    }
+  ],
+  "instance": "s44_j10_k1_narrow",
+  "iterations": 6,
+  "lower_bound_usd": null,
+  "lps_after_sample": 2352,
+  "lps_after_screen": 2352,
+  "lps_outage": 5930,
+  "lps_total": 8282,
+  "mode": "sampled",
+  "nonempty_pairs": 49056,
+  "replay_shed_mwh": 0.0,
+  "replay_year_usd": 127255.06242555915,
+  "sample_hours_per_week": 3,
+  "seconds": 17.887424457934685,
+  "uncongested_hours": 1555,
+  "zero_certificates": 25738
+}

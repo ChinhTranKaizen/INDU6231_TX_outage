@@ -1,0 +1,84 @@
+{
+  "active_hours": 2352,
+  "batch": 8,
+  "calendar": {
+    "J001": 8,
+    "J002": 11,
+    "J003": 10,
+    "J004": 10,
+    "J005": 10,
+    "J006": 12,
+    "J007": 16,
+    "J008": 16,
+    "J009": 14,
+    "J010": 14
+  },
+  "configurations": 1097,
+  "cost_usd": 79575.55006859828,
+  "full_hour_pairs": 184296,
+  "history": [
+    {
+      "abs_error_usd": 217113.6141494418,
+      "iteration": 1,
+      "lps": 5668,
+      "priced_usd": -88134.85986289881,
+      "realized_usd": 118420.75208350955,
+      "sample_hours": 78
+    },
+    {
+      "abs_error_usd": 278923.6164113711,
+      "iteration": 2,
+      "lps": 9328,
+      "priced_usd": -42132.284594686316,
+      "realized_usd": 84340.1355352203,
+      "sample_hours": 111
+    },
+    {
+      "abs_error_usd": 180140.48349278615,
+      "iteration": 3,
+      "lps": 12256,
+      "priced_usd": -32647.423097241237,
+      "realized_usd": 88777.72196967523,
+      "sample_hours": 141
+    },
+    {
+      "abs_error_usd": 75804.84647964856,
+      "iteration": 4,
+      "lps": 13973,
+      "priced_usd": 9993.244566030457,
+      "realized_usd": 81687.58528139847,
+      "sample_hours": 171
+    },
+    {
+      "abs_error_usd": 140553.46919445012,
+      "iteration": 5,
+      "lps": 16336,
+      "priced_usd": -56327.09669538988,
+      "realized_usd": 79575.55006859828,
+      "sample_hours": 204
+    },
+    {
+      "abs_error_usd": 86192.10079911655,
+      "iteration": 6,
+      "lps": 18249,
+      "priced_usd": 16223.17611543724,
+      "realized_usd": 79575.55006859828,
+      "sample_hours": 237
+    }
+  ],
+  "instance": "s44_j10_k2_narrow",
+  "iterations": 6,
+  "lower_bound_usd": null,
+  "lps_after_sample": 2352,
+  "lps_after_screen": 2352,
+  "lps_outage": 15897,
+  "lps_total": 18249,
+  "mode": "sampled",
+  "nonempty_pairs": 181944,
+  "replay_shed_mwh": 0.0,
+  "replay_year_usd": 79575.5500685774,
+  "sample_hours_per_week": 3,
+  "seconds": 41.57250849995762,
+  "uncongested_hours": 1555,
+  "zero_certificates": 82201
+}

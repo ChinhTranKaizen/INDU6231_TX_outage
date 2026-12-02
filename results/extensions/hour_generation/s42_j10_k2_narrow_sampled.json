@@ -1,0 +1,84 @@
+{
+  "active_hours": 2184,
+  "batch": 8,
+  "calendar": {
+    "J001": 6,
+    "J002": 6,
+    "J003": 9,
+    "J004": 9,
+    "J005": 6,
+    "J006": 10,
+    "J007": 10,
+    "J008": 11,
+    "J009": 11,
+    "J010": 16
+  },
+  "configurations": 586,
+  "cost_usd": 60756.46821403004,
+  "full_hour_pairs": 98448,
+  "history": [
+    {
+      "abs_error_usd": 272354.3390031094,
+      "iteration": 1,
+      "lps": 4336,
+      "priced_usd": -147705.57612628734,
+      "realized_usd": 89711.73907073803,
+      "sample_hours": 66
+    },
+    {
+      "abs_error_usd": 197474.50150256362,
+      "iteration": 2,
+      "lps": 6251,
+      "priced_usd": -15944.528766995376,
+      "realized_usd": 138900.83938614264,
+      "sample_hours": 93
+    },
+    {
+      "abs_error_usd": 165163.6799926154,
+      "iteration": 3,
+      "lps": 8050,
+      "priced_usd": 62871.796574924614,
+      "realized_usd": 75961.68300550983,
+      "sample_hours": 117
+    },
+    {
+      "abs_error_usd": 168929.1245609272,
+      "iteration": 4,
+      "lps": 9240,
+      "priced_usd": -2329.0150477837938,
+      "realized_usd": 60756.46821403004,
+      "sample_hours": 144
+    },
+    {
+      "abs_error_usd": 170342.58388242556,
+      "iteration": 5,
+      "lps": 10562,
+      "priced_usd": -46546.69481817374,
+      "realized_usd": 61072.44860184257,
+      "sample_hours": 168
+    },
+    {
+      "abs_error_usd": 175060.28184691857,
+      "iteration": 6,
+      "lps": 11092,
+      "priced_usd": -65065.204603881284,
+      "realized_usd": 61072.44860184257,
+      "sample_hours": 192
+    }
+  ],
+  "instance": "s42_j10_k2_narrow",
+  "iterations": 6,
+  "lower_bound_usd": null,
+  "lps_after_sample": 2184,
+  "lps_after_screen": 2184,
+  "lps_outage": 8908,
+  "lps_total": 11092,
+  "mode": "sampled",
+  "nonempty_pairs": 96264,
+  "replay_shed_mwh": 0.0,
+  "replay_year_usd": 60756.468214013454,
+  "sample_hours_per_week": 3,
+  "seconds": 24.118252750020474,
+  "uncongested_hours": 1328,
+  "zero_certificates": 47773
+}

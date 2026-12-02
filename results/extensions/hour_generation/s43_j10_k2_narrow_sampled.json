@@ -1,0 +1,140 @@
+{
+  "active_hours": 2016,
+  "batch": 8,
+  "calendar": {
+    "J001": 15,
+    "J002": 15,
+    "J003": 13,
+    "J004": 15,
+    "J005": 17,
+    "J006": 14,
+    "J007": 16,
+    "J008": 18,
+    "J009": 17,
+    "J010": 19
+  },
+  "configurations": 570,
+  "cost_usd": 106821.69716693973,
+  "full_hour_pairs": 95760,
+  "history": [
+    {
+      "abs_error_usd": 191822.5090895612,
+      "iteration": 1,
+      "lps": 3915,
+      "priced_usd": 13242.932059926015,
+      "realized_usd": 201412.29424172742,
+      "sample_hours": 69
+    },
+    {
+      "abs_error_usd": 237301.31973008253,
+      "iteration": 2,
+      "lps": 6040,
+      "priced_usd": 229516.9604013501,
+      "realized_usd": 128092.52022651817,
+      "sample_hours": 96
+    },
+    {
+      "abs_error_usd": 54581.07560395782,
+      "iteration": 3,
+      "lps": 6963,
+      "priced_usd": 151631.38205568463,
+      "realized_usd": 118271.58942588251,
+      "sample_hours": 117
+    },
+    {
+      "abs_error_usd": 55914.412353512584,
+      "iteration": 4,
+      "lps": 8248,
+      "priced_usd": 75538.1471661268,
+      "realized_usd": 118902.64929038267,
+      "sample_hours": 138
+    },
+    {
+      "abs_error_usd": 40654.02028172264,
+      "iteration": 5,
+      "lps": 9171,
+      "priced_usd": 98913.15804936804,
+      "realized_usd": 113332.09888334842,
+      "sample_hours": 165
+    },
+    {
+      "abs_error_usd": 39004.89931636817,
+      "iteration": 6,
+      "lps": 10301,
+      "priced_usd": 72819.87801156878,
+      "realized_usd": 111800.31737062897,
+      "sample_hours": 192
+    },
+    {
+      "abs_error_usd": 60784.85776064939,
+      "iteration": 7,
+      "lps": 11565,
+      "priced_usd": 87132.0476279833,
+      "realized_usd": 109721.8287444695,
+      "sample_hours": 213
+    },
+    {
+      "abs_error_usd": 37456.247835878756,
+      "iteration": 8,
+      "lps": 12722,
+      "priced_usd": 72436.41468004906,
+      "realized_usd": 108956.25927603549,
+      "sample_hours": 240
+    },
+    {
+      "abs_error_usd": 38971.26746704124,
+      "iteration": 9,
+      "lps": 14185,
+      "priced_usd": 104135.81406105326,
+      "realized_usd": 109266.52427460483,
+      "sample_hours": 264
+    },
+    {
+      "abs_error_usd": 62591.359854691014,
+      "iteration": 10,
+      "lps": 15585,
+      "priced_usd": 83711.26368854099,
+      "realized_usd": 109285.66784865977,
+      "sample_hours": 288
+    },
+    {
+      "abs_error_usd": 30009.280897621396,
+      "iteration": 11,
+      "lps": 16887,
+      "priced_usd": 96787.21026856414,
+      "realized_usd": 106821.69716693973,
+      "sample_hours": 312
+    },
+    {
+      "abs_error_usd": 29387.326750059827,
+      "iteration": 12,
+      "lps": 17863,
+      "priced_usd": 77573.68363585437,
+      "realized_usd": 106914.71283308556,
+      "sample_hours": 333
+    },
+    {
+      "abs_error_usd": 25361.640811721725,
+      "iteration": 13,
+      "lps": 18681,
+      "priced_usd": 81569.12115971341,
+      "realized_usd": 106914.71283308556,
+      "sample_hours": 354
+    }
+  ],
+  "instance": "s43_j10_k2_narrow",
+  "iterations": 13,
+  "lower_bound_usd": null,
+  "lps_after_sample": 2016,
+  "lps_after_screen": 2016,
+  "lps_outage": 16665,
+  "lps_total": 18681,
+  "mode": "sampled",
+  "nonempty_pairs": 93744,
+  "replay_shed_mwh": 0.0,
+  "replay_year_usd": 106821.69716691971,
+  "sample_hours_per_week": 3,
+  "seconds": 39.44178029196337,
+  "uncongested_hours": 1527,
+  "zero_certificates": 43499
+}
