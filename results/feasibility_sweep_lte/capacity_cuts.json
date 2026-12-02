@@ -1,0 +1,885 @@
+[
+ {
+  "planned_outages": [
+   "A10"
+  ],
+  "infeasible_hours": 8736,
+  "first_day": 1,
+  "last_day": 364
+ },
+ {
+  "planned_outages": [
+   "A19"
+  ],
+  "infeasible_hours": 8736,
+  "first_day": 1,
+  "last_day": 364
+ },
+ {
+  "planned_outages": [
+   "A23"
+  ],
+  "infeasible_hours": 8736,
+  "first_day": 1,
+  "last_day": 364
+ },
+ {
+  "planned_outages": [
+   "A3"
+  ],
+  "infeasible_hours": 8736,
+  "first_day": 1,
+  "last_day": 364
+ },
+ {
+  "planned_outages": [
+   "A4"
+  ],
+  "infeasible_hours": 8736,
+  "first_day": 1,
+  "last_day": 364
+ },
+ {
+  "planned_outages": [
+   "A5"
+  ],
+  "infeasible_hours": 8736,
+  "first_day": 1,
+  "last_day": 364
+ },
+ {
+  "planned_outages": [
+   "A8"
+  ],
+  "infeasible_hours": 8736,
+  "first_day": 1,
+  "last_day": 364
+ },
+ {
+  "planned_outages": [
+   "A9"
+  ],
+  "infeasible_hours": 8736,
+  "first_day": 1,
+  "last_day": 364
+ },
+ {
+  "planned_outages": [
+   "B10"
+  ],
+  "infeasible_hours": 8736,
+  "first_day": 1,
+  "last_day": 364
+ },
+ {
+  "planned_outages": [
+   "B11"
+  ],
+  "infeasible_hours": 162,
+  "first_day": 178,
+  "last_day": 244
+ },
+ {
+  "planned_outages": [
+   "B12-1"
+  ],
+  "infeasible_hours": 7346,
+  "first_day": 1,
+  "last_day": 364
+ },
+ {
+  "planned_outages": [
+   "B13-2"
+  ],
+  "infeasible_hours": 7346,
+  "first_day": 1,
+  "last_day": 364
+ },
+ {
+  "planned_outages": [
+   "B19"
+  ],
+  "infeasible_hours": 8736,
+  "first_day": 1,
+  "last_day": 364
+ },
+ {
+  "planned_outages": [
+   "B23"
+  ],
+  "infeasible_hours": 8736,
+  "first_day": 1,
+  "last_day": 364
+ },
+ {
+  "planned_outages": [
+   "B3"
+  ],
+  "infeasible_hours": 8736,
+  "first_day": 1,
+  "last_day": 364
+ },
+ {
+  "planned_outages": [
+   "B4"
+  ],
+  "infeasible_hours": 8736,
+  "first_day": 1,
+  "last_day": 364
+ },
+ {
+  "planned_outages": [
+   "B5"
+  ],
+  "infeasible_hours": 8736,
+  "first_day": 1,
+  "last_day": 364
+ },
+ {
+  "planned_outages": [
+   "B8"
+  ],
+  "infeasible_hours": 8736,
+  "first_day": 1,
+  "last_day": 364
+ },
+ {
+  "planned_outages": [
+   "B9"
+  ],
+  "infeasible_hours": 8736,
+  "first_day": 1,
+  "last_day": 364
+ },
+ {
+  "planned_outages": [
+   "C10"
+  ],
+  "infeasible_hours": 8736,
+  "first_day": 1,
+  "last_day": 364
+ },
+ {
+  "planned_outages": [
+   "C11"
+  ],
+  "infeasible_hours": 39,
+  "first_day": 209,
+  "last_day": 253
+ },
+ {
+  "planned_outages": [
+   "C12-1"
+  ],
+  "infeasible_hours": 7284,
+  "first_day": 1,
+  "last_day": 364
+ },
+ {
+  "planned_outages": [
+   "C13-2"
+  ],
+  "infeasible_hours": 7284,
+  "first_day": 1,
+  "last_day": 364
+ },
+ {
+  "planned_outages": [
+   "C19"
+  ],
+  "infeasible_hours": 5513,
+  "first_day": 1,
+  "last_day": 364
+ },
+ {
+  "planned_outages": [
+   "C23"
+  ],
+  "infeasible_hours": 5513,
+  "first_day": 1,
+  "last_day": 364
+ },
+ {
+  "planned_outages": [
+   "C3"
+  ],
+  "infeasible_hours": 8736,
+  "first_day": 1,
+  "last_day": 364
+ },
+ {
+  "planned_outages": [
+   "C4"
+  ],
+  "infeasible_hours": 8736,
+  "first_day": 1,
+  "last_day": 364
+ },
+ {
+  "planned_outages": [
+   "C5"
+  ],
+  "infeasible_hours": 8736,
+  "first_day": 1,
+  "last_day": 364
+ },
+ {
+  "planned_outages": [
+   "C8"
+  ],
+  "infeasible_hours": 8736,
+  "first_day": 1,
+  "last_day": 364
+ },
+ {
+  "planned_outages": [
+   "C9"
+  ],
+  "infeasible_hours": 8736,
+  "first_day": 1,
+  "last_day": 364
+ },
+ {
+  "planned_outages": [
+   "A11",
+   "A12-1"
+  ],
+  "infeasible_hours": 8736,
+  "first_day": 1,
+  "last_day": 364
+ },
+ {
+  "planned_outages": [
+   "A11",
+   "A13-2"
+  ],
+  "infeasible_hours": 8736,
+  "first_day": 1,
+  "last_day": 364
+ },
+ {
+  "planned_outages": [
+   "A12-1",
+   "A13-2"
+  ],
+  "infeasible_hours": 8736,
+  "first_day": 1,
+  "last_day": 364
+ },
+ {
+  "planned_outages": [
+   "A2",
+   "A26"
+  ],
+  "infeasible_hours": 8736,
+  "first_day": 1,
+  "last_day": 364
+ },
+ {
+  "planned_outages": [
+   "A2",
+   "A6"
+  ],
+  "infeasible_hours": 8736,
+  "first_day": 1,
+  "last_day": 364
+ },
+ {
+  "planned_outages": [
+   "A2",
+   "A7"
+  ],
+  "infeasible_hours": 8736,
+  "first_day": 1,
+  "last_day": 364
+ },
+ {
+  "planned_outages": [
+   "A26",
+   "A6"
+  ],
+  "infeasible_hours": 8736,
+  "first_day": 1,
+  "last_day": 364
+ },
+ {
+  "planned_outages": [
+   "A28",
+   "A32-1"
+  ],
+  "infeasible_hours": 8736,
+  "first_day": 1,
+  "last_day": 364
+ },
+ {
+  "planned_outages": [
+   "A28",
+   "A32-2"
+  ],
+  "infeasible_hours": 8736,
+  "first_day": 1,
+  "last_day": 364
+ },
+ {
+  "planned_outages": [
+   "A28",
+   "A33-1"
+  ],
+  "infeasible_hours": 8736,
+  "first_day": 1,
+  "last_day": 364
+ },
+ {
+  "planned_outages": [
+   "A28",
+   "A33-2"
+  ],
+  "infeasible_hours": 8736,
+  "first_day": 1,
+  "last_day": 364
+ },
+ {
+  "planned_outages": [
+   "A32-1",
+   "A32-2"
+  ],
+  "infeasible_hours": 8736,
+  "first_day": 1,
+  "last_day": 364
+ },
+ {
+  "planned_outages": [
+   "A33-1",
+   "A33-2"
+  ],
+  "infeasible_hours": 8736,
+  "first_day": 1,
+  "last_day": 364
+ },
+ {
+  "planned_outages": [
+   "A6",
+   "A7"
+  ],
+  "infeasible_hours": 8736,
+  "first_day": 1,
+  "last_day": 364
+ },
+ {
+  "planned_outages": [
+   "B1",
+   "B2"
+  ],
+  "infeasible_hours": 245,
+  "first_day": 184,
+  "last_day": 252
+ },
+ {
+  "planned_outages": [
+   "B11",
+   "B12-1"
+  ],
+  "infeasible_hours": 1390,
+  "first_day": 28,
+  "last_day": 363
+ },
+ {
+  "planned_outages": [
+   "B11",
+   "B13-2"
+  ],
+  "infeasible_hours": 1390,
+  "first_day": 28,
+  "last_day": 363
+ },
+ {
+  "planned_outages": [
+   "B28",
+   "B32-1"
+  ],
+  "infeasible_hours": 8736,
+  "first_day": 1,
+  "last_day": 364
+ },
+ {
+  "planned_outages": [
+   "B28",
+   "B32-2"
+  ],
+  "infeasible_hours": 8736,
+  "first_day": 1,
+  "last_day": 364
+ },
+ {
+  "planned_outages": [
+   "B28",
+   "B33-1"
+  ],
+  "infeasible_hours": 8736,
+  "first_day": 1,
+  "last_day": 364
+ },
+ {
+  "planned_outages": [
+   "B28",
+   "B33-2"
+  ],
+  "infeasible_hours": 8736,
+  "first_day": 1,
+  "last_day": 364
+ },
+ {
+  "planned_outages": [
+   "B32-1",
+   "B32-2"
+  ],
+  "infeasible_hours": 8736,
+  "first_day": 1,
+  "last_day": 364
+ },
+ {
+  "planned_outages": [
+   "B33-1",
+   "B33-2"
+  ],
+  "infeasible_hours": 8736,
+  "first_day": 1,
+  "last_day": 364
+ },
+ {
+  "planned_outages": [
+   "C1",
+   "C2"
+  ],
+  "infeasible_hours": 73,
+  "first_day": 206,
+  "last_day": 253
+ },
+ {
+  "planned_outages": [
+   "C11",
+   "C12-1"
+  ],
+  "infeasible_hours": 1405,
+  "first_day": 4,
+  "last_day": 364
+ },
+ {
+  "planned_outages": [
+   "C11",
+   "C13-2"
+  ],
+  "infeasible_hours": 1405,
+  "first_day": 4,
+  "last_day": 364
+ },
+ {
+  "planned_outages": [
+   "C2",
+   "C26"
+  ],
+  "infeasible_hours": 2804,
+  "first_day": 1,
+  "last_day": 364
+ },
+ {
+  "planned_outages": [
+   "C2",
+   "C6"
+  ],
+  "infeasible_hours": 4234,
+  "first_day": 1,
+  "last_day": 364
+ },
+ {
+  "planned_outages": [
+   "C2",
+   "C7"
+  ],
+  "infeasible_hours": 4234,
+  "first_day": 1,
+  "last_day": 364
+ },
+ {
+  "planned_outages": [
+   "C26",
+   "C6"
+  ],
+  "infeasible_hours": 2804,
+  "first_day": 1,
+  "last_day": 364
+ },
+ {
+  "planned_outages": [
+   "C28",
+   "C32-1"
+  ],
+  "infeasible_hours": 5804,
+  "first_day": 1,
+  "last_day": 364
+ },
+ {
+  "planned_outages": [
+   "C28",
+   "C32-2"
+  ],
+  "infeasible_hours": 5804,
+  "first_day": 1,
+  "last_day": 364
+ },
+ {
+  "planned_outages": [
+   "C28",
+   "C33-1"
+  ],
+  "infeasible_hours": 5809,
+  "first_day": 1,
+  "last_day": 364
+ },
+ {
+  "planned_outages": [
+   "C28",
+   "C33-2"
+  ],
+  "infeasible_hours": 5809,
+  "first_day": 1,
+  "last_day": 364
+ },
+ {
+  "planned_outages": [
+   "C32-1",
+   "C32-2"
+  ],
+  "infeasible_hours": 5804,
+  "first_day": 1,
+  "last_day": 364
+ },
+ {
+  "planned_outages": [
+   "C33-1",
+   "C33-2"
+  ],
+  "infeasible_hours": 5809,
+  "first_day": 1,
+  "last_day": 364
+ },
+ {
+  "planned_outages": [
+   "C6",
+   "C7"
+  ],
+  "infeasible_hours": 4234,
+  "first_day": 1,
+  "last_day": 364
+ },
+ {
+  "planned_outages": [
+   "A14",
+   "A16",
+   "A18"
+  ],
+  "infeasible_hours": 8736,
+  "first_day": 1,
+  "last_day": 364
+ },
+ {
+  "planned_outages": [
+   "A24",
+   "A25-1",
+   "A25-2"
+  ],
+  "infeasible_hours": 2083,
+  "first_day": 107,
+  "last_day": 283
+ },
+ {
+  "planned_outages": [
+   "A24",
+   "A25-1",
+   "A26"
+  ],
+  "infeasible_hours": 2083,
+  "first_day": 107,
+  "last_day": 283
+ },
+ {
+  "planned_outages": [
+   "A24",
+   "A25-1",
+   "A7"
+  ],
+  "infeasible_hours": 2083,
+  "first_day": 107,
+  "last_day": 283
+ },
+ {
+  "planned_outages": [
+   "A24",
+   "A25-2",
+   "A26"
+  ],
+  "infeasible_hours": 2083,
+  "first_day": 107,
+  "last_day": 283
+ },
+ {
+  "planned_outages": [
+   "A24",
+   "A25-2",
+   "A7"
+  ],
+  "infeasible_hours": 2083,
+  "first_day": 107,
+  "last_day": 283
+ },
+ {
+  "planned_outages": [
+   "A24",
+   "A27",
+   "A28"
+  ],
+  "infeasible_hours": 2472,
+  "first_day": 14,
+  "last_day": 359
+ },
+ {
+  "planned_outages": [
+   "A25-1",
+   "A25-2",
+   "A26"
+  ],
+  "infeasible_hours": 2083,
+  "first_day": 107,
+  "last_day": 283
+ },
+ {
+  "planned_outages": [
+   "A25-1",
+   "A25-2",
+   "A7"
+  ],
+  "infeasible_hours": 2083,
+  "first_day": 107,
+  "last_day": 283
+ },
+ {
+  "planned_outages": [
+   "AB1",
+   "B2",
+   "B26"
+  ],
+  "infeasible_hours": 8736,
+  "first_day": 1,
+  "last_day": 364
+ },
+ {
+  "planned_outages": [
+   "AB1",
+   "B2",
+   "B6"
+  ],
+  "infeasible_hours": 8736,
+  "first_day": 1,
+  "last_day": 364
+ },
+ {
+  "planned_outages": [
+   "AB1",
+   "B2",
+   "B7"
+  ],
+  "infeasible_hours": 8736,
+  "first_day": 1,
+  "last_day": 364
+ },
+ {
+  "planned_outages": [
+   "AB1",
+   "B26",
+   "B6"
+  ],
+  "infeasible_hours": 8736,
+  "first_day": 1,
+  "last_day": 364
+ },
+ {
+  "planned_outages": [
+   "AB1",
+   "B6",
+   "B7"
+  ],
+  "infeasible_hours": 8736,
+  "first_day": 1,
+  "last_day": 364
+ },
+ {
+  "planned_outages": [
+   "B14",
+   "B16",
+   "B18"
+  ],
+  "infeasible_hours": 8736,
+  "first_day": 1,
+  "last_day": 364
+ },
+ {
+  "planned_outages": [
+   "B2",
+   "B26",
+   "B6"
+  ],
+  "infeasible_hours": 8736,
+  "first_day": 1,
+  "last_day": 364
+ },
+ {
+  "planned_outages": [
+   "B2",
+   "B6",
+   "B7"
+  ],
+  "infeasible_hours": 8736,
+  "first_day": 1,
+  "last_day": 364
+ },
+ {
+  "planned_outages": [
+   "B24",
+   "B27",
+   "B28"
+  ],
+  "infeasible_hours": 2332,
+  "first_day": 13,
+  "last_day": 359
+ },
+ {
+  "planned_outages": [
+   "C1",
+   "C26",
+   "C6"
+  ],
+  "infeasible_hours": 2,
+  "first_day": 244,
+  "last_day": 244
+ },
+ {
+  "planned_outages": [
+   "C14",
+   "C16",
+   "C18"
+  ],
+  "infeasible_hours": 5513,
+  "first_day": 1,
+  "last_day": 364
+ },
+ {
+  "planned_outages": [
+   "C24",
+   "C25-1",
+   "C25-2"
+  ],
+  "infeasible_hours": 505,
+  "first_day": 107,
+  "last_day": 300
+ },
+ {
+  "planned_outages": [
+   "C24",
+   "C25-1",
+   "C26"
+  ],
+  "infeasible_hours": 505,
+  "first_day": 107,
+  "last_day": 300
+ },
+ {
+  "planned_outages": [
+   "C24",
+   "C25-1",
+   "C7"
+  ],
+  "infeasible_hours": 67,
+  "first_day": 171,
+  "last_day": 275
+ },
+ {
+  "planned_outages": [
+   "C24",
+   "C25-2",
+   "C26"
+  ],
+  "infeasible_hours": 505,
+  "first_day": 107,
+  "last_day": 300
+ },
+ {
+  "planned_outages": [
+   "C24",
+   "C25-2",
+   "C7"
+  ],
+  "infeasible_hours": 67,
+  "first_day": 171,
+  "last_day": 275
+ },
+ {
+  "planned_outages": [
+   "C25-1",
+   "C25-2",
+   "C26"
+  ],
+  "infeasible_hours": 505,
+  "first_day": 107,
+  "last_day": 300
+ },
+ {
+  "planned_outages": [
+   "C25-1",
+   "C25-2",
+   "C7"
+  ],
+  "infeasible_hours": 67,
+  "first_day": 171,
+  "last_day": 275
+ },
+ {
+  "planned_outages": [
+   "C32-1",
+   "C32-2",
+   "C33-1"
+  ],
+  "infeasible_hours": 447,
+  "first_day": 2,
+  "last_day": 363
+ },
+ {
+  "planned_outages": [
+   "C32-1",
+   "C32-2",
+   "C33-2"
+  ],
+  "infeasible_hours": 447,
+  "first_day": 2,
+  "last_day": 363
+ },
+ {
+  "planned_outages": [
+   "C32-1",
+   "C33-1",
+   "C33-2"
+  ],
+  "infeasible_hours": 263,
+  "first_day": 4,
+  "last_day": 363
+ },
+ {
+  "planned_outages": [
+   "C32-2",
+   "C33-1",
+   "C33-2"
+  ],
+  "infeasible_hours": 263,
+  "first_day": 4,
+  "last_day": 363
+ }
+]

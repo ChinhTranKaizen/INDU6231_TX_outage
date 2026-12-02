@@ -330,7 +330,7 @@ Policy & Contingencies & Intact hours failing & Secure calendar & Workloads feas
 Strict, continuous & 120 & 172 & infeasible & not run\\
 B11/C11 excepted, continuous & 118 & 20 & fails 20 hours & 0 of 66,000\\
 Four exceptions, continuous & 116 & 0 & 29,974,989 & 18.9\%\\
-B11/C11 excepted, LTE & 118 & 0 & 15,550,560$^{*}$ & \tbd{}\\
+B11/C11 excepted, LTE & 118 & 0 & 15,550,560$^{*}$ & 18.3\%\\
 \bottomrule
 \end{tabular}\\[2pt]
 {\footnotesize $^{*}$Replay of the four-exception calendar under the LTE policy; we did not re-optimize it.}
@@ -371,11 +371,12 @@ Table~\ref{tab:sweep} and Figure~\ref{fig:sweep} summarize the 66,000-workload s
 \toprule
 Outcome & Continuous, four exceptions & LTE, B11/C11 only\\
 \midrule
-Feasible (full-year witness calendar) & 12,496 (18.9\%) & \tbd{}\\
-Infeasible: a capacity cut blocks every start of a job & 51,270 & \tbd{}\\
+Feasible (full-year witness calendar) & 12,496 (18.9\%) & 12,049 (18.3\%)\\
+Infeasible: a capacity cut blocks every start of a job & 51,270 & 51,798\\
 Infeasible: a duration exceeds its window & 2,106 & 2,106\\
-Infeasible: network cuts exclude every calendar & 87 & \tbd{}\\
-Unresolved & 41 & \tbd{}\\
+Infeasible: network cuts exclude every calendar & 87 & 12\\
+Unresolved & 41 & 35\\
+Capacity cuts kept & 113 & 98\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -386,7 +387,9 @@ Unresolved & 41 & \tbd{}\\
 \caption{Share of feasible workloads by job count, pooled over 33 duration and seasonality cells (3,300 workloads per point). The dashed curve gives the probability that a workload draws none of the 22 always-blocked branches.}\label{fig:sweep}
 \end{figure}
 
-Job count drives the result, and duration and seasonality move it by a few points. Twenty-two branches fail N-1 in all 8,736 hours when planned out alone. Removing any of them leaves a load-heavy bus group on one line, and the loss of that line must strand no load. The feasible share tracks the probability of drawing none of the 22, $\binom{98}{n}/\binom{120}{n}$: 80.9\% against 81.7\% at $n=1$, 8.6\% against 12.1\% at $n=10$, 1.0\% against 1.2\% at $n=20$. That probability is an upper bound; crews, windows and the partly blocked branches account for the gap. The sweep measures topology more than scheduling difficulty. \tbd{LTE sweep comparison.}
+Job count drives the result, and duration and seasonality move it by a few points. Twenty-two branches fail N-1 in all 8,736 hours when planned out alone. Removing any of them leaves a load-heavy bus group on one line, and the loss of that line must strand no load. The feasible share tracks the probability of drawing none of the 22, $\binom{98}{n}/\binom{120}{n}$: 80.9\% against 81.7\% at $n=1$, 8.6\% against 12.1\% at $n=10$, 1.0\% against 1.2\% at $n=20$. That probability is an upper bound; crews, windows and the partly blocked branches account for the gap. The sweep measures topology more than scheduling difficulty.
+
+Under the LTE policy the pooled rate falls from 18.9\% to 18.3\%. The drop sits at small job counts (80.9\% to 78.9\% at $n=1$, 59.9\% to 57.9\% at $n=2$), where drawing B12-1 or B13-2 now blocks a workload in 84\% of hours; from $n=10$ upward the two policies give the same rates to one decimal, because the 22 always-blocked branches dominate. The LTE run keeps 98 capacity cuts instead of 113, needs 12,230 master MILPs and 508,964 classifier LPs, and took 54 minutes on 12 processes. So the rating convention halves the cost of security for a given calendar and leaves the feasibility picture unchanged.
 
 \paragraph{Statistical caveats.} The 2,106 window failures match their closed-form probability, which confirms the sampling. The 41 unresolved workloads move the pooled rate by at most 0.06 points, from 18.93\% to 18.99\%. Each seed's branch draws are shared across all 33 cells, though, so each job count rests on 100 branch sequences and the pooled 18.9\% is less precise than 66,000 independent draws would make it. A bootstrap over seeds gives a 95\% interval of about 15\% to 23\%. The decline with job count holds because the draws are nested.
 
