@@ -1,0 +1,429 @@
+{
+  "active_weeks_intact_exposure_usd": 259660.06621356987,
+  "active_weeks_intact_security_premium_usd": 68343.56693974425,
+  "calendars": {
+    "corrective_milp": {
+      "base_increment_usd": -138305.17880513374,
+      "base_shed_mwh": 0.0,
+      "corrective_increment_usd": -24229.38971511093,
+      "exposure_increment_usd": 114075.78909001901,
+      "ordinary_increment_usd": -140611.7257365552,
+      "starts": {
+        "J001": 7,
+        "J002": 7,
+        "J003": 6,
+        "J004": 10,
+        "J005": 6,
+        "J006": 10,
+        "J007": 10,
+        "J008": 10,
+        "J009": 9,
+        "J010": 16
+      },
+      "weeks": [
+        {
+          "base": 0.0,
+          "exposure": 0.0,
+          "ordinary": 0.0,
+          "outages": "",
+          "week": 5
+        },
+        {
+          "base": 1052.3246039943074,
+          "exposure": 1035.7161376896572,
+          "ordinary": 1047.2916480908643,
+          "outages": "B33-1 C31-1",
+          "week": 6
+        },
+        {
+          "base": -31582.145895311027,
+          "exposure": 13644.756554610474,
+          "ordinary": -37126.82140884647,
+          "outages": "A32-1 A32-2 C31-1",
+          "week": 7
+        },
+        {
+          "base": -33571.86038667676,
+          "exposure": 16079.088530194902,
+          "ordinary": -34347.676421649914,
+          "outages": "A32-1 A32-2",
+          "week": 8
+        },
+        {
+          "base": -8980.015387807747,
+          "exposure": -2082.5359420228197,
+          "ordinary": -8346.306567969928,
+          "outages": "AB2",
+          "week": 9
+        },
+        {
+          "base": 6923.809967381355,
+          "exposure": -252.4453022300648,
+          "ordinary": 7428.6958114092795,
+          "outages": "B33-2 C31-2 A15 C15 AB2",
+          "week": 10
+        },
+        {
+          "base": 1.3387762010097504e-09,
+          "exposure": 0.36374478922127196,
+          "ordinary": -28.88596180905006,
+          "outages": "B33-2 C31-2 A15 C15",
+          "week": 11
+        },
+        {
+          "base": -836.1907870459363,
+          "exposure": 4.070408447132024,
+          "ordinary": -851.9053453807355,
+          "outages": "A15 C15",
+          "week": 12
+        },
+        {
+          "base": 0.0,
+          "exposure": 0.0,
+          "ordinary": 0.0,
+          "outages": "",
+          "week": 13
+        },
+        {
+          "base": 0.0,
+          "exposure": 0.0,
+          "ordinary": 0.0,
+          "outages": "",
+          "week": 14
+        },
+        {
+          "base": 0.0,
+          "exposure": 0.0,
+          "ordinary": 0.0,
+          "outages": "",
+          "week": 15
+        },
+        {
+          "base": 2875.704127544384,
+          "exposure": 29646.418400975104,
+          "ordinary": 1339.4662868157902,
+          "outages": "CA-1",
+          "week": 16
+        },
+        {
+          "base": -74186.80504721367,
+          "exposure": 56000.35655756541,
+          "ordinary": -69725.58377721507,
+          "outages": "CA-1",
+          "week": 17
+        }
+      ]
+    },
+    "ordinary_network_milp": {
+      "base_increment_usd": -142090.95646805834,
+      "base_shed_mwh": 0.0,
+      "corrective_increment_usd": -18513.90336222785,
+      "exposure_increment_usd": 123577.05310582816,
+      "ordinary_increment_usd": -147705.57612630917,
+      "starts": {
+        "J001": 7,
+        "J002": 7,
+        "J003": 10,
+        "J004": 10,
+        "J005": 6,
+        "J006": 11,
+        "J007": 11,
+        "J008": 11,
+        "J009": 11,
+        "J010": 16
+      },
+      "weeks": [
+        {
+          "base": 0.0,
+          "exposure": 0.0,
+          "ordinary": 0.0,
+          "outages": "",
+          "week": 5
+        },
+        {
+          "base": 1296.0921476508179,
+          "exposure": 1100.6023431664594,
+          "ordinary": 1294.8032230090284,
+          "outages": "C31-1",
+          "week": 6
+        },
+        {
+          "base": -31582.145895311027,
+          "exposure": 13644.756554610474,
+          "ordinary": -37126.82140884647,
+          "outages": "A32-1 A32-2 C31-1",
+          "week": 7
+        },
+        {
+          "base": -33571.86038667676,
+          "exposure": 16079.088530194902,
+          "ordinary": -34347.676421649914,
+          "outages": "A32-1 A32-2",
+          "week": 8
+        },
+        {
+          "base": 0.0,
+          "exposure": 0.0,
+          "ordinary": 0.0,
+          "outages": "",
+          "week": 9
+        },
+        {
+          "base": -10567.782632636166,
+          "exposure": 7642.905559141811,
+          "ordinary": -11765.953898865078,
+          "outages": "B33-1 B33-2",
+          "week": 10
+        },
+        {
+          "base": -1.068110577762127e-08,
+          "exposure": 431.4679107867701,
+          "ordinary": 556.7130082344132,
+          "outages": "B33-2 C31-2 A15 C15 AB2",
+          "week": 11
+        },
+        {
+          "base": 3645.841218595332,
+          "exposure": -968.5427506126692,
+          "ordinary": 2142.8594165889035,
+          "outages": "C31-2 A15 C15 AB2",
+          "week": 12
+        },
+        {
+          "base": -5.638867150992155e-10,
+          "exposure": -7.764100473650615e-11,
+          "ordinary": -73.38255438079068,
+          "outages": "A15 C15",
+          "week": 13
+        },
+        {
+          "base": 0.0,
+          "exposure": 0.0,
+          "ordinary": 0.0,
+          "outages": "",
+          "week": 14
+        },
+        {
+          "base": 0.0,
+          "exposure": 0.0,
+          "ordinary": 0.0,
+          "outages": "",
+          "week": 15
+        },
+        {
+          "base": 2875.704127544384,
+          "exposure": 29646.418400975104,
+          "ordinary": 1339.4662868157902,
+          "outages": "CA-1",
+          "week": 16
+        },
+        {
+          "base": -74186.80504721367,
+          "exposure": 56000.35655756541,
+          "ordinary": -69725.58377721507,
+          "outages": "CA-1",
+          "week": 17
+        }
+      ]
+    },
+    "preventive_four_exception_milp": {
+      "base_increment_usd": -72257.97481579789,
+      "base_shed_mwh": 0.0,
+      "corrective_increment_usd": 10471.355553783955,
+      "exposure_increment_usd": 82729.33036957815,
+      "ordinary_increment_usd": -67352.54574720806,
+      "starts": {
+        "J001": 8,
+        "J002": 10,
+        "J003": 6,
+        "J004": 9,
+        "J005": 7,
+        "J006": 9,
+        "J007": 10,
+        "J008": 11,
+        "J009": 9,
+        "J010": 16
+      },
+      "weeks": [
+        {
+          "base": 0.0,
+          "exposure": 0.0,
+          "ordinary": 0.0,
+          "outages": "",
+          "week": 5
+        },
+        {
+          "base": 233.91087835838835,
+          "exposure": -49.83536293935341,
+          "ordinary": 230.1149177322195,
+          "outages": "B33-1",
+          "week": 6
+        },
+        {
+          "base": -77.25071147677954,
+          "exposure": 13.98891604594968,
+          "ordinary": -77.42641900581657,
+          "outages": "C31-1",
+          "week": 7
+        },
+        {
+          "base": -3002.2364478919626,
+          "exposure": 213.6726897868205,
+          "ordinary": -1636.567157429353,
+          "outages": "A32-1 C31-1",
+          "week": 8
+        },
+        {
+          "base": -8162.958988430793,
+          "exposure": -1670.9159657873001,
+          "ordinary": -8030.4317933302655,
+          "outages": "A32-1 B33-2 C31-2 AB2",
+          "week": 9
+        },
+        {
+          "base": 10897.852160346789,
+          "exposure": -1418.7876650995486,
+          "ordinary": 11404.432584111628,
+          "outages": "A32-2 B33-2 C31-2 A15 AB2",
+          "week": 10
+        },
+        {
+          "base": 6.490154191851616e-09,
+          "exposure": -9.63760941608625,
+          "ordinary": 62.42992117104336,
+          "outages": "A32-2 A15 C15",
+          "week": 11
+        },
+        {
+          "base": -836.1907870459363,
+          "exposure": 4.070408447132024,
+          "ordinary": -851.9053453807355,
+          "outages": "A15 C15",
+          "week": 12
+        },
+        {
+          "base": 5.195033736526966e-09,
+          "exposure": 2.3312907160288887e-11,
+          "ordinary": -67.07496467749297,
+          "outages": "C15",
+          "week": 13
+        },
+        {
+          "base": 0.0,
+          "exposure": 0.0,
+          "ordinary": 0.0,
+          "outages": "",
+          "week": 14
+        },
+        {
+          "base": 0.0,
+          "exposure": 0.0,
+          "ordinary": 0.0,
+          "outages": "",
+          "week": 15
+        },
+        {
+          "base": 2875.704127544384,
+          "exposure": 29646.418400975104,
+          "ordinary": 1339.4662868157902,
+          "outages": "CA-1",
+          "week": 16
+        },
+        {
+          "base": -74186.80504721367,
+          "exposure": 56000.35655756541,
+          "ordinary": -69725.58377721507,
+          "outages": "CA-1",
+          "week": 17
+        }
+      ]
+    }
+  },
+  "configurations": 586,
+  "corrective_lp_solves": 3974,
+  "excluded_configurations": 0,
+  "full_hour_corrective": {
+    "corrective_milp": {
+      "base_increment_usd": 102335.8483458301,
+      "base_shed_mwh": 5.684341886080802e-14,
+      "corrective_increment_usd": 189322.6998645268,
+      "exposure_increment_usd": 86986.8515186967,
+      "hours": 1512
+    },
+    "ordinary_network_milp": {
+      "base_increment_usd": 90193.61626690038,
+      "base_shed_mwh": 5.684341886080802e-14,
+      "corrective_increment_usd": 185156.75789869507,
+      "exposure_increment_usd": 94963.14163179469,
+      "hours": 1512
+    },
+    "preventive_four_exception_milp": {
+      "base_increment_usd": 81936.21444092336,
+      "base_shed_mwh": 0.0,
+      "corrective_increment_usd": 143974.54836187203,
+      "exposure_increment_usd": 62038.33392094866,
+      "hours": 1680
+    }
+  },
+  "independent_recheck_corrective_calendar": {
+    "max_island_imbalance_mw": 2.1941559680271894e-11,
+    "max_objective_diff_usd_per_h": 0.0,
+    "max_post_contingency_overload_mw": 2.319211489520967e-11,
+    "states": 39
+  },
+  "ordinary_full_hour_replay": {
+    "corrective_milp": {
+      "incremental_cost_usd": 102028.93510276933,
+      "network_feasible": true,
+      "resolution": "all_8736_hours",
+      "shed_mwh": 0.0
+    }
+  },
+  "pricing_seconds": 23.583917041076347,
+  "representative_states": 1875,
+  "seconds": 119.16699458309449,
+  "solver": {
+    "active_weeks": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "activity_variables": 130,
+    "allow_shedding": false,
+    "constraints": 322,
+    "continuous_variables": 716,
+    "has_incumbent": true,
+    "incumbent_incremental_usd": -24229.389715112746,
+    "instance_manifest_sha256": "eb6fc5ae0ad29307d0c60d4d74f1f9e6272e760dab7919bba1cc541beac0f784",
+    "lower_bound_incremental_usd": -24229.389715112746,
+    "max_binary_fractionality": 0.0,
+    "max_bound_violation": 0.0,
+    "max_row_violation": 0.0,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "mip_nodes": 1,
+    "model": "network_coupled_configuration",
+    "n_minus_one": false,
+    "numpy_version": "2.3.5",
+    "objective_unit": "USD_above_intact_network_baseline",
+    "reported_mip_gap": 0.0,
+    "representative_hours_optimized": 39,
+    "requested_relative_gap": 1e-06,
+    "scipy_version": "1.17.0",
+    "solve_seconds": 0.005813291994854808,
+    "source_revision": "3ece0d3725c844056132393ee252b3083dd4eab4",
+    "start_binaries": 46,
+    "status": 0,
+    "success": true,
+    "time_limit_seconds": 120.0
+  }
+}

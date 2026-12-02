@@ -1,0 +1,1281 @@
+{
+  "assumptions": {
+    "base_ratings": "continuous",
+    "base_shedding": "allowed at VOLL",
+    "contingencies": "every in-service AC branch, no exceptions",
+    "corrective_actions": "bus load shedding r>=0 and generator runback d>=0 (no upward redispatch, HVDC fixed)",
+    "failure_probability": "Perm OutRate (outages/year, branch.csv) / 8760 per hour",
+    "hours": "peak-demand hour plus 156 representative hours (weights sum 8736)",
+    "post_contingency_ratings": "LTE",
+    "shed_duration_charged_hours": 1,
+    "time_zone": "source-local (RTS-GMLC), no DST",
+    "voll_usd_per_mwh": 10000.0
+  },
+  "branch_study": {
+    "hours": {
+      "peak": 5726,
+      "representative": 156,
+      "weights_sum": 8736
+    },
+    "independent_checks_peak": {
+      "A10": {
+        "contingencies_checked": 119,
+        "max_island_imbalance_mw": 1.4779288903810084e-12,
+        "max_post_contingency_overload_mw": 5.684341886080801e-13
+      },
+      "A19": {
+        "contingencies_checked": 119,
+        "max_island_imbalance_mw": 5.684341886080801e-13,
+        "max_post_contingency_overload_mw": 2.2737367544323206e-12
+      },
+      "A23": {
+        "contingencies_checked": 119,
+        "max_island_imbalance_mw": 9.094947017729282e-13,
+        "max_post_contingency_overload_mw": 2.0463630789890885e-12
+      },
+      "A3": {
+        "contingencies_checked": 119,
+        "max_island_imbalance_mw": 8.185452315956354e-12,
+        "max_post_contingency_overload_mw": 7.958078640513122e-13
+      },
+      "A4": {
+        "contingencies_checked": 119,
+        "max_island_imbalance_mw": 4.092726157978177e-12,
+        "max_post_contingency_overload_mw": 6.821210263296962e-13
+      },
+      "A5": {
+        "contingencies_checked": 119,
+        "max_island_imbalance_mw": 2.2737367544323206e-12,
+        "max_post_contingency_overload_mw": 4.547473508864641e-13
+      },
+      "A8": {
+        "contingencies_checked": 119,
+        "max_island_imbalance_mw": 5.002220859751105e-12,
+        "max_post_contingency_overload_mw": 7.958078640513122e-13
+      },
+      "A9": {
+        "contingencies_checked": 119,
+        "max_island_imbalance_mw": 5.4569682106375694e-12,
+        "max_post_contingency_overload_mw": 1.0231815394945443e-12
+      },
+      "B10": {
+        "contingencies_checked": 119,
+        "max_island_imbalance_mw": 4.092726157978177e-12,
+        "max_post_contingency_overload_mw": 1.5916157281026244e-12
+      },
+      "B12-1": {
+        "contingencies_checked": 119,
+        "max_island_imbalance_mw": 9.094947017729282e-13,
+        "max_post_contingency_overload_mw": 1.1368683772161603e-12
+      },
+      "B13-2": {
+        "contingencies_checked": 119,
+        "max_island_imbalance_mw": 3.637978807091713e-12,
+        "max_post_contingency_overload_mw": 3.410605131648481e-13
+      },
+      "B19": {
+        "contingencies_checked": 119,
+        "max_island_imbalance_mw": 2.2737367544323206e-12,
+        "max_post_contingency_overload_mw": 1.8189894035458565e-12
+      },
+      "B23": {
+        "contingencies_checked": 119,
+        "max_island_imbalance_mw": 3.183231456205249e-12,
+        "max_post_contingency_overload_mw": 2.0463630789890885e-12
+      },
+      "B3": {
+        "contingencies_checked": 119,
+        "max_island_imbalance_mw": 9.094947017729282e-13,
+        "max_post_contingency_overload_mw": 7.958078640513122e-13
+      },
+      "B4": {
+        "contingencies_checked": 119,
+        "max_island_imbalance_mw": 6.366462912410498e-12,
+        "max_post_contingency_overload_mw": 2.0463630789890885e-12
+      },
+      "B5": {
+        "contingencies_checked": 119,
+        "max_island_imbalance_mw": 8.185452315956354e-12,
+        "max_post_contingency_overload_mw": 1.8189894035458565e-12
+      },
+      "B8": {
+        "contingencies_checked": 119,
+        "max_island_imbalance_mw": 9.094947017729282e-13,
+        "max_post_contingency_overload_mw": 1.5916157281026244e-12
+      },
+      "B9": {
+        "contingencies_checked": 119,
+        "max_island_imbalance_mw": 3.183231456205249e-12,
+        "max_post_contingency_overload_mw": 1.5916157281026244e-12
+      },
+      "C10": {
+        "contingencies_checked": 119,
+        "max_island_imbalance_mw": 4.206412995699793e-12,
+        "max_post_contingency_overload_mw": 9.094947017729282e-13
+      },
+      "C12-1": {
+        "contingencies_checked": 119,
+        "max_island_imbalance_mw": 7.275957614183426e-12,
+        "max_post_contingency_overload_mw": 1.5916157281026244e-12
+      },
+      "C13-2": {
+        "contingencies_checked": 119,
+        "max_island_imbalance_mw": 4.547473508864641e-13,
+        "max_post_contingency_overload_mw": 1.9895196601282805e-13
+      },
+      "C3": {
+        "contingencies_checked": 119,
+        "max_island_imbalance_mw": 9.094947017729282e-13,
+        "max_post_contingency_overload_mw": 1.1368683772161603e-13
+      },
+      "C4": {
+        "contingencies_checked": 119,
+        "max_island_imbalance_mw": 1.3642420526593924e-12,
+        "max_post_contingency_overload_mw": 4.547473508864641e-13
+      },
+      "C5": {
+        "contingencies_checked": 119,
+        "max_island_imbalance_mw": 1.3642420526593924e-12,
+        "max_post_contingency_overload_mw": 1.1368683772161603e-12
+      },
+      "C8": {
+        "contingencies_checked": 119,
+        "max_island_imbalance_mw": 9.094947017729282e-13,
+        "max_post_contingency_overload_mw": 5.684341886080801e-13
+      },
+      "C9": {
+        "contingencies_checked": 119,
+        "max_island_imbalance_mw": 1.8189894035458565e-12,
+        "max_post_contingency_overload_mw": 4.263256414560601e-13
+      },
+      "intact": {
+        "contingencies_checked": 120,
+        "max_island_imbalance_mw": 1.3642420526593924e-12,
+        "max_post_contingency_overload_mw": 3.410605131648481e-13
+      }
+    },
+    "intact": {
+      "annual_exposure_usd": 1101165.9687654793,
+      "annual_security_premium_usd": 226321.417119426,
+      "avg_exposure_usd_per_h": 126.04921803634149,
+      "avg_security_premium_usd_per_h": 25.90675562264492,
+      "peak_base_cost_usd_per_h": 130429.2280951897,
+      "peak_exposure_usd_per_h": 310.50470637323866,
+      "peak_hour_index": 5726,
+      "peak_ordinary_cost_usd_per_h": 130429.22809518981,
+      "peak_shed_by_contingency_mw": {
+        "A11": 32.29811973684218,
+        "A24": 12.71631406902144,
+        "A30": 62.29999999999988,
+        "A34": 62.299999999999784,
+        "AB1": 32.29811973684228,
+        "B11": 119.5891704824561,
+        "B12-1": 75.18715570245615,
+        "B13-2": 75.1871557024561,
+        "C10": 1.6595758392379247,
+        "C11": 125.0,
+        "C12-1": 28.199999999999907,
+        "C13-2": 28.199999999999907,
+        "C20": 7.948371072890367,
+        "C8": 11.817419223146013,
+        "C9": 29.086479398769374
+      }
+    },
+    "lp_solves": 9273,
+    "rows": [
+      {
+        "avg_base_increment_usd_per_h": -0.8261359441628489,
+        "avg_exposure_increment_usd_per_h": 13.532616452130387,
+        "avg_ordinary_increment_usd_per_h": -0.9439978233552516,
+        "avg_total_increment_usd_per_h": 12.706480507967884,
+        "branch_id": "A3",
+        "group": "blocked22",
+        "max_sampled_base_shed_mw": 0.0,
+        "max_sampled_exposure_increment_usd_per_h": 34.567001544359755,
+        "max_sampled_shed_increase_mw": 66.88087580842104,
+        "max_sampled_worst_conditional_shed_mw": 326.6129951796183,
+        "outrate_per_year": 0.33,
+        "peak_base_increment_usd_per_h": 9.866954601413454,
+        "peak_base_shed_mw": 0.0,
+        "peak_exposure_increment_usd_per_h": 24.432487715640548,
+        "peak_hour_index": 5726,
+        "peak_ordinary_increment_usd_per_h": 1.3533281162381172e-09,
+        "peak_shed_increase_mw": 65.15066798947367,
+        "peak_total_increment_usd_per_h": 34.29944231707486,
+        "peak_worst_conditional_shed_mw": 124.99999999999994,
+        "peak_worst_contingency": "C11"
+      },
+      {
+        "avg_base_increment_usd_per_h": -0.2770250504127905,
+        "avg_exposure_increment_usd_per_h": 12.103150069281341,
+        "avg_ordinary_increment_usd_per_h": -0.29299355355978524,
+        "avg_total_increment_usd_per_h": 11.82612501886881,
+        "branch_id": "A4",
+        "group": "blocked22",
+        "max_sampled_base_shed_mw": 1.4210854715202004e-14,
+        "max_sampled_exposure_increment_usd_per_h": 26.916181466186046,
+        "max_sampled_shed_increase_mw": 65.49604156771932,
+        "max_sampled_worst_conditional_shed_mw": 326.18761516591525,
+        "outrate_per_year": 0.39,
+        "peak_base_increment_usd_per_h": 8.731149137020111e-11,
+        "peak_base_shed_mw": 0.0,
+        "peak_exposure_increment_usd_per_h": 21.725891847775358,
+        "peak_hour_index": 5726,
+        "peak_ordinary_increment_usd_per_h": -9.167706593871117e-10,
+        "peak_shed_increase_mw": 50.6035131157895,
+        "peak_total_increment_usd_per_h": 21.72589184786193,
+        "peak_worst_conditional_shed_mw": 125.00000000000001,
+        "peak_worst_contingency": "C11"
+      },
+      {
+        "avg_base_increment_usd_per_h": -0.4771847945752478,
+        "avg_exposure_increment_usd_per_h": 25.385719533909672,
+        "avg_ordinary_increment_usd_per_h": -0.5190269498075543,
+        "avg_total_increment_usd_per_h": 24.908534739334325,
+        "branch_id": "A5",
+        "group": "blocked22",
+        "max_sampled_base_shed_mw": 0.0,
+        "max_sampled_exposure_increment_usd_per_h": 48.27426776268669,
+        "max_sampled_shed_increase_mw": 128.10984661894736,
+        "max_sampled_worst_conditional_shed_mw": 326.40610199187336,
+        "outrate_per_year": 0.48,
+        "peak_base_increment_usd_per_h": 4.018609314342029,
+        "peak_base_shed_mw": 0.0,
+        "peak_exposure_increment_usd_per_h": 47.50475101194155,
+        "peak_hour_index": 5726,
+        "peak_ordinary_increment_usd_per_h": 2.5756889954209328e-09,
+        "peak_shed_increase_mw": 124.7956457263158,
+        "peak_total_increment_usd_per_h": 51.52336032628955,
+        "peak_worst_conditional_shed_mw": 124.99999999999997,
+        "peak_worst_contingency": "C11"
+      },
+      {
+        "avg_base_increment_usd_per_h": -0.18885831108740747,
+        "avg_exposure_increment_usd_per_h": 12.75973328260064,
+        "avg_ordinary_increment_usd_per_h": -0.20308640307061773,
+        "avg_total_increment_usd_per_h": 12.570874971513152,
+        "branch_id": "A8",
+        "group": "blocked22",
+        "max_sampled_base_shed_mw": 0.0,
+        "max_sampled_exposure_increment_usd_per_h": 29.159196588368147,
+        "max_sampled_shed_increase_mw": 65.49604156771929,
+        "max_sampled_worst_conditional_shed_mw": 326.15448115329997,
+        "outrate_per_year": 0.36,
+        "peak_base_increment_usd_per_h": 1.1641532182693481e-10,
+        "peak_base_shed_mw": 0.0,
+        "peak_exposure_increment_usd_per_h": 22.560280023737505,
+        "peak_hour_index": 5726,
+        "peak_ordinary_increment_usd_per_h": -4.802132025361061e-10,
+        "peak_shed_increase_mw": 50.60351311578948,
+        "peak_total_increment_usd_per_h": 22.560280023841187,
+        "peak_worst_conditional_shed_mw": 125.00000000000001,
+        "peak_worst_contingency": "C11"
+      },
+      {
+        "avg_base_increment_usd_per_h": -0.7289671963347125,
+        "avg_exposure_increment_usd_per_h": 13.037776007704691,
+        "avg_ordinary_increment_usd_per_h": -0.8294573156315161,
+        "avg_total_increment_usd_per_h": 12.308808811369783,
+        "branch_id": "A9",
+        "group": "blocked22",
+        "max_sampled_base_shed_mw": 0.0,
+        "max_sampled_exposure_increment_usd_per_h": 27.492661417695672,
+        "max_sampled_shed_increase_mw": 66.88087580842105,
+        "max_sampled_worst_conditional_shed_mw": 326.31834991269614,
+        "outrate_per_year": 0.34,
+        "peak_base_increment_usd_per_h": 0.6884249862778233,
+        "peak_base_shed_mw": 0.0,
+        "peak_exposure_increment_usd_per_h": 25.892906584559455,
+        "peak_hour_index": 5726,
+        "peak_ordinary_increment_usd_per_h": 2.2118911147117615e-09,
+        "peak_shed_increase_mw": 65.15066798947369,
+        "peak_total_increment_usd_per_h": 26.581331570851034,
+        "peak_worst_conditional_shed_mw": 124.99999999999997,
+        "peak_worst_contingency": "C11"
+      },
+      {
+        "avg_base_increment_usd_per_h": -0.30379044205619926,
+        "avg_exposure_increment_usd_per_h": 36.04391531554517,
+        "avg_ordinary_increment_usd_per_h": -0.350329139860002,
+        "avg_total_increment_usd_per_h": 35.74012487348904,
+        "branch_id": "A10",
+        "group": "blocked22",
+        "max_sampled_base_shed_mw": 0.0,
+        "max_sampled_exposure_increment_usd_per_h": 70.18223378289883,
+        "max_sampled_shed_increase_mw": 128.10984661894733,
+        "max_sampled_worst_conditional_shed_mw": 325.9705421846639,
+        "outrate_per_year": 0.33,
+        "peak_base_increment_usd_per_h": 1.4551915228366852e-11,
+        "peak_base_shed_mw": 0.0,
+        "peak_exposure_increment_usd_per_h": 66.38667763287094,
+        "peak_hour_index": 5726,
+        "peak_ordinary_increment_usd_per_h": -2.6193447411060333e-10,
+        "peak_shed_increase_mw": 124.79564572631577,
+        "peak_total_increment_usd_per_h": 66.38667763287958,
+        "peak_worst_conditional_shed_mw": 124.99999999999997,
+        "peak_worst_contingency": "C11"
+      },
+      {
+        "avg_base_increment_usd_per_h": -3.049843705402831,
+        "avg_exposure_increment_usd_per_h": 53.819207037520236,
+        "avg_ordinary_increment_usd_per_h": -3.501683078062311,
+        "avg_total_increment_usd_per_h": 50.76936333211693,
+        "branch_id": "A19",
+        "group": "blocked22",
+        "max_sampled_base_shed_mw": 0.0,
+        "max_sampled_exposure_increment_usd_per_h": 359.19507848617303,
+        "max_sampled_shed_increase_mw": 265.44908020534876,
+        "max_sampled_worst_conditional_shed_mw": 344.5418435648948,
+        "outrate_per_year": 0.39,
+        "peak_base_increment_usd_per_h": 76.4488459082786,
+        "peak_base_shed_mw": 0.0,
+        "peak_exposure_increment_usd_per_h": 92.90557577481576,
+        "peak_hour_index": 5726,
+        "peak_ordinary_increment_usd_per_h": 4.3655745685100555e-11,
+        "peak_shed_increase_mw": 178.01731816842107,
+        "peak_total_increment_usd_per_h": 169.35442168309237,
+        "peak_worst_conditional_shed_mw": 178.01731816842107,
+        "peak_worst_contingency": "A23"
+      },
+      {
+        "avg_base_increment_usd_per_h": 14.49047950521624,
+        "avg_exposure_increment_usd_per_h": 68.82618704073153,
+        "avg_ordinary_increment_usd_per_h": 15.082144879485405,
+        "avg_total_increment_usd_per_h": 83.31666654594873,
+        "branch_id": "A23",
+        "group": "blocked22",
+        "max_sampled_base_shed_mw": 0.0,
+        "max_sampled_exposure_increment_usd_per_h": 325.50016688846995,
+        "max_sampled_shed_increase_mw": 283.4660604380373,
+        "max_sampled_worst_conditional_shed_mw": 344.7849925614611,
+        "outrate_per_year": 0.38,
+        "peak_base_increment_usd_per_h": 138.90164902160177,
+        "peak_base_shed_mw": 0.0,
+        "peak_exposure_increment_usd_per_h": 277.60045895300306,
+        "peak_hour_index": 5726,
+        "peak_ordinary_increment_usd_per_h": 132.81420309920213,
+        "peak_shed_increase_mw": 206.7774550150608,
+        "peak_total_increment_usd_per_h": 416.50210797462205,
+        "peak_worst_conditional_shed_mw": 206.7774550150608,
+        "peak_worst_contingency": "A28"
+      },
+      {
+        "avg_base_increment_usd_per_h": -0.010022257253176145,
+        "avg_exposure_increment_usd_per_h": 13.48614880120204,
+        "avg_ordinary_increment_usd_per_h": 0.05340475753426996,
+        "avg_total_increment_usd_per_h": 13.476126543948652,
+        "branch_id": "B3",
+        "group": "blocked22",
+        "max_sampled_base_shed_mw": 0.0,
+        "max_sampled_exposure_increment_usd_per_h": 26.403118895132593,
+        "max_sampled_shed_increase_mw": 67.92664883403509,
+        "max_sampled_worst_conditional_shed_mw": 326.07635311752864,
+        "outrate_per_year": 0.33,
+        "peak_base_increment_usd_per_h": 0.0,
+        "peak_base_shed_mw": 0.0,
+        "peak_exposure_increment_usd_per_h": 26.403118895132593,
+        "peak_hour_index": 5726,
+        "peak_ordinary_increment_usd_per_h": -8.731149137020111e-11,
+        "peak_shed_increase_mw": 67.92664883403509,
+        "peak_total_increment_usd_per_h": 26.403118895133957,
+        "peak_worst_conditional_shed_mw": 125.0,
+        "peak_worst_contingency": "C11"
+      },
+      {
+        "avg_base_increment_usd_per_h": 0.041685416843780944,
+        "avg_exposure_increment_usd_per_h": 14.893988521866753,
+        "avg_ordinary_increment_usd_per_h": 0.04601745640384305,
+        "avg_total_increment_usd_per_h": 14.935673938710258,
+        "branch_id": "B4",
+        "group": "blocked22",
+        "max_sampled_base_shed_mw": 0.0,
+        "max_sampled_exposure_increment_usd_per_h": 29.075731195688377,
+        "max_sampled_shed_increase_mw": 70.79678892561402,
+        "max_sampled_worst_conditional_shed_mw": 326.0932977167759,
+        "outrate_per_year": 0.39,
+        "peak_base_increment_usd_per_h": 1.6007106751203537e-10,
+        "peak_base_shed_mw": 0.0,
+        "peak_exposure_increment_usd_per_h": 29.075731195688377,
+        "peak_hour_index": 5726,
+        "peak_ordinary_increment_usd_per_h": -2.9103830456733704e-10,
+        "peak_shed_increase_mw": 70.79678892561402,
+        "peak_total_increment_usd_per_h": 29.075731195829576,
+        "peak_worst_conditional_shed_mw": 124.99999999999994,
+        "peak_worst_contingency": "C11"
+      },
+      {
+        "avg_base_increment_usd_per_h": -0.0267785656882309,
+        "avg_exposure_increment_usd_per_h": 25.0904636880367,
+        "avg_ordinary_increment_usd_per_h": 0.005660321017696445,
+        "avg_total_increment_usd_per_h": 25.063685122347852,
+        "branch_id": "B5",
+        "group": "blocked22",
+        "max_sampled_base_shed_mw": 1.4210854715202004e-14,
+        "max_sampled_exposure_increment_usd_per_h": 48.93879002192051,
+        "max_sampled_shed_increase_mw": 130.11301748491232,
+        "max_sampled_worst_conditional_shed_mw": 326.13157957920487,
+        "outrate_per_year": 0.48,
+        "peak_base_increment_usd_per_h": 2.1827872842550278e-10,
+        "peak_base_shed_mw": 0.0,
+        "peak_exposure_increment_usd_per_h": 48.93879002192051,
+        "peak_hour_index": 5726,
+        "peak_ordinary_increment_usd_per_h": 4.0745362639427185e-10,
+        "peak_shed_increase_mw": 130.11301748491232,
+        "peak_total_increment_usd_per_h": 48.93879002213362,
+        "peak_worst_conditional_shed_mw": 130.11301748491232,
+        "peak_worst_contingency": "B10"
+      },
+      {
+        "avg_base_increment_usd_per_h": 0.16613136326513095,
+        "avg_exposure_increment_usd_per_h": 16.13674810961565,
+        "avg_ordinary_increment_usd_per_h": 0.14752109334532795,
+        "avg_total_increment_usd_per_h": 16.302879472880544,
+        "branch_id": "B8",
+        "group": "blocked22",
+        "max_sampled_base_shed_mw": 0.0,
+        "max_sampled_exposure_increment_usd_per_h": 31.749752677688946,
+        "max_sampled_shed_increase_mw": 70.79678892561405,
+        "max_sampled_worst_conditional_shed_mw": 325.9840916155571,
+        "outrate_per_year": 0.36,
+        "peak_base_increment_usd_per_h": 0.0,
+        "peak_base_shed_mw": 0.0,
+        "peak_exposure_increment_usd_per_h": 31.749752677688946,
+        "peak_hour_index": 5726,
+        "peak_ordinary_increment_usd_per_h": -1.0186340659856796e-10,
+        "peak_shed_increase_mw": 70.79678892561405,
+        "peak_total_increment_usd_per_h": 31.749752677686047,
+        "peak_worst_conditional_shed_mw": 125.0,
+        "peak_worst_contingency": "C11"
+      },
+      {
+        "avg_base_increment_usd_per_h": 0.3310180222499336,
+        "avg_exposure_increment_usd_per_h": 13.093219676637112,
+        "avg_ordinary_increment_usd_per_h": 0.31469345278706023,
+        "avg_total_increment_usd_per_h": 13.424237698886312,
+        "branch_id": "B9",
+        "group": "blocked22",
+        "max_sampled_base_shed_mw": 0.0,
+        "max_sampled_exposure_increment_usd_per_h": 25.61653198014227,
+        "max_sampled_shed_increase_mw": 67.92664883403508,
+        "max_sampled_worst_conditional_shed_mw": 325.77713604115837,
+        "outrate_per_year": 0.34,
+        "peak_base_increment_usd_per_h": 5.820766091346741e-11,
+        "peak_base_shed_mw": 0.0,
+        "peak_exposure_increment_usd_per_h": 25.61653198014227,
+        "peak_hour_index": 5726,
+        "peak_ordinary_increment_usd_per_h": 2.6193447411060333e-10,
+        "peak_shed_increase_mw": 67.92664883403508,
+        "peak_total_increment_usd_per_h": 25.616531980209402,
+        "peak_worst_conditional_shed_mw": 125.0,
+        "peak_worst_contingency": "C11"
+      },
+      {
+        "avg_base_increment_usd_per_h": 0.4782225282535742,
+        "avg_exposure_increment_usd_per_h": 36.505869375361996,
+        "avg_ordinary_increment_usd_per_h": 0.41186895856715383,
+        "avg_total_increment_usd_per_h": 36.98409190361495,
+        "branch_id": "B10",
+        "group": "blocked22",
+        "max_sampled_base_shed_mw": 0.0,
+        "max_sampled_exposure_increment_usd_per_h": 71.43934677732977,
+        "max_sampled_shed_increase_mw": 130.1130174849123,
+        "max_sampled_worst_conditional_shed_mw": 325.6884153279381,
+        "outrate_per_year": 0.33,
+        "peak_base_increment_usd_per_h": 8.731149137020111e-11,
+        "peak_base_shed_mw": 0.0,
+        "peak_exposure_increment_usd_per_h": 71.43934677732977,
+        "peak_hour_index": 5726,
+        "peak_ordinary_increment_usd_per_h": -1.8917489796876907e-10,
+        "peak_shed_increase_mw": 130.1130174849123,
+        "peak_total_increment_usd_per_h": 71.43934677740617,
+        "peak_worst_conditional_shed_mw": 130.1130174849123,
+        "peak_worst_contingency": "B5"
+      },
+      {
+        "avg_base_increment_usd_per_h": -3.6182589693855465,
+        "avg_exposure_increment_usd_per_h": 40.75732257062007,
+        "avg_ordinary_increment_usd_per_h": -3.523215516766673,
+        "avg_total_increment_usd_per_h": 37.13906360123457,
+        "branch_id": "B19",
+        "group": "blocked22",
+        "max_sampled_base_shed_mw": 0.0,
+        "max_sampled_exposure_increment_usd_per_h": 94.30965427603553,
+        "max_sampled_shed_increase_mw": 185.60239258877192,
+        "max_sampled_worst_conditional_shed_mw": 329.3446426489275,
+        "outrate_per_year": 0.39,
+        "peak_base_increment_usd_per_h": -7.275957614183426e-11,
+        "peak_base_shed_mw": 0.0,
+        "peak_exposure_increment_usd_per_h": 94.30965427603553,
+        "peak_hour_index": 5726,
+        "peak_ordinary_increment_usd_per_h": -1.8917489796876907e-10,
+        "peak_shed_increase_mw": 185.60239258877192,
+        "peak_total_increment_usd_per_h": 94.30965427594492,
+        "peak_worst_conditional_shed_mw": 185.60239258877192,
+        "peak_worst_contingency": "B23"
+      },
+      {
+        "avg_base_increment_usd_per_h": -6.084812796463315,
+        "avg_exposure_increment_usd_per_h": 42.31634598851639,
+        "avg_ordinary_increment_usd_per_h": -5.689789879446667,
+        "avg_total_increment_usd_per_h": 36.23153319205243,
+        "branch_id": "B23",
+        "group": "blocked22",
+        "max_sampled_base_shed_mw": 0.0,
+        "max_sampled_exposure_increment_usd_per_h": 104.5128922879021,
+        "max_sampled_shed_increase_mw": 185.60239258877195,
+        "max_sampled_worst_conditional_shed_mw": 331.9743335982576,
+        "outrate_per_year": 0.38,
+        "peak_base_increment_usd_per_h": 25.979396814960637,
+        "peak_base_shed_mw": 0.0,
+        "peak_exposure_increment_usd_per_h": 99.333635351949,
+        "peak_hour_index": 5726,
+        "peak_ordinary_increment_usd_per_h": -1.3096723705530167e-10,
+        "peak_shed_increase_mw": 185.60239258877195,
+        "peak_total_increment_usd_per_h": 125.3130321669305,
+        "peak_worst_conditional_shed_mw": 185.60239258877195,
+        "peak_worst_contingency": "B19"
+      },
+      {
+        "avg_base_increment_usd_per_h": 41.661135131505134,
+        "avg_exposure_increment_usd_per_h": 15.645919097167626,
+        "avg_ordinary_increment_usd_per_h": 41.61782939970168,
+        "avg_total_increment_usd_per_h": 57.30705422867243,
+        "branch_id": "C3",
+        "group": "blocked22",
+        "max_sampled_base_shed_mw": 0.0,
+        "max_sampled_exposure_increment_usd_per_h": 64.59662279485735,
+        "max_sampled_shed_increase_mw": 59.69076240912278,
+        "max_sampled_worst_conditional_shed_mw": 328.6683554579509,
+        "outrate_per_year": 0.33,
+        "peak_base_increment_usd_per_h": 463.605396099927,
+        "peak_base_shed_mw": 0.0,
+        "peak_exposure_increment_usd_per_h": 59.192117039252935,
+        "peak_hour_index": 5726,
+        "peak_ordinary_increment_usd_per_h": 459.2033305791265,
+        "peak_shed_increase_mw": 41.9135206012306,
+        "peak_total_increment_usd_per_h": 522.7975131391577,
+        "peak_worst_conditional_shed_mw": 125.0,
+        "peak_worst_contingency": "C11"
+      },
+      {
+        "avg_base_increment_usd_per_h": -53.67571844308481,
+        "avg_exposure_increment_usd_per_h": 17.045965780392855,
+        "avg_ordinary_increment_usd_per_h": -53.61183407812255,
+        "avg_total_increment_usd_per_h": -36.629752662692766,
+        "branch_id": "C4",
+        "group": "blocked22",
+        "max_sampled_base_shed_mw": 1.4210854715202004e-14,
+        "max_sampled_exposure_increment_usd_per_h": 98.38050841936166,
+        "max_sampled_shed_increase_mw": 67.25598551348482,
+        "max_sampled_worst_conditional_shed_mw": 323.34626976190947,
+        "outrate_per_year": 0.39,
+        "peak_base_increment_usd_per_h": 271.8595137996308,
+        "peak_base_shed_mw": 0.0,
+        "peak_exposure_increment_usd_per_h": 89.38124026576605,
+        "peak_hour_index": 5726,
+        "peak_ordinary_increment_usd_per_h": 267.7343436959927,
+        "peak_shed_increase_mw": 62.182580776854,
+        "peak_total_increment_usd_per_h": 361.2407540654094,
+        "peak_worst_conditional_shed_mw": 124.99999999999994,
+        "peak_worst_contingency": "C11"
+      },
+      {
+        "avg_base_increment_usd_per_h": 19.915774830055817,
+        "avg_exposure_increment_usd_per_h": 27.561154549600904,
+        "avg_ordinary_increment_usd_per_h": 19.96227288101443,
+        "avg_total_increment_usd_per_h": 47.47692937965524,
+        "branch_id": "C5",
+        "group": "blocked22",
+        "max_sampled_base_shed_mw": 1.4210854715202004e-14,
+        "max_sampled_exposure_increment_usd_per_h": 53.043734302033045,
+        "max_sampled_shed_increase_mw": 134.3404241607621,
+        "max_sampled_worst_conditional_shed_mw": 353.7538684372472,
+        "outrate_per_year": 0.48,
+        "peak_base_increment_usd_per_h": 0.0,
+        "peak_base_shed_mw": 0.0,
+        "peak_exposure_increment_usd_per_h": 39.01300596846704,
+        "peak_hour_index": 5726,
+        "peak_ordinary_increment_usd_per_h": -4.802132025361061e-10,
+        "peak_shed_increase_mw": 134.3404241607621,
+        "peak_total_increment_usd_per_h": 39.013005968459765,
+        "peak_worst_conditional_shed_mw": 136.00000000000003,
+        "peak_worst_contingency": "C10"
+      },
+      {
+        "avg_base_increment_usd_per_h": -140.3187798552404,
+        "avg_exposure_increment_usd_per_h": 25.342243929583457,
+        "avg_ordinary_increment_usd_per_h": -140.5011932237067,
+        "avg_total_increment_usd_per_h": -114.97653592565703,
+        "branch_id": "C8",
+        "group": "blocked22",
+        "max_sampled_base_shed_mw": 0.0,
+        "max_sampled_exposure_increment_usd_per_h": 132.13565138942238,
+        "max_sampled_shed_increase_mw": 114.00000000000028,
+        "max_sampled_worst_conditional_shed_mw": 321.15457834075835,
+        "outrate_per_year": 0.36,
+        "peak_base_increment_usd_per_h": 1229.5259517205122,
+        "peak_base_shed_mw": 0.0,
+        "peak_exposure_increment_usd_per_h": 126.0211313919981,
+        "peak_hour_index": 5726,
+        "peak_ordinary_increment_usd_per_h": 1225.1009838443715,
+        "peak_shed_increase_mw": 114.00000000000028,
+        "peak_total_increment_usd_per_h": 1355.547083112484,
+        "peak_worst_conditional_shed_mw": 125.0,
+        "peak_worst_contingency": "C11"
+      },
+      {
+        "avg_base_increment_usd_per_h": -2.328128126019271,
+        "avg_exposure_increment_usd_per_h": 17.40600616638103,
+        "avg_ordinary_increment_usd_per_h": -2.3494279214053697,
+        "avg_total_increment_usd_per_h": 15.077878040361611,
+        "branch_id": "C9",
+        "group": "blocked22",
+        "max_sampled_base_shed_mw": 0.0,
+        "max_sampled_exposure_increment_usd_per_h": 75.52221782821138,
+        "max_sampled_shed_increase_mw": 71.0,
+        "max_sampled_worst_conditional_shed_mw": 325.5104240736065,
+        "outrate_per_year": 0.34,
+        "peak_base_increment_usd_per_h": 1525.230149613606,
+        "peak_base_shed_mw": 0.0,
+        "peak_exposure_increment_usd_per_h": 51.199387784511885,
+        "peak_hour_index": 5726,
+        "peak_ordinary_increment_usd_per_h": 1524.3625094257877,
+        "peak_shed_increase_mw": 71.0,
+        "peak_total_increment_usd_per_h": 1576.429537398115,
+        "peak_worst_conditional_shed_mw": 125.00000000000003,
+        "peak_worst_contingency": "C11"
+      },
+      {
+        "avg_base_increment_usd_per_h": -40.026472677785364,
+        "avg_exposure_increment_usd_per_h": 45.823800815370355,
+        "avg_ordinary_increment_usd_per_h": -40.18940016055388,
+        "avg_total_increment_usd_per_h": 5.79732813758457,
+        "branch_id": "C10",
+        "group": "blocked22",
+        "max_sampled_base_shed_mw": 0.0,
+        "max_sampled_exposure_increment_usd_per_h": 175.71401123425954,
+        "max_sampled_shed_increase_mw": 136.0,
+        "max_sampled_worst_conditional_shed_mw": 321.36615716082446,
+        "outrate_per_year": 0.33,
+        "peak_base_increment_usd_per_h": 933.6535925019125,
+        "peak_base_shed_mw": 0.0,
+        "peak_exposure_increment_usd_per_h": 175.71401123425954,
+        "peak_hour_index": 5726,
+        "peak_ordinary_increment_usd_per_h": 931.519786470104,
+        "peak_shed_increase_mw": 136.0,
+        "peak_total_increment_usd_per_h": 1109.3676037361874,
+        "peak_worst_conditional_shed_mw": 136.0,
+        "peak_worst_contingency": "C5"
+      },
+      {
+        "avg_base_increment_usd_per_h": 130.13073361059887,
+        "avg_exposure_increment_usd_per_h": 61.03184734775527,
+        "avg_ordinary_increment_usd_per_h": 130.20387785115298,
+        "avg_total_increment_usd_per_h": 191.16258095835315,
+        "branch_id": "B12-1",
+        "group": "pocket4",
+        "max_sampled_base_shed_mw": 0.0,
+        "max_sampled_exposure_increment_usd_per_h": 87.3379774714746,
+        "max_sampled_shed_increase_mw": 175.00000000000003,
+        "max_sampled_worst_conditional_shed_mw": 326.43630283377945,
+        "outrate_per_year": 0.44,
+        "peak_base_increment_usd_per_h": 1467.4280472547398,
+        "peak_base_shed_mw": 0.0,
+        "peak_exposure_increment_usd_per_h": -25.065269638048562,
+        "peak_hour_index": 5726,
+        "peak_ordinary_increment_usd_per_h": 1467.42804725538,
+        "peak_shed_increase_mw": 99.81284429754393,
+        "peak_total_increment_usd_per_h": 1442.3627776166686,
+        "peak_worst_conditional_shed_mw": 175.00000000000003,
+        "peak_worst_contingency": "B13-2"
+      },
+      {
+        "avg_base_increment_usd_per_h": 130.69040247497057,
+        "avg_exposure_increment_usd_per_h": 61.035657588632134,
+        "avg_ordinary_increment_usd_per_h": 130.6579020359284,
+        "avg_total_increment_usd_per_h": 191.72606006360178,
+        "branch_id": "B13-2",
+        "group": "pocket4",
+        "max_sampled_base_shed_mw": 0.0,
+        "max_sampled_exposure_increment_usd_per_h": 87.77101414108597,
+        "max_sampled_shed_increase_mw": 175.0,
+        "max_sampled_worst_conditional_shed_mw": 325.94797466125783,
+        "outrate_per_year": 0.44,
+        "peak_base_increment_usd_per_h": 1467.4280472546525,
+        "peak_base_shed_mw": 0.0,
+        "peak_exposure_increment_usd_per_h": -24.914790152369164,
+        "peak_hour_index": 5726,
+        "peak_ordinary_increment_usd_per_h": 1467.428047255351,
+        "peak_shed_increase_mw": 99.81284429754385,
+        "peak_total_increment_usd_per_h": 1442.5132571022696,
+        "peak_worst_conditional_shed_mw": 175.0,
+        "peak_worst_contingency": "B12-1"
+      },
+      {
+        "avg_base_increment_usd_per_h": -113.74853352891634,
+        "avg_exposure_increment_usd_per_h": 68.91443291123169,
+        "avg_ordinary_increment_usd_per_h": -113.38673367814074,
+        "avg_total_increment_usd_per_h": -44.834100617685976,
+        "branch_id": "C12-1",
+        "group": "pocket4",
+        "max_sampled_base_shed_mw": 0.0,
+        "max_sampled_exposure_increment_usd_per_h": 126.5215704004842,
+        "max_sampled_shed_increase_mw": 175.00000000000003,
+        "max_sampled_worst_conditional_shed_mw": 318.8011002180252,
+        "outrate_per_year": 0.44,
+        "peak_base_increment_usd_per_h": 600.9132513849618,
+        "peak_base_shed_mw": 0.0,
+        "peak_exposure_increment_usd_per_h": 40.981139269516746,
+        "peak_hour_index": 5726,
+        "peak_ordinary_increment_usd_per_h": 600.913251384598,
+        "peak_shed_increase_mw": 146.80000000000013,
+        "peak_total_increment_usd_per_h": 641.8943906544737,
+        "peak_worst_conditional_shed_mw": 175.00000000000003,
+        "peak_worst_contingency": "C13-2"
+      },
+      {
+        "avg_base_increment_usd_per_h": 102.1113593545675,
+        "avg_exposure_increment_usd_per_h": 62.90622355711157,
+        "avg_ordinary_increment_usd_per_h": 102.45604529215656,
+        "avg_total_increment_usd_per_h": 165.0175829116795,
+        "branch_id": "C13-2",
+        "group": "pocket4",
+        "max_sampled_base_shed_mw": 0.0,
+        "max_sampled_exposure_increment_usd_per_h": 89.05582990781568,
+        "max_sampled_shed_increase_mw": 175.00000000000003,
+        "max_sampled_worst_conditional_shed_mw": 317.3075357273663,
+        "outrate_per_year": 0.44,
+        "peak_base_increment_usd_per_h": 628.8033368781762,
+        "peak_base_shed_mw": 0.0,
+        "peak_exposure_increment_usd_per_h": 56.61848639595581,
+        "peak_hour_index": 5726,
+        "peak_ordinary_increment_usd_per_h": 611.3263580325874,
+        "peak_shed_increase_mw": 146.80000000000013,
+        "peak_total_increment_usd_per_h": 685.4218232740968,
+        "peak_worst_conditional_shed_mw": 175.00000000000003,
+        "peak_worst_contingency": "C12-1"
+      }
+    ],
+    "seconds": 62.894416374969296
+  },
+  "budget": {
+    "by_conditional_shed_cap": [
+      {
+        "cap_mw": 50,
+        "maintainable_all_sampled_hours": 0,
+        "maintainable_peak": 1
+      },
+      {
+        "cap_mw": 100,
+        "maintainable_all_sampled_hours": 11,
+        "maintainable_peak": 11
+      },
+      {
+        "cap_mw": 150,
+        "maintainable_all_sampled_hours": 18,
+        "maintainable_peak": 18
+      },
+      {
+        "cap_mw": 200,
+        "maintainable_all_sampled_hours": 20,
+        "maintainable_peak": 21
+      },
+      {
+        "cap_mw": 250,
+        "maintainable_all_sampled_hours": 20,
+        "maintainable_peak": 22
+      },
+      {
+        "cap_mw": 300,
+        "maintainable_all_sampled_hours": 22,
+        "maintainable_peak": 22
+      },
+      {
+        "cap_mw": 400,
+        "maintainable_all_sampled_hours": 22,
+        "maintainable_peak": 22
+      }
+    ],
+    "by_expected_exposure_budget": [
+      {
+        "budget_usd_per_h": 10,
+        "maintainable_all_sampled_hours": 0,
+        "maintainable_peak": 0
+      },
+      {
+        "budget_usd_per_h": 20,
+        "maintainable_all_sampled_hours": 0,
+        "maintainable_peak": 0
+      },
+      {
+        "budget_usd_per_h": 30,
+        "maintainable_all_sampled_hours": 6,
+        "maintainable_peak": 7
+      },
+      {
+        "budget_usd_per_h": 50,
+        "maintainable_all_sampled_hours": 10,
+        "maintainable_peak": 11
+      },
+      {
+        "budget_usd_per_h": 75,
+        "maintainable_all_sampled_hours": 14,
+        "maintainable_peak": 15
+      },
+      {
+        "budget_usd_per_h": 100,
+        "maintainable_all_sampled_hours": 17,
+        "maintainable_peak": 19
+      },
+      {
+        "budget_usd_per_h": 150,
+        "maintainable_all_sampled_hours": 19,
+        "maintainable_peak": 20
+      },
+      {
+        "budget_usd_per_h": 200,
+        "maintainable_all_sampled_hours": 20,
+        "maintainable_peak": 21
+      },
+      {
+        "budget_usd_per_h": 300,
+        "maintainable_all_sampled_hours": 20,
+        "maintainable_peak": 22
+      },
+      {
+        "budget_usd_per_h": 500,
+        "maintainable_all_sampled_hours": 22,
+        "maintainable_peak": 22
+      }
+    ]
+  },
+  "calendar_study": {
+    "active_weeks_intact_exposure_usd": 259660.06621356987,
+    "active_weeks_intact_security_premium_usd": 68343.56693974425,
+    "calendars": {
+      "corrective_milp": {
+        "base_increment_usd": -138305.17880513374,
+        "base_shed_mwh": 0.0,
+        "corrective_increment_usd": -24229.38971511093,
+        "exposure_increment_usd": 114075.78909001901,
+        "ordinary_increment_usd": -140611.7257365552,
+        "starts": {
+          "J001": 7,
+          "J002": 7,
+          "J003": 6,
+          "J004": 10,
+          "J005": 6,
+          "J006": 10,
+          "J007": 10,
+          "J008": 10,
+          "J009": 9,
+          "J010": 16
+        },
+        "weeks": [
+          {
+            "base": 0.0,
+            "exposure": 0.0,
+            "ordinary": 0.0,
+            "outages": "",
+            "week": 5
+          },
+          {
+            "base": 1052.3246039943074,
+            "exposure": 1035.7161376896572,
+            "ordinary": 1047.2916480908643,
+            "outages": "B33-1 C31-1",
+            "week": 6
+          },
+          {
+            "base": -31582.145895311027,
+            "exposure": 13644.756554610474,
+            "ordinary": -37126.82140884647,
+            "outages": "A32-1 A32-2 C31-1",
+            "week": 7
+          },
+          {
+            "base": -33571.86038667676,
+            "exposure": 16079.088530194902,
+            "ordinary": -34347.676421649914,
+            "outages": "A32-1 A32-2",
+            "week": 8
+          },
+          {
+            "base": -8980.015387807747,
+            "exposure": -2082.5359420228197,
+            "ordinary": -8346.306567969928,
+            "outages": "AB2",
+            "week": 9
+          },
+          {
+            "base": 6923.809967381355,
+            "exposure": -252.4453022300648,
+            "ordinary": 7428.6958114092795,
+            "outages": "B33-2 C31-2 A15 C15 AB2",
+            "week": 10
+          },
+          {
+            "base": 1.3387762010097504e-09,
+            "exposure": 0.36374478922127196,
+            "ordinary": -28.88596180905006,
+            "outages": "B33-2 C31-2 A15 C15",
+            "week": 11
+          },
+          {
+            "base": -836.1907870459363,
+            "exposure": 4.070408447132024,
+            "ordinary": -851.9053453807355,
+            "outages": "A15 C15",
+            "week": 12
+          },
+          {
+            "base": 0.0,
+            "exposure": 0.0,
+            "ordinary": 0.0,
+            "outages": "",
+            "week": 13
+          },
+          {
+            "base": 0.0,
+            "exposure": 0.0,
+            "ordinary": 0.0,
+            "outages": "",
+            "week": 14
+          },
+          {
+            "base": 0.0,
+            "exposure": 0.0,
+            "ordinary": 0.0,
+            "outages": "",
+            "week": 15
+          },
+          {
+            "base": 2875.704127544384,
+            "exposure": 29646.418400975104,
+            "ordinary": 1339.4662868157902,
+            "outages": "CA-1",
+            "week": 16
+          },
+          {
+            "base": -74186.80504721367,
+            "exposure": 56000.35655756541,
+            "ordinary": -69725.58377721507,
+            "outages": "CA-1",
+            "week": 17
+          }
+        ]
+      },
+      "ordinary_network_milp": {
+        "base_increment_usd": -142090.95646805834,
+        "base_shed_mwh": 0.0,
+        "corrective_increment_usd": -18513.90336222785,
+        "exposure_increment_usd": 123577.05310582816,
+        "ordinary_increment_usd": -147705.57612630917,
+        "starts": {
+          "J001": 7,
+          "J002": 7,
+          "J003": 10,
+          "J004": 10,
+          "J005": 6,
+          "J006": 11,
+          "J007": 11,
+          "J008": 11,
+          "J009": 11,
+          "J010": 16
+        },
+        "weeks": [
+          {
+            "base": 0.0,
+            "exposure": 0.0,
+            "ordinary": 0.0,
+            "outages": "",
+            "week": 5
+          },
+          {
+            "base": 1296.0921476508179,
+            "exposure": 1100.6023431664594,
+            "ordinary": 1294.8032230090284,
+            "outages": "C31-1",
+            "week": 6
+          },
+          {
+            "base": -31582.145895311027,
+            "exposure": 13644.756554610474,
+            "ordinary": -37126.82140884647,
+            "outages": "A32-1 A32-2 C31-1",
+            "week": 7
+          },
+          {
+            "base": -33571.86038667676,
+            "exposure": 16079.088530194902,
+            "ordinary": -34347.676421649914,
+            "outages": "A32-1 A32-2",
+            "week": 8
+          },
+          {
+            "base": 0.0,
+            "exposure": 0.0,
+            "ordinary": 0.0,
+            "outages": "",
+            "week": 9
+          },
+          {
+            "base": -10567.782632636166,
+            "exposure": 7642.905559141811,
+            "ordinary": -11765.953898865078,
+            "outages": "B33-1 B33-2",
+            "week": 10
+          },
+          {
+            "base": -1.068110577762127e-08,
+            "exposure": 431.4679107867701,
+            "ordinary": 556.7130082344132,
+            "outages": "B33-2 C31-2 A15 C15 AB2",
+            "week": 11
+          },
+          {
+            "base": 3645.841218595332,
+            "exposure": -968.5427506126692,
+            "ordinary": 2142.8594165889035,
+            "outages": "C31-2 A15 C15 AB2",
+            "week": 12
+          },
+          {
+            "base": -5.638867150992155e-10,
+            "exposure": -7.764100473650615e-11,
+            "ordinary": -73.38255438079068,
+            "outages": "A15 C15",
+            "week": 13
+          },
+          {
+            "base": 0.0,
+            "exposure": 0.0,
+            "ordinary": 0.0,
+            "outages": "",
+            "week": 14
+          },
+          {
+            "base": 0.0,
+            "exposure": 0.0,
+            "ordinary": 0.0,
+            "outages": "",
+            "week": 15
+          },
+          {
+            "base": 2875.704127544384,
+            "exposure": 29646.418400975104,
+            "ordinary": 1339.4662868157902,
+            "outages": "CA-1",
+            "week": 16
+          },
+          {
+            "base": -74186.80504721367,
+            "exposure": 56000.35655756541,
+            "ordinary": -69725.58377721507,
+            "outages": "CA-1",
+            "week": 17
+          }
+        ]
+      },
+      "preventive_four_exception_milp": {
+        "base_increment_usd": -72257.97481579789,
+        "base_shed_mwh": 0.0,
+        "corrective_increment_usd": 10471.355553783955,
+        "exposure_increment_usd": 82729.33036957815,
+        "ordinary_increment_usd": -67352.54574720806,
+        "starts": {
+          "J001": 8,
+          "J002": 10,
+          "J003": 6,
+          "J004": 9,
+          "J005": 7,
+          "J006": 9,
+          "J007": 10,
+          "J008": 11,
+          "J009": 9,
+          "J010": 16
+        },
+        "weeks": [
+          {
+            "base": 0.0,
+            "exposure": 0.0,
+            "ordinary": 0.0,
+            "outages": "",
+            "week": 5
+          },
+          {
+            "base": 233.91087835838835,
+            "exposure": -49.83536293935341,
+            "ordinary": 230.1149177322195,
+            "outages": "B33-1",
+            "week": 6
+          },
+          {
+            "base": -77.25071147677954,
+            "exposure": 13.98891604594968,
+            "ordinary": -77.42641900581657,
+            "outages": "C31-1",
+            "week": 7
+          },
+          {
+            "base": -3002.2364478919626,
+            "exposure": 213.6726897868205,
+            "ordinary": -1636.567157429353,
+            "outages": "A32-1 C31-1",
+            "week": 8
+          },
+          {
+            "base": -8162.958988430793,
+            "exposure": -1670.9159657873001,
+            "ordinary": -8030.4317933302655,
+            "outages": "A32-1 B33-2 C31-2 AB2",
+            "week": 9
+          },
+          {
+            "base": 10897.852160346789,
+            "exposure": -1418.7876650995486,
+            "ordinary": 11404.432584111628,
+            "outages": "A32-2 B33-2 C31-2 A15 AB2",
+            "week": 10
+          },
+          {
+            "base": 6.490154191851616e-09,
+            "exposure": -9.63760941608625,
+            "ordinary": 62.42992117104336,
+            "outages": "A32-2 A15 C15",
+            "week": 11
+          },
+          {
+            "base": -836.1907870459363,
+            "exposure": 4.070408447132024,
+            "ordinary": -851.9053453807355,
+            "outages": "A15 C15",
+            "week": 12
+          },
+          {
+            "base": 5.195033736526966e-09,
+            "exposure": 2.3312907160288887e-11,
+            "ordinary": -67.07496467749297,
+            "outages": "C15",
+            "week": 13
+          },
+          {
+            "base": 0.0,
+            "exposure": 0.0,
+            "ordinary": 0.0,
+            "outages": "",
+            "week": 14
+          },
+          {
+            "base": 0.0,
+            "exposure": 0.0,
+            "ordinary": 0.0,
+            "outages": "",
+            "week": 15
+          },
+          {
+            "base": 2875.704127544384,
+            "exposure": 29646.418400975104,
+            "ordinary": 1339.4662868157902,
+            "outages": "CA-1",
+            "week": 16
+          },
+          {
+            "base": -74186.80504721367,
+            "exposure": 56000.35655756541,
+            "ordinary": -69725.58377721507,
+            "outages": "CA-1",
+            "week": 17
+          }
+        ]
+      }
+    },
+    "configurations": 586,
+    "corrective_lp_solves": 3974,
+    "excluded_configurations": 0,
+    "full_hour_corrective": {
+      "corrective_milp": {
+        "base_increment_usd": 102335.8483458301,
+        "base_shed_mwh": 5.684341886080802e-14,
+        "corrective_increment_usd": 189322.6998645268,
+        "exposure_increment_usd": 86986.8515186967,
+        "hours": 1512
+      },
+      "ordinary_network_milp": {
+        "base_increment_usd": 90193.61626690038,
+        "base_shed_mwh": 5.684341886080802e-14,
+        "corrective_increment_usd": 185156.75789869507,
+        "exposure_increment_usd": 94963.14163179469,
+        "hours": 1512
+      },
+      "preventive_four_exception_milp": {
+        "base_increment_usd": 81936.21444092336,
+        "base_shed_mwh": 0.0,
+        "corrective_increment_usd": 143974.54836187203,
+        "exposure_increment_usd": 62038.33392094866,
+        "hours": 1680
+      }
+    },
+    "independent_recheck_corrective_calendar": {
+      "max_island_imbalance_mw": 2.1941559680271894e-11,
+      "max_objective_diff_usd_per_h": 0.0,
+      "max_post_contingency_overload_mw": 2.319211489520967e-11,
+      "states": 39
+    },
+    "ordinary_full_hour_replay": {
+      "corrective_milp": {
+        "incremental_cost_usd": 102028.93510276933,
+        "network_feasible": true,
+        "resolution": "all_8736_hours",
+        "shed_mwh": 0.0
+      }
+    },
+    "pricing_seconds": 23.583917041076347,
+    "representative_states": 1875,
+    "seconds": 119.16699458309449,
+    "solver": {
+      "active_weeks": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "activity_variables": 130,
+      "allow_shedding": false,
+      "constraints": 322,
+      "continuous_variables": 716,
+      "has_incumbent": true,
+      "incumbent_incremental_usd": -24229.389715112746,
+      "instance_manifest_sha256": "eb6fc5ae0ad29307d0c60d4d74f1f9e6272e760dab7919bba1cc541beac0f784",
+      "lower_bound_incremental_usd": -24229.389715112746,
+      "max_binary_fractionality": 0.0,
+      "max_bound_violation": 0.0,
+      "max_row_violation": 0.0,
+      "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "mip_nodes": 1,
+      "model": "network_coupled_configuration",
+      "n_minus_one": false,
+      "numpy_version": "2.3.5",
+      "objective_unit": "USD_above_intact_network_baseline",
+      "reported_mip_gap": 0.0,
+      "representative_hours_optimized": 39,
+      "requested_relative_gap": 1e-06,
+      "scipy_version": "1.17.0",
+      "solve_seconds": 0.005813291994854808,
+      "source_revision": "3ece0d3725c844056132393ee252b3083dd4eab4",
+      "start_binaries": 46,
+      "status": 0,
+      "success": true,
+      "time_limit_seconds": 120.0
+    }
+  }
+}
