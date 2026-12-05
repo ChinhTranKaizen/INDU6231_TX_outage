@@ -1,4 +1,4 @@
-"""Fixed-outage DC dispatch oracle and correctly weighted separable coefficients.
+"""Fixed-outage DC dispatch oracle and hour-weighted separable (single-outage) coefficients.
 
 This is an input-validation and screening LP, not the maintenance scheduling MILP.
 """
@@ -123,7 +123,7 @@ class Dispatch:
                 "max_dc_loading_ratio": float((np.abs(dc_flows) / dc_caps).max(initial=0))}
 
 
-def smoke(processed="data/processed", output="reports/dispatch_smoke.json"):
+def smoke(processed="data/processed", output="data/smoke/dispatch_smoke.json"):
     dispatch = Dispatch(processed)
     selected = sorted({int(dispatch.net_load.argmin()), int(dispatch.net_load.argmax()),
                        int(dispatch.demand.sum(axis=1).argmax()), 0})

@@ -18,6 +18,7 @@ Methods, each run from the EDD, separable-greedy and network-greedy calendars:
 Reproduce: ``python -m rts_maintenance.ext_local_search rep`` (core 10/20/30, representative-hour
 tables), ``... full`` (core 10, full-hour table, about 98k LPs) and ``... grid`` (descent only on the
 other eleven 10-job instances). Each writes a JSON file under results/extensions/local_search/.
+``... summary`` then merges them into summary.json and table_rows.tex.
 Every run also reports random-start descents and a neighbourhood ablation (shift, +swap, +joint).
 """
 import json
@@ -517,5 +518,7 @@ if __name__ == "__main__":
         summarize()
     elif mode == "grid":
         grid()
-    else:
+    elif mode == "full":
         full_hour_core10()
+    else:
+        raise SystemExit(f"unknown mode {mode!r}; use rep [sizes...], full, grid or summary")

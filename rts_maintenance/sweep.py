@@ -1,4 +1,4 @@
-"""Run the agreed workload sweep.
+"""Run the daily feasibility sweep over the configured workload grid.
 
 When the schedule-independent capacity cut proves every calendar infeasible,
 the runner uses it and solves no scheduling MILP. Otherwise it classifies each

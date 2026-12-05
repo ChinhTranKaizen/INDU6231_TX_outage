@@ -11,9 +11,9 @@ Conventions (all stated in the summary JSON):
   condensers, which hold voltage at zero MW as in the source case.
 - PV buses: buses with a committed unit whose reactive range is nonzero; the
   bus regulates to the units' source voltage setpoint inside the sum of their
-  Q limits. A bus that hits a limit switches to PQ at that limit (MATPOWER
-  ``enforce_q_lims=1``), and returns to PV when its voltage sits on the
-  wrong side of the setpoint (one bus per round).
+  Q limits. A bus that hits a limit switches to PQ at that limit, one worst
+  violator per round (MATPOWER ``enforce_q_lims=2``), and returns to PV when
+  its voltage sits on the wrong side of the setpoint (one bus per round).
 - Slack: the source reference bus 113 sets the angle and absorbs all losses
   (``slack="single"``). ``slack="loss_adjusted"`` re-solves the DC dispatch
   with the AC branch losses added as nodal demand (half at each end) and
@@ -25,9 +25,7 @@ Conventions (all stated in the summary JSON):
   the DC dispatch; converter reactive demand is ignored.
 - Branch loading: max(|S_from|, |S_to|) in MVA against the continuous rating.
 """
-import csv
 import json
-import sys
 import time
 from pathlib import Path
 

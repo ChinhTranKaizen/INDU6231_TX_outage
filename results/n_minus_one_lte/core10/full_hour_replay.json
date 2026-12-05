@@ -1,0 +1,36 @@
+{
+ "resolution": "all_8736_hours",
+ "network_feasible": true,
+ "total_cost_usd": 448313303.0981822,
+ "baseline_cost_usd": 432762743.416103,
+ "incremental_cost_usd": 15550559.682079183,
+ "shed_mwh": 0.0,
+ "security_audit": {
+  "mode": "preventive_ac_branch_n_minus_1",
+  "hour_contingency_checks": 1027320,
+  "contingency_exceptions": [
+   "B11",
+   "C11"
+  ],
+  "islanding_hour_contingency_checks": 672,
+  "max_post_contingency_overload_mw": 4.774847184307873e-12,
+  "max_post_contingency_loading_ratio": 1.000000000000008,
+  "max_bridge_flow_mw": 0.0
+ },
+ "flow_audit": {
+  "max_ac_flow_limit_violation_mw": 0.0,
+  "max_dc_flow_limit_violation_mw": 0.0,
+  "max_outaged_branch_flow_mw": 0.0,
+  "max_ac_loading_ratio": 1.0,
+  "max_dc_loading_ratio": 1.0,
+  "max_equality_residual": 3.828120043181116e-10,
+  "most_loaded_ac_branch": "C29",
+  "most_loaded_ac_hour_index": 60
+ },
+ "calendar": "results/n_minus_one_pocket_exceptions/core10/calendar.csv",
+ "contingency_exceptions": [
+  "B11",
+  "C11"
+ ],
+ "post_contingency_rating": "lte"
+}

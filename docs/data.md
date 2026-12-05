@@ -10,9 +10,9 @@ The model uses the first 364 days of 2020 (1 January to 29 December): 52 ordinal
 
 ## Dispatch simplifications
 
-- Lossless DC power flow on a 100 MVA base. Each AC branch has `B = 100 / (X * tap)` MW/rad (tap 0 means 1) and its continuous rating. The model ignores LTE and STE emergency ratings.
+- Lossless DC power flow on a 100 MVA base. Each AC branch has `B = 100 / (X * tap)` MW/rad (tap 0 means 1) and its continuous rating. Post-contingency limits also use the continuous rating, except in the LTE sweep (`configs/feasibility_study_lte.json`), which reads the source long-term emergency rating from `data/raw`. The model ignores STE ratings.
 - The HVDC link is a lossless controllable transfer with an assumed 100 MW limit and no angle equation.
-- Thermal units have constant capacity, zero minimum output, no commitment, ramps, reserves or forced outages. Cost is linear: full-load heat rate (BTU/kWh / 1,000) times fuel price, plus VOM.
+- Thermal units have constant capacity, zero minimum output, no commitment, ramps, reserves or forced outages. The `ext_unit_commitment` extension checks the commitment assumption on two weeks. Cost is linear: full-load heat rate (BTU/kWh / 1,000) times fuel price, plus VOM.
 - Wind, PV, rooftop PV, hydro, run-of-river and CSP use day-ahead availability as an hourly upper bound, capped at nameplate. All of it is curtailable. The model drops hydro energy budgets and CSP storage.
 - The battery and three synchronous condensers have zero active-power availability.
 - Shedding costs $10,000/MWh in the dispatch oracle. The schedulers forbid shedding unless you pass `--allow-shedding`.

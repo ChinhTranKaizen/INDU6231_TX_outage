@@ -2,7 +2,7 @@
 
 These runs enforce line limits on the planned topology only, with no N-1. All figures are simulated generation cost in USD above the intact network ($432,762,743 over the full 8,736 hours), under the simplifications in [data.md](data.md). Both calendars in every comparison serve all load in every hour.
 
-## Input validation (2026-10-19)
+## Input validation
 
 - All 36 instances passed hash, window, crew, conflict, witness-calendar and big-M checks. Regeneration is byte-identical, and a corrupted CSV fails validation.
 - Nodal demand matches the three source area totals in every hour. Availability is finite, nonnegative and at most nameplate.
@@ -26,7 +26,7 @@ Both network formulations reach the same representative-hour optimum (0% gap) an
 
 The network-coupled calendar moves B33-1 from week 6 to 10, A15 from weeks 10-12 to 11-13, and AB2 from weeks 9-10 to 11-12. It takes A32-1 and A32-2 out together in weeks 7-8 and separates C31-1 from C31-2.
 
-The representative model predicts a negative increment while the full-hour replay finds a positive one. Removing a branch can lower DC dispatch cost, so the sign alone signals no bug. Three hours per week misprice the absolute increment. The relative saving survives the full-hour replay, but the solver proves optimality for the representative-hour model only.
+The representative model predicts a negative increment while the full-hour replay finds a positive one. Removing a branch can lower DC dispatch cost, so the sign alone signals no bug. Three hours per week misprice the absolute increment. On this instance the saving survives the full-hour replay, but it does not generalize (next sections).
 
 ## 20 and 30 jobs (same seed, two crews, narrow windows)
 
@@ -39,10 +39,23 @@ The representative model predicts a negative increment while the full-hour repla
 
 Narrow windows leave at most 11 jobs eligible in any week, which keeps the enumeration small. Wide windows would grow it exponentially. Every calendar peaks at 100% AC loading with zero AC, HVDC or open-branch flow violation. The dispatch oracle raises an error above 1e-5 MW.
 
+## Twelve 10-job instances (`sensitivity`)
+
+Seeds 42/43/44, one or two crews per area, narrow or wide windows, all priced on representative hours and replayed on all 8,736 hours (`results/sensitivity/summary.json`). On representative hours the network-aware MILP beats or ties the separable MILP in all 12 instances, as its optimality guarantees. Over the full year it wins in 6, ties in 1 and loses in 5. The mean full-year saving is $3.1k and the median $60. A one-pass rule (EDD or separable greedy, `results/heuristics/`) beats the network-aware MILP over the full year in 5 of 12 instances. The core case above sits among the favorable instances.
+
+## Full-hour pricing (`full-hour`)
+
+Pricing every weekly set on all 168 hours of its week makes the configuration MILP exact on the full year. On the six narrow 10-job instances (`results/sensitivity_full_hour/summary.json`):
+
+- The coupling saving (full-hour separable minus full-hour network-aware calendar) is $0 to $7.8k a year, under 0.01% of annual cost.
+- The pricing gain (representative-hour network-aware calendar minus full-hour network-aware calendar) is $4.9k to $95.9k a year.
+
+Pricing more hours is worth more than pricing outages together. The lazy pricing scheme in `rts_maintenance/ext_hour_generation.py` certifies the same optima with a fraction of the LPs (`results/extensions/hour_generation/`).
+
 ## Verification
 
 - Every returned calendar satisfies windows, durations, crews and conflicts.
 - Fixed-outage LPs reproduce the direct MILP optimum within $0.001. Row violations stay below 3e-11, and binary fractionality below 2e-15.
 - Both formulations match exhaustive enumeration on a two-job case.
 
-Files: `results/core10/` (direct MILP and comparison), `results/core10_configuration/`, `results/core20_configuration/`, `results/core30_configuration/` and the index `results/larger_case_benchmark.json`. Git ignores the per-week CSVs and configuration cost tables. Rerunning the commands regenerates them.
+Files: `results/core10/` (direct MILP and comparison), `results/core10_configuration/`, `results/core20_configuration/`, `results/core30_configuration/`, the index `results/larger_case_benchmark.json`, `results/sensitivity/`, `results/sensitivity_full_hour/` and `results/heuristics/`. Git ignores the per-week CSVs and configuration cost tables. Rerunning the commands regenerates them.

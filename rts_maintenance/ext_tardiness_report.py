@@ -1,8 +1,8 @@
 """Figure and table for the soft-deadline extension.
 
-Reads results/extensions/tardiness/summary.json (and summary_full.json when present)
-and writes report/extensions/tardiness_pareto.pdf plus the booktabs rows used in
-report/extensions/tardiness.tex.
+Reads results/extensions/tardiness/summary.json (and summary_full.json when present),
+writes results/extensions/tardiness/tardiness_pareto.pdf and results/extensions/tardiness/table.json,
+and prints the LaTeX table rows and the lambda breakpoints.
 
 Run: python -m rts_maintenance.ext_tardiness_report
 """
@@ -14,7 +14,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 OUT = Path("results/extensions/tardiness")
-FIG = Path("report/extensions/tardiness_pareto.pdf")
+FIG = Path("results/extensions/tardiness/tardiness_pareto.pdf")
 NAMES = {"s42_j10_k2_narrow": "s42 (core case)", "s43_j10_k2_narrow": "s43"}
 BLUE, ORANGE, INK, MUTED = "#2a6ebb", "#c4561b", "#222222", "#666666"
 
@@ -76,16 +76,6 @@ def figure(rep, full):
     fig.savefig(FIG)
 
 
-def main():
-    rep, full = load("summary.json"), load("summary_full.json")
-    figure(rep, full)
-    print("wrote", FIG)
-
-
-if __name__ == "__main__":
-    main()
-
-
 GRID = [0, 1000, 5000, 10000, 25000, 50000, 100000]
 
 
@@ -122,7 +112,7 @@ def breakpoints(data, inst, weighting):
     """Exact lambda at which each change of calendar happens, from the Pareto points of the grid."""
     pts = frontier([r for r in data["instances"][inst]["rows"] if r["weighting"] == weighting and r["label"] == "soft"])
     out = []
-    for hi, lo in zip(pts, pts[1:]):   # hi: more tardiness, lo: less tardiness
+    for hi, lo in zip(pts, pts[1:]):   # hi: less tardiness (higher cost), lo: more tardiness
         dT = hi["weighted_tardiness"] - lo["weighted_tardiness"]
         out.append((lo["weighted_tardiness"], hi["weighted_tardiness"],
                     (lo["rep_network_cost_usd"] - hi["rep_network_cost_usd"]) / dT))
@@ -165,10 +155,16 @@ def write_table_json(rep, full):
     (OUT / "table.json").write_text(json.dumps(out, indent=1))
 
 
-if __name__ == "__main__":
+def main():
     rep, full = load("summary.json"), load("summary_full.json")
+    figure(rep, full)
+    print("wrote", FIG)
     write_table_json(rep, full)
     print("\n".join(table_rows(rep, full)))
     for inst in rep["instances"]:
         for w in ("unit", "duration"):
             print(inst, w, breakpoints(rep, inst, w))
+
+
+if __name__ == "__main__":
+    main()

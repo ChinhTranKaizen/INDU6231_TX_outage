@@ -4,7 +4,6 @@ Every coefficient is a joint DC dispatch optimum, never a sum of single outages.
 The exponential enumeration is useful for small instances, not a scalable default.
 """
 import itertools
-import json
 import time
 from collections import Counter
 from pathlib import Path
@@ -114,7 +113,7 @@ def optimize_configuration(instance="data/instances/s42_j10_k2_narrow", processe
     if not n_minus_one and (strict_contingencies or contingency_exceptions is not None):
         raise ValueError("Contingency options require --n-minus-one")
     if n_minus_one and output is None and contingency_exceptions is not None:
-        raise ValueError("Pass --output for a non-default exception list so history is not overwritten")
+        raise ValueError("Pass --output for a non-default exception list so the default-policy results are not overwritten")
     secure_output = "results/n_minus_one/core10" if strict_contingencies else f"{DEFAULT_SECURE_OUTPUT}/core10"
     path = Path(output or (secure_output if n_minus_one else "results/core10_configuration"))
     path.mkdir(parents=True, exist_ok=True)

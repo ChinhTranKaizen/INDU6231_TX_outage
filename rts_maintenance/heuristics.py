@@ -9,7 +9,9 @@ Three one-pass rules place jobs without backtracking:
 * ``network_greedy``: least-slack order, cheapest start under the marginal joint
   configuration cost Q_t(S + j) - Q_t(S), using the exact configuration table.
   A start is allowed only if every week it touches stays a priced (crew-,
-  conflict- and electrically feasible) configuration.
+  conflict- and electrically feasible) configuration. The final report does not
+  discuss this rule; it stays because the tracked results (heuristics,
+  sensitivity, local_search and stochastic) include its calendars.
 
 Each calendar is then priced on the representative hours and on all 8,736 hours
 with the same fixed-outage LPs as the MILPs, so the comparison is like for like.

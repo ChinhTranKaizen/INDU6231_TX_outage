@@ -1,6 +1,6 @@
 # Preventive N-1 security
 
-`--n-minus-one` adds AC-branch N-1 to the weekly-configuration model. In every representative hour, one dispatch must serve all load on the planned topology and after the loss of any one additional in-service AC branch outside the exception set. `--full-hours` replays the same check on all 8,736 hours. Generation, curtailment and HVDC stay fixed across contingencies, while flows and angles change. Ratings stay at continuous values before and after the outage. The contingency set excludes generator and HVDC failures.
+`--n-minus-one` adds AC-branch N-1 to the weekly-configuration model. In every representative hour, one dispatch must serve all load on the planned topology and after the loss of any one additional in-service AC branch outside the exception set. `--full-hours` replays the same check on all 8,736 hours. Generation, curtailment and HVDC stay fixed across contingencies, while flows and angles change. Ratings stay at continuous values before and after the outage, except in the LTE sweep ([feasibility_sweep.md](feasibility_sweep.md)). The contingency set excludes generator and HVDC failures.
 
 ## Model
 
@@ -39,7 +39,7 @@ Consequences, from `results/n_minus_one_pocket_exceptions/`:
 - Four branches have no N-1 protection. One failure sheds up to 15 MW at bus 207 (162 h), 15 MW at bus 307 (39 h), or 11 MW across 207/208 (20 h). Read every secure result as N-1 on 116 of 120 branches.
 - The B11/C11 [feasibility sweep](feasibility_sweep.md) certificate no longer holds, because the pocket's secure import rises from 175 to 350 MW. The daily Benders classifier reran the 66,000 workloads under this policy: 18.9% feasible, 41 unresolved.
 
-## History
+## Earlier policies
 
 **Strict, 120 branches (to 2026-10-19).** The full-hour audit fails 172 of 8,736 hours, each with an island-supply witness on B11 or C11 (`results/n_minus_one/`). The 10-, 20- and 30-job MILPs are infeasible before any maintenance choice, because the failing representative hours fall in weeks without maintenance (29, 30, 33).
 

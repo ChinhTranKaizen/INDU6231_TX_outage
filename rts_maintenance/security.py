@@ -19,7 +19,7 @@ from scipy.sparse.csgraph import connected_components
 from .power import Dispatch
 from .io import digest, read_csv, write_json
 
-# Project-owner-approved exclusions from the ADDITIONAL contingency set only.
+# Default exclusions from the ADDITIONAL contingency set only (the four-exception policy).
 # Each branch keeps its normal rating and planned-outage feasibility checks.
 CONTINGENCY_EXCEPTION_REASONS = {
     "B11": ("Sole AC connection to bus 207 (207-208). Its loss islands bus 207, whose two 55 MW CTs "
@@ -34,8 +34,8 @@ CONTINGENCY_EXCEPTION_REASONS = {
               "fail by up to 11 MW without this exception."),
 }
 DEFAULT_CONTINGENCY_EXCEPTIONS = tuple(CONTINGENCY_EXCEPTION_REASONS)
-# Results under the four-branch default policy, kept apart from the B11/C11-only
-# history in results/n_minus_one_exceptions and the strict history in results/n_minus_one.
+# Results under the four-exception default policy. The B11/C11-only policy lives in
+# results/n_minus_one_exceptions and the strict policy in results/n_minus_one.
 DEFAULT_SECURE_OUTPUT = "results/n_minus_one_pocket_exceptions"
 
 
@@ -232,7 +232,7 @@ def audit_security(processed="data/processed", output=None, full_hours=False, st
                    contingency_exceptions=None):
     """Check the intact network before interpreting a security-constrained schedule."""
     if output is None and contingency_exceptions is not None:
-        raise ValueError("Pass --output for a non-default exception list so history is not overwritten")
+        raise ValueError("Pass --output for a non-default exception list so the default-policy results are not overwritten")
     name = "baseline_full_hour_audit.json" if full_hours else "baseline_audit.json"
     destination = output or f"{'results/n_minus_one' if strict_contingencies else DEFAULT_SECURE_OUTPUT}/{name}"
     started = time.perf_counter()

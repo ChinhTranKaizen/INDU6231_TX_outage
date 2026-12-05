@@ -102,7 +102,6 @@ class CorrectiveDispatch(SecurityDispatch):
         outages = frozenset(outages)
         top = self.corrective_topology(outages)
         active, contingencies = top["active"], top["contingencies"]
-        na = len(active)
         demand = self.demand[hour]
         load_buses = np.flatnonzero(demand > 1e-9)
         gen_buses = self.gen_buses

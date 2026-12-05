@@ -1,6 +1,5 @@
 """Independent enumeration and fixed-calendar checks of both network formulations."""
 import itertools
-import json
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -97,8 +96,8 @@ class SchedulingTests(unittest.TestCase):
         class TwoWeekDispatch(SecurityDispatch):
             def __init__(self, processed):
                 super().__init__(processed)
-                # Isolate integration of the calendar and secure dispatch from
-                # the known annual baseline supply failures in weeks 29/30/33.
+                # Keep the test small: the toy jobs' weeks 6 and 7 plus week 1,
+                # which stands for the fixed weeks outside every window.
                 self.reps = [r for r in self.reps if int(r["week"]) in (1, 6, 7)]
 
         with tempfile.TemporaryDirectory() as temp:

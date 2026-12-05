@@ -31,7 +31,7 @@ import scipy
 from scipy.optimize import Bounds, LinearConstraint, linprog, milp
 from scipy.sparse import coo_matrix
 
-from .io import digest, read_csv, write_csv, write_json
+from .io import read_csv, write_csv, write_json
 from .power import Dispatch
 from .synthesize import validate_instance
 

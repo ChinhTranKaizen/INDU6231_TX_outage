@@ -2,15 +2,15 @@
 
 **Question.** Does pricing each transmission outage on its own give a different maintenance calendar from a model that prices simultaneous outages in a DC dispatch? And how often can a random maintenance workload fit into a year under preventive N-1?
 
-**Setup.** RTS-GMLC 73-bus system: 120 AC branches, 158 generators and 8,736 hours of 2020. The cost studies use synthetic weekly instances with mandatory jobs, two crews per area and narrow windows. The optimizers price 3 representative hours per week (156 hours), and every calendar then gets a replay on all 8,736 hours. All dollar figures are simulated generation cost above the intact network, under the simplifications in [data.md](data.md). [formulation.md](formulation.md) states every model.
+**Setup.** RTS-GMLC 73-bus system: 120 AC branches, 158 generators and 8,736 hours of 2020. The cost studies use synthetic weekly instances with mandatory jobs, two crews per area and narrow windows. Most optimizers price 3 representative hours per week (156 hours), and every calendar then gets a replay on all 8,736 hours. The full-hour runs price every set on all 168 hours of its week instead. All dollar figures are simulated generation cost above the intact network, under the simplifications in [data.md](data.md). [formulation.md](formulation.md) states every model.
 
 ## Main findings
 
-1. **Network coupling changes the calendar and saves money.** The network-aware calendar costs $7,762 (8.0%) less than the separable one over the full year for 10 jobs, $23,518 less for 20 and $34,151 less for 30. Every calendar serves all load.
+1. **Network coupling saves little and the saving does not generalize.** Across the 12 ten-job instances of the sensitivity grid, the mean full-year saving of the network-aware calendar is $3.1k and the median $60. The core family looks better: $7,762 (8.0%) less than the separable calendar for 10 jobs, $23,518 less for 20 and $34,151 less for 30, but these are nested prefixes of one seed. Every calendar serves all load.
 2. **The configuration MILP solves the joint problem fast.** For 10 jobs it matches the direct big-M optimum to the cent in 0.01 s plus 7 s of LP pricing, against 109 s for the direct model. Pricing, not the MILP, sets the run time: 74 s of pricing against 0.1 s of solving at 30 jobs.
-3. **Representative hours rank calendars but misprice them.** They predict negative increments of $140k to $207k where the full-hour replay finds positive ones. They overstate the intact baseline by $19.6M (4.5%). The ranking of calendars holds in all three cases.
+3. **Representative hours misprice calendars and can mislead the choice.** They predict negative increments of $140k to $207k where the full-hour replay finds positive ones, and they overstate the intact baseline by $19.6M (4.5%). Across the 12-instance grid, the calendar they make network-aware beats the separable one over the full year in only 6 instances, and a one-pass rule beats it in 5. Pricing all 8,736 hours inside the optimizer is worth $4.9k to $95.9k per narrow 10-job instance, while the coupling saving priced the same way is $0 to $7.8k.
 4. **Preventive N-1 needs four exceptions.** Strict N-1 fails 172 baseline hours before any maintenance. With B11, C11, B12-1 and B13-2 excepted, the 10-job secure calendar passes all 8,736 hours, and preventive dispatch adds $30.0M to its full-year cost.
-5. **Topology decides daily feasibility.** Under the four exceptions, 18.9% of 66,000 random daily workloads admit a full-hour secure calendar, from 81% with one job to 1% with twenty. Twenty-two branches can never come out under zero-shedding N-1, and the feasible rate tracks the chance of drawing none of them.
+5. **Topology decides daily feasibility.** Under the four exceptions, 18.9% of 66,000 random daily workloads admit a full-hour secure calendar, from 81% with one job to 1% with twenty. Twenty-six branches can never come out for a day under zero-shedding N-1 (22 fail in every hour, four in some hour of every day), no feasible workload contains one, and the feasible rate tracks the chance of drawing none of them.
 
 ## Optimization results
 
@@ -69,14 +69,16 @@ Under four exceptions, capacity cuts settle 51,270 workloads without an MILP, an
 
 ## Caveats
 
-- **Zero-shedding N-1 is strict on radial load.** It rules out 22 branches, and that one rule drives the sweep.
+- **Zero-shedding N-1 is strict on radial load.** It rules out 26 branches, and that one rule drives the sweep.
 - **Some verdicts hinge on sub-MW margins.** C2, C6 and C7 fail in a single hour (5414) by 0.183 MW, and C26 fails a thermal limit in that same hour.
-- **The optimizers prove optimality on representative hours only.** Full-hour replays prove feasibility and realized cost.
+- **Most optimizers prove optimality on representative hours only.** Full-hour replays prove feasibility and realized cost. Full-hour pricing certifies full-year optima for seven 10-job instances; the 20- and 30-job results rest on representative hours.
 - **The weekly and daily studies use different time steps**, so their results do not transfer one to one.
 
 [formulation.md](formulation.md) lists all seven caveats.
 
 ## Where to look
+
+The final report ([report/final_report.pdf](../report/final_report.pdf)) has the full-hour results, the heuristics, local search and the eleven extensions. This file and the ones below keep the numbers behind the core runs.
 
 | Topic | File |
 |---|---|

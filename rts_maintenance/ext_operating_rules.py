@@ -13,18 +13,16 @@ Rules
   blackout_*    no outage in a set of weeks
   combined      prec_either + space_g1 + cap_3 + peak blackout (B=3)
 
-Run:  python -m rts_maintenance.ext_operating_rules [--instances a,b] [--full-hour-core] [--skip-rep]
+Run:  python -m rts_maintenance.ext_operating_rules [--instances a,b] [--full-hour-core] [--skip-rep] [--time-limit S]
 """
 import argparse
 import itertools
-import json
 import time
 from pathlib import Path
 
-import numpy as np
 
 from .configuration import ConfigurationModel
-from .io import read_csv, write_csv, write_json
+from .io import write_csv, write_json
 
 OUT = Path("results/extensions/operating_rules")
 NARROW10 = ["s42_j10_k2_narrow", "s42_j10_k1_narrow", "s43_j10_k2_narrow",
@@ -259,7 +257,8 @@ def run_instance(name, full_hour_pricing=False, time_limit=120, tag=None):
                              model_price_usd=report["incumbent_incremental_usd"] - base_rep_obj,
                              year_replay_usd=full["incremental_usd"], network_feasible=full["network_feasible"],
                              year_price_usd=None if full["incremental_usd"] is None else full["incremental_usd"] - base_full["incremental_usd"])
-                if abs(full["incremental_usd"] - report["incumbent_incremental_usd"]) > 0.05 and full_hour_pricing:
+                if full_hour_pricing and (full["incremental_usd"] is None
+                                          or abs(full["incremental_usd"] - report["incumbent_incremental_usd"]) > 0.05):
                     raise RuntimeError(f"{rname}: full-hour model objective and replay disagree")
         entry["seconds"] = time.perf_counter() - t0
         result["rules"][rname] = entry

@@ -54,7 +54,7 @@ from pathlib import Path
 
 import numpy as np
 from scipy.optimize import Bounds, LinearConstraint, linprog, milp
-from scipy.sparse import block_diag, coo_matrix, csr_matrix, hstack, vstack
+from scipy.sparse import block_diag, coo_matrix, csr_matrix, hstack
 
 from .heuristics import construct
 from .io import read_csv, write_csv, write_json

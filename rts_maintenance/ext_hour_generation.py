@@ -3,7 +3,7 @@
 The full-hour configuration MILP prices every feasible weekly outage set S on
 all 168 hours of its week, which costs one DC dispatch LP per (hour, set). This
 module reaches the same optimum, with a certificate, while solving a fraction
-of those LPs. It combines two ideas.
+of those LPs. It combines three ideas.
 
 1. Exact screening without an LP. If the intact network is uncongested in hour
    h (its dispatch cost equals the copper-plate merit-order cost), then
@@ -27,10 +27,10 @@ of those LPs. It combines two ideas.
    the chosen calendar is already fully exact its price equals its cost and
    the bound closes, so the loop terminates finitely at a certified optimum.
 
-A heuristic variant (sampled hours with a control-variate correction, the
-starting idea of this extension) is kept for comparison: it prices every set on
-its week's sampled hours plus the baseline difference and grows the sample at
-the hours where the replayed calendar deviates most from its price.
+A heuristic variant (sampled hours with a control-variate correction) is kept
+for comparison: it prices every set on its week's sampled hours plus the
+baseline difference and grows the sample at the hours where the replayed
+calendar deviates most from its price.
 
 Run ``python -m rts_maintenance.ext_hour_generation`` to reproduce
 ``results/extensions/hour_generation/`` (about 25 minutes on one core), or
@@ -46,7 +46,7 @@ from pathlib import Path
 import numpy as np
 from scipy.optimize import linprog
 
-from .io import read_csv, write_json
+from .io import write_json
 from .scheduling import ScheduleModel, angle_bounds
 
 HOURS_PER_WEEK = 168
@@ -402,7 +402,7 @@ def certified(model, tol_usd=1.0, max_iter=5000, max_seconds=1800, batch=None, l
 
 # ----- heuristic: sampled hours with control-variate correction -------------------------------
 def sampled(model, add_per_week=3, tol_usd=100.0, max_iter=40, log=print):
-    """The starting idea of this extension: adaptive hour samples, no lower bound.
+    """Heuristic comparator: adaptive hour samples, no lower bound.
 
     Each week t has a sample H_t, initially its three representative hours. Every
     week hour is assigned to the sampled hour nearest in net load, and w_h counts

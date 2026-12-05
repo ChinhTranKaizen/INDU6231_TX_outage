@@ -1,6 +1,5 @@
 """Figures for the final report. Run from the repo root: python report/make_figures.py"""
 import csv
-import json
 from pathlib import Path
 
 import matplotlib
@@ -56,43 +55,19 @@ def gantt():
     plt.close(fig)
 
 
-def crew_use():
-    """Crews in use per area and week for the network-aware 30-job calendar."""
-    path = Path("results/core30_configuration/calendar.csv")
-    if not path.exists():
-        return
-    cal = rows(path)
-    weeks = range(1, 53)
-    fig, ax = plt.subplots(figsize=(7.0, 1.7))
-    bottom = [0] * 52
-    for a in AREA:
-        use = [sum(1 for r in cal if int(r["crew_area"]) == a and int(r["start_week"]) <= w <= int(r["finish_week"]))
-               for w in weeks]
-        ax.bar(list(weeks), use, bottom=bottom, color=AREA[a], width=0.8, edgecolor="white", linewidth=1.0,
-               label=f"Area {a}")
-        bottom = [b + u for b, u in zip(bottom, use)]
-    ax.set_xlim(0.5, 52.5)
-    ax.set_ylabel("Crews busy")
-    ax.set_xlabel("Week of 2020 (each area has 2 crews)")
-    ax.grid(axis="y", color=GRID, linewidth=0.6)
-    ax.set_axisbelow(True)
-    for side in ("top", "right"):
-        ax.spines[side].set_visible(False)
-    ax.legend(frameon=False, ncol=3, loc="upper right")
-    fig.tight_layout()
-    fig.savefig(OUT / "crew_use_core30.pdf", bbox_inches="tight")
-    plt.close(fig)
-
-
 def sweep_rates():
-    """Feasible share by job count, pooled over the 33 duration x seasonality cells."""
+    """Feasible share by job count, pooled over the 33 duration x seasonality cells.
+
+    The dashed curve is C(94, n) / C(120, n): 26 branches fail N-1 in at least one hour of every day
+    (22 in every hour, plus C12-1, C13-2, C19 and C23), so a day-long outage of any of them never passes.
+    """
     from math import comb
     runs = [("Continuous, 4 exceptions", "results/feasibility_sweep_pocket_exceptions/cells.csv", AREA[1]),
             ("LTE, B11/C11 only", "results/feasibility_sweep_lte/cells.csv", AREA[2])]
     fig, ax = plt.subplots(figsize=(4.6, 2.5))
     n_axis = list(range(1, 21))
-    ax.plot(n_axis, [100 * comb(98, n) / comb(120, n) for n in n_axis], color=MUTED, linewidth=1.2,
-            linestyle=(0, (4, 3)), label="P(no always-blocked branch)")
+    ax.plot(n_axis, [100 * comb(94, n) / comb(120, n) for n in n_axis], color=MUTED, linewidth=1.2,
+            linestyle=(0, (4, 3)), label="P(none of the 26 always-blocked)")
     for label, path, color in runs:
         if not Path(path).exists():
             continue
@@ -117,6 +92,5 @@ def sweep_rates():
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     gantt()
-    crew_use()
     sweep_rates()
     print(sorted(p.name for p in OUT.iterdir()))

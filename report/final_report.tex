@@ -16,87 +16,147 @@
 \setlist{itemsep=2pt,topsep=3pt}
 \newcommand{\tbd}[1]{\textbf{\color{red}[#1]}}
 \graphicspath{{figures/}}
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+\setlength{\abovecaptionskip}{4pt}
 
 \begin{document}
 
 \begin{flushleft}
 {\Large\bfseries Network-Aware Scheduling of Transmission Maintenance Outages on RTS-GMLC}\\[10pt]
 {\bfseries INDU 6231 Scheduling Theory \textbar{} Fall 2026 \textbar{} Final project report}\\[6pt]
-Chinh Tran, Rashique Itquan \textbar{} Student ID: 40081143, 40351203\\[4pt]
+Chinh Tran, Rashique Itquan \textbar{} Student IDs: 40081143, 40351203\\[4pt]
 Submitted to Dr.\ Hossein Hashemi Doulabi
 \end{flushleft}
 
 \begin{abstract}
 \noindent
-We schedule planned transmission maintenance on the RTS-GMLC test system (73 buses, 120 AC branches, 158 generators, 8,736 hours of 2020) and ask two questions. Does a calendar built from separately priced outages differ from one that prices simultaneous outages in a DC dispatch? And how often can a random maintenance workload fit into the year when the grid must survive any single further branch failure (preventive N-1)? We formulate a direct big-M MILP, an exact weekly-configuration MILP that replaces the network rows with one priced outage set per week, a separable baseline, a preventive N-1 variant solved by constraint generation, and a daily logic-based Benders classifier with capacity cuts, and we compare them with an earliest-due-date (EDD) rule and two greedy heuristics. For 10 jobs the configuration MILP matches the big-M optimum, closes at the root node and cuts solve time from 109~s to 7~s. Priced on three representative hours per week, the network-aware calendar beats the separable one over the full year in only 6 of 12 instances. Pricing all 8,736 hours makes the MILP exact: the network-aware calendar then wins or ties in all six instances tested, by up to \$7.8k, and full-hour pricing itself saves \$4.9k to \$95.9k per instance. A lazy pricing scheme with copper-plate certificates and Lagrangian dual bounds certifies the same optima with 6 to 23\% of the LPs, and it certifies a wide-window optimum of $-\$33{,}302$ (all hours) where exhaustive pricing would need 1.5M LPs. Ten further extensions test operating rules, preemption, soft deadlines, overruns, corrective N-1, generator co-scheduling, local search, column generation, unit commitment and AC feasibility. In five of them the representative-hour model misranks calendars by as much as the effect under study. Under preventive N-1 with four contingency exceptions, 18.9\% of 66,000 random daily workloads admit a secure calendar, because 22 branches can never come out. Pricing post-contingency shedding at 10,000~USD/MWh instead makes all 22 maintainable at \$12 to \$69 per hour of expected exposure (representative hours). The long-term emergency (LTE) rating halves the security cost of the same calendar (\$30.0M to \$15.6M, all hours), and an AC power flow rejects every DC operating point we checked, intact network included.
+Transmission lines and transformers must leave service for inspection and repair, and each outage can raise the cost of running the grid. We schedule these maintenance outages on RTS-GMLC, a public test power system with a realistic network, generators and hourly load. No public outage records exist, so we generate synthetic maintenance jobs. We ask two questions. Q1: does a planner get a better maintenance calendar by pricing outages that overlap in the same week together, instead of adding up the cost of each outage priced alone? Q2: how often can a random maintenance workload fit into the year when the grid must survive any single further branch (line or transformer) failure? We price each week's possible outage sets with a power-dispatch model and pick the cheapest calendar by integer programming. For Q1, pricing overlapping outages together beats or ties adding up single-outage costs in every instance only when we price all 8,736 hours of the year, and even then, on the 10-job instances we priced exactly, it saves at most \$7.8k a year, under 0.01\% of the \$432.8M annual cost of running the grid. On our core instance, giving jobs four extra weeks past their deadlines saves \$24.5k, against \$2.0k for pricing outages together. For Q2, 26 of the 120 branches can never come out for a full day under the security rule, so only 18.9\% of 66,000 random workloads fit. All main results use a simplified linear (DC) power-flow model with no load shedding, and an alternating-current (AC) power-flow check of our DC dispatches, intact network included, fails to converge or violates AC limits in all 283 cases we tested.
 \end{abstract}
 
-\section{Introduction}
+\section{Introduction}\label{sec:intro}
 
-A transmission owner takes every line and transformer out of service from time to time for inspection and repair. Each outage removes a path that carries power from cheap generators to load, so the system operator redispatches dearer units, and in the worst case cannot serve all load. The cost of a maintenance calendar therefore depends on which branches are out \emph{at the same time}. Two outages that cost little apart can cost a lot together. Our proposal screening found such a pair: in week 16 the parallel circuits A25-1 and A25-2 add nothing alone and \$4,930 per hour together, while removing C29 lowers dispatch cost by \$323 per hour in one week. A planner who prices each job alone, as a sum of single-outage costs, misses these interactions.
+\paragraph{Why grids need maintenance.} A power grid is a network. Its nodes, the \emph{buses}, are substations where generators inject power and customers draw it. Its edges, the \emph{branches}, are the lines and transformers that carry power between buses. Every branch needs inspection and repair, so its owner schedules a planned \emph{outage}: the branch leaves service for days or weeks, and its flow shifts onto neighboring branches. Each hour, the system operator solves a \emph{dispatch} problem: it chooses generator outputs that meet demand at the lowest cost without loading any branch past its thermal rating, its flow limit. The \emph{DC dispatch} simplifies power flow to a linear function of voltage-angle differences, so the dispatch becomes a linear program. When an outage blocks cheap power from reaching its customers, the operator \emph{redispatches}: it runs costlier generators near the load. In the worst case no dispatch serves all demand, and the operator must cut customer load (\emph{load shedding}).
 
-We measure that effect on a public test system and extend the study in two directions the proposal did not plan. The first is computational: an exact set-partitioning (configuration) reformulation removes the big-M network rows and makes the joint problem easy for small job sets. The second is security. Operators require the grid to survive one further failure during maintenance, and adding preventive N-1 changes the question from cost to existence: does any calendar pass? We answer it for 66,000 random workloads.
+\paragraph{Why this is a scheduling problem.} A maintenance plan is a calendar of jobs. Each job removes one branch from service for a fixed number of consecutive periods and must run inside a time window, between a release date and a deadline. Crews, grouped by area, perform the jobs, so they act as parallel machines with dedicated machine sets per area, and a few designated pairs of jobs at the same substation cannot overlap. This is machine scheduling with release dates, deadlines and conflicts (Section~\ref{sec:problem}), but the objective is unusual: the cost of operating the grid over the year, defined by the dispatch model rather than by the job list.
 
-Since the progress report we have added an EDD dispatching rule and two greedy heuristics and compared them with the exact optima; drawn Gantt charts of the calendars and crew use; run the one-crew and wide-window sensitivity across three seeds; priced the configuration MILP on all hours of the year, first exhaustively and then lazily with certified bounds; tested the post-contingency rating convention; and run ten further extensions, from operating rules and soft deadlines to unit commitment and an AC check (Section~\ref{sec:extensions}). The sensitivity runs overturned our progress-report headline, and the rating convention turned out to drive two of the four contingency exceptions and half the cost of security.
+\paragraph{What makes it hard.} The cost of a job depends on which other jobs run at the same time. Two outages that cost little apart can cost a lot together, and one outage can even lower the cost of another. Our screening found both effects. On the representative hours of week 16, the parallel circuits A25-1 and A25-2 add nothing alone, because the surviving circuit carries the flow, but they add \$1,183 per hour together. In week 9, removing branch C29 lowers the cost of dispatch by \$376 per hour (\texttt{results/motivating\_example.json}). A planner who prices each job alone and adds up the single-outage costs misses these interactions. Operators add a second requirement: during maintenance the grid must survive the loss of any one further branch, a \emph{contingency}, without shedding load (\emph{N-1 security}). This changes the question from cost to existence, because some branches may never be removable.
 
-\paragraph{Contributions.} Network-coupled maintenance scheduling has a long literature (Section~\ref{sec:lit}), so we claim four narrower contributions:
-\begin{enumerate}
-\item an exact weekly-configuration reformulation with per-topology LP pricing, which reproduces the big-M optimum without big-M rows when few jobs are eligible per week, and a lazy pricing scheme with copper-plate certificates and Lagrangian dual bounds that certifies the full-year optimum with 2.9 to 23\% of the LPs of exhaustive pricing;
-\item evidence, from the base study and five extensions, that the error from pricing three representative hours per week exceeds the value of modeling outage interactions, operating rules, preemption, soft deadlines or generator coordination on this system;
-\item a calendar-independent capacity cut that proves outage calendars infeasible under N-1 inside a logic-based Benders loop;
-\item to our knowledge, the first random-workload feasibility study of N-1 secure maintenance on RTS-GMLC, which shows that radial topology decides feasibility.
+\paragraph{Questions.} We study two questions.
+\begin{enumerate}[label=\textbf{Q\arabic*.}]
+\item Does a planner get a better maintenance calendar by pricing outages that overlap in the same week together, instead of adding up the cost of each outage priced alone?
+\item How often can a random maintenance workload fit into the year when the grid must survive any single further branch failure?
 \end{enumerate}
+
+\paragraph{Data.} We use RTS-GMLC \cite{barrows2020}, a public test power system. It provides a realistic network (73 buses, 120 AC branches), 158 generators with costs, and hourly load and renewable output for 2020, of which we use the first 52 weeks (8,736 hours). No public record of real transmission outages exists, so we generate synthetic maintenance jobs on its branches (Section~\ref{sec:data}).
+
+\paragraph{Approach to Q1 (weekly, cost).} Call the group of branches out together in a week that week's \emph{outage set}. For each week we list every outage set the week can hold: every combination of the jobs whose windows include that week, kept only if the area crews and conflict rules allow it. We price each set by solving the dispatch linear program (LP) with those branches removed; the set's price is its dispatch cost above the intact network. A mixed-integer linear program (MILP) then picks one set per week, so that every job runs once, without a break and inside its window, at the least total price (the configuration model, Section~\ref{sec:config}). We compare its calendar with three alternatives: a single MILP that writes the dispatch and on/off branch switches with big-M constraints (Section~\ref{sec:bigm}); a separable baseline that prices each job alone and adds up the costs (Section~\ref{sec:separable}); and two dispatching rules followed by \emph{local search}, which improves a calendar by moving or swapping job starts while the cost falls (Section~\ref{sec:approach}). Pricing every hour is expensive, so the first models price three \emph{representative hours} per week, chosen by net load (demand minus wind and solar) and weighted to stand for the 168 hours of the week (Section~\ref{sec:data}). A lazy pricing scheme (Section~\ref{sec:approach}) later solves only the hourly LPs that can change the answer, which makes exact all-hour pricing affordable for 10 jobs. Sections~\ref{sec:milpresults} to~\ref{sec:variants} report the Q1 results.
+
+\paragraph{Approach to Q2 (daily, existence).} Q2 asks only whether a calendar exists, so it needs no prices. A master MILP proposes a daily calendar that respects windows and crews. A checker solves the N-1 dispatch LP in every hour of the year under that calendar, and each failure returns a \emph{cut}, a constraint that removes the failing calendar and, where possible, similar ones (Section~\ref{sec:daily-model}). The loop stops when a calendar passes or no calendar is left. We run it on 66,000 random workloads (Section~\ref{sec:data}); Sections~\ref{sec:security} to~\ref{sec:daily} report the results. Both questions share the scheduling constraints and the DC dispatch LP, and Figure~\ref{fig:flow} shows how the pieces fit together.
+
+\paragraph{Contributions.} Network-coupled maintenance scheduling has a long literature (Section~\ref{sec:lit}), so we claim five narrower contributions:
+\begin{enumerate}
+\item an exact reformulation that prices each weekly outage set once and reproduces the big-M optimum and stays tractable when few jobs can run in a week, plus a lazy pricing scheme that certifies the full-year optimum with 2.9 to 23\% of the dispatch linear programs (LPs) that exhaustive pricing needs;
+\item evidence that the error from pricing three representative hours per week exceeds the value of modeling outage interactions and several scheduling variants on this system;
+\item evidence, on the core instance, that scheduling flexibility (windows, deadline slack, job splits) is worth more than network coordination;
+\item a capacity cut, which says that a bus group cannot import more power than its remaining lines can carry, and which proves calendars infeasible under N-1 inside a logic-based Benders loop (a calendar master plus a feasibility check);
+\item to our knowledge, the first random-workload feasibility study of N-1 secure maintenance on RTS-GMLC, which shows that 26 branches that can never come out for a day decide feasibility when the operator may shed no load; 22 of them are \emph{radial-feeding}: removing one leaves a load-heavy bus group on a single line.
+\end{enumerate}
+We also revised our progress-report finding that representative hours rank the calendars correctly: across 12 instances the network-aware calendar wins over the full year in only 6.
+
+\paragraph{Roadmap.} Section~\ref{sec:problem} defines the problem and its assumptions, and Section~\ref{sec:lit} reviews the literature. Section~\ref{sec:data} describes the data and instances, Section~\ref{sec:models} gives the mathematical models and Section~\ref{sec:approach} the solution methods. Section~\ref{sec:results} reports the results, and Section~\ref{sec:conclusion} concludes with limitations and future work.
 
 \section{Problem definition and assumptions}\label{sec:problem}
 
-\paragraph{Jobs and resources.} A maintenance job $j$ removes one AC branch $\ell(j)$ from service for $p_j$ consecutive periods (weeks in the cost study, days in the feasibility study). It starts no earlier than its release period $r_j$ and finishes no later than its deadline $d_j$. Jobs are mandatory and non-preemptive. Each job holds $b_j$ crews of its area $a(j)$ for its whole duration. Area $a$ has $K_{at}$ identical crews in period $t$, and a crew works only in its own area. Conflict pairs $\mathcal C$, jobs that share a substation, cannot overlap.
+\paragraph{Jobs and resources.} A maintenance job $j$ removes one AC branch $\ell(j)$ from service for $p_j$ consecutive periods (weeks in the cost study, days in the feasibility study). It starts no earlier than its release period $r_j$ and finishes no later than its deadline $d_j$. Jobs are mandatory and non-preemptive. Each job holds $b_j$ crews of its area $a(j)$ for its whole duration. Area $a$ has $K_{at}$ identical crews in period $t$, and a crew works only in its own area. Conflict pairs $\mathcal C$, up to three randomly drawn pairs of jobs that share a bus, cannot overlap.
 
-\paragraph{Network cost.} In each hour the operator dispatches generators to serve all load at least cost, subject to a lossless DC power flow on the topology left after the planned outages. A calendar's cost is its total generation cost over the year minus the cost with every branch in service. We forbid load shedding, so a calendar that leaves some hour without a feasible dispatch is infeasible.
+\paragraph{Network cost.} In each hour the operator solves an optimal power flow (OPF): it dispatches generators to serve all load at least cost, subject to a lossless DC power flow on the topology left after the planned outages. A calendar's cost is its total generation cost over the year minus the cost with every branch in service. We forbid load shedding, so a calendar that leaves some hour without a feasible dispatch is infeasible.
 
-\paragraph{Security.} Under preventive N-1, one dispatch per hour must also stay within ratings after the loss of any one further in-service AC branch outside an exception set $X$, with generation held fixed through the contingency.
+\paragraph{Security.} Under preventive N-1, one dispatch per hour must also stay within ratings after the loss of any one further in-service AC branch (a contingency) outside an exception set $X$ of branches exempt from the test, with generation held fixed through the contingency, so the operator does not redispatch after the failure.
 
-\paragraph{Assumptions.} We use a lossless DC flow \cite{wood2013} on a 100~MVA base with continuous branch ratings in the base case; a $\pm100$~MW limit on the single HVDC link, which the source does not give; linear generation cost with zero minimum output and no commitment, ramping or reserves; renewables and hydro curtailable below their day-ahead availability; and one crew per job. Hours follow the RTS-GMLC year in source-local time with no daylight-saving shift. All dollar figures are simulated operating costs in USD under these simplifications.
+\paragraph{Assumptions.} We use a lossless DC flow \cite{wood2013} on a 100~MVA base with continuous branch ratings in the base case; a $\pm100$~MW limit on the single high-voltage direct-current (HVDC) link, which the source does not give; linear generation cost with zero minimum output and no unit commitment (the on/off decision for each generator), ramping limits or reserves; renewables and hydro that may be curtailed (spilled) below their day-ahead availability; and one crew per job. Hours follow the RTS-GMLC year in source-local time with no daylight-saving shift. All dollar figures are simulated operating costs in USD under these simplifications.
 
 \paragraph{Classification.} With crews as machines, the calendar part is a parallel-machine problem with dedicated machine sets per area, release dates, deadlines and pairwise conflicts. In the three-field notation of Graham et al.\ \cite{graham1979,pinedo2016},
 \[
 P \mid r_j,\ \bar d_j,\ M_j,\ \text{conflicts} \mid \textstyle\sum_t Q_t(S_t),
 \]
-where $S_t$ is the set of branches out in period $t$ and $Q_t(\cdot)$ the optimal dispatch cost of that topology. The objective is neither regular nor separable over jobs. $Q_t$ depends on the whole set $S_t$, can fall when a branch comes out, and is $+\infty$ for a topology with no feasible dispatch. With one crew and zero network cost the problem reduces to $1\mid r_j,\bar d_j\mid -$, sequencing with release times and deadlines, whose feasibility question is strongly NP-complete \cite{garey1979,lenstra1977}. Our problem is therefore strongly NP-hard, which motivates the MILP and heuristic approaches below.
+where $S_t$ is the set of branches out in period $t$ and $Q_t(\cdot)$ the optimal dispatch cost of that topology. The objective is neither regular nor separable over jobs. $Q_t$ depends on the whole set $S_t$, can fall when a branch comes out, and is $+\infty$ for a topology with no feasible dispatch. The variants of Section~\ref{sec:variants} each change one or two fields of this notation.
 
 \section{Literature review}\label{sec:lit}
 
-\paragraph{Network-constrained maintenance scheduling.} Marwali and Shahidehpour \cite{marwali1998} integrated generation and transmission maintenance with network constraints through Benders decomposition: a master schedules outages and subproblems check the network. Fu, Shahidehpour and Li \cite{fu2007} added security constraints to the coordination of generation and transmission outages, and Wu, Shahidehpour and Fu \cite{wu2010} extended that model to uncertainty. Pand{\v{z}}i{\'c} et al.\ \cite{pandzic2012} schedule yearly line maintenance inside a market-clearing model and recast the bilevel problem as a MILP. These papers establish that network coupling changes the calendar, so our first finding confirms a known effect on a new test system.
+\paragraph{Network-constrained maintenance scheduling.} Marwali and Shahidehpour \cite{marwali1998} integrated generation and transmission maintenance with network constraints through Benders decomposition: a master schedules outages and subproblems check the network. Fu, Shahidehpour and Li \cite{fu2007} added security constraints to the coordination of generation and transmission outages, and Wu, Shahidehpour and Fu \cite{wu2010} extended that model to uncertainty. Pand{\v{z}}i{\'c} et al.\ \cite{pandzic2012} schedule yearly line maintenance inside a market-clearing model and recast the bilevel problem as a MILP. These papers establish that network coupling changes the calendar, so we measure how much that effect is worth on a new test system.
 
-\paragraph{Outage coordination with security and load curtailment.} Liu et al.\ \cite{liu2018} schedule transmission outages under security constraints and allow load curtailment, the relaxation our zero-shedding policy forbids. Li and Hedman \cite{li2016} propose fast heuristics for outage coordination with day-ahead unit commitment. Dalal et al.\ \cite{dalal2019} schedule outages under chance constraints with a machine-learning proxy for operating cost. Rocha, Anjos and Gendreau \cite{rocha2022} forbid bus isolation and network splitting, the idea behind our bridge rule (P2). Tripathy et al.\ \cite{tripathy2026} maximize the number of outages that a DC-OPF with N-1 can accommodate and then check AC feasibility, the closest recent work to our feasibility question.
+\paragraph{Outage coordination with security and load curtailment.} Liu et al.\ \cite{liu2018} schedule transmission outages under security constraints and allow load curtailment, the relaxation our zero-shedding policy forbids. Li and Hedman \cite{li2016} propose fast heuristics for outage coordination with day-ahead unit commitment, the choice of which generators to switch on. Dalal et al.\ \cite{dalal2019} schedule outages under chance constraints with a machine-learning proxy for operating cost. Rocha, Anjos and Gendreau \cite{rocha2022} forbid bus isolation and network splitting, the idea behind our bridge rule (P2). Tripathy et al.\ \cite{tripathy2026} maximize the number of outages that a DC-OPF with N-1 can accommodate and then check AC feasibility, the closest recent work to our feasibility question.
 
 \paragraph{Decomposition.} Our daily classifier follows combinatorial Benders cuts \cite{codato2006} and logic-based Benders decomposition \cite{hooker2003}: the master proposes a calendar, a subproblem checks it, and a failure returns a no-good cut. Our exact-set cut is a combinatorial Benders cut. Our capacity cut is monotone in the outage set, so one cut excludes every superset as well. Griset et al.\ \cite{griset2022} use column-based decomposition for nuclear outage scheduling, but we found no transmission study that prices every weekly outage configuration as a column, as our configuration MILP does. Line outage distribution factors (LODFs), which we use for post-contingency flows, are standard in security-constrained unit commitment \cite{tejada2018}.
 
-\paragraph{Test system.} RTS-GMLC \cite{barrows2020} updates the IEEE RTS-96 with modern generation and a year of hourly load and renewable profiles. The maintenance studies we reviewed use the IEEE 24-bus RTS, the IEEE 39-bus system or similar; we found none on RTS-GMLC.
+\paragraph{Test system.} RTS-GMLC \cite{barrows2020} updates the IEEE RTS-96 with modern generation. The maintenance studies we reviewed use the IEEE 24-bus RTS, the IEEE 39-bus system or similar; we found none on RTS-GMLC.
 
 \section{Data and instances}\label{sec:data}
 
-\paragraph{Network and time series.} We take the network, generators, load and renewable profiles from the public RTS-GMLC repository at a pinned revision, with every file hash-checked: 73 buses in three areas, 120 AC branches, 158 generators and one HVDC link. We use the first 364 days of 2020 (52 weeks, 8,736 hours) and split each area's load among its buses by nominal-load share. Thermal cost equals the full-load heat rate times fuel price plus variable O\&M. The intact network costs \$432,762,743 over the year.
+\paragraph{Network and time series.} We take the network, generators, load and renewable profiles from the public RTS-GMLC repository at a pinned revision, with every file hash-checked: 73 buses, 120 AC branches, 158 generators and one HVDC link. We use the first 364 days of 2020 (52 weeks, 8,736 hours) and split each area's load among its buses by nominal-load share. Thermal cost equals the full-load heat rate times fuel price plus variable operations-and-maintenance (O\&M) cost. The intact network costs \$432,762,743 over the year.
 
-\paragraph{Representative hours.} The weekly optimizers price three hours per week instead of 168. For each week we rank hours by net load (demand minus wind and solar) and keep the minimum, lower-median and maximum, each weighted by the number of hours nearest to it, so the weights sum to 168. On these 156 hours the intact network costs \$452,382,544, 4.5\% more than the full year. We therefore replay every calendar on all 8,736 hours.
+The next two paragraphs build the weekly Q1 instances, and the last builds the daily Q2 workloads.
 
-\paragraph{Weekly instances.} The dataset has no job list, so we generate one. Each seed draws a 30-job roster that includes parallel circuits, transformers and inter-area ties, and the 10- and 20-job cases are its prefixes. Transformer jobs last 3 weeks and other jobs 1 or 2. Windows surround a feasible one-crew reference calendar with 1 to 3 weeks of slack on each side, plus 8 weeks for wide windows. The generator picks only branches whose joint removal keeps the network connected. Three seeds, three sizes, one or two crews per area and narrow or wide windows give 36 instances. We report the two-crew, narrow-window instances of seed 42; the 10-job core case has no conflict pairs.
+\paragraph{Representative hours (Q1).} The weekly optimizers price three hours per week instead of 168. For each week we rank hours by net load (demand minus wind and solar) and keep the minimum, lower-median and maximum, each weighted by the number of hours nearest to it, so the weights sum to 168. Figure~\ref{fig:repweek} shows the three hours chosen for week 16 and the hours each stands for. On these 156 hours the intact network costs \$452,382,544, 4.5\% more than the full year. We therefore replay every calendar on all 8,736 hours.
 
-\paragraph{Daily workloads.} The feasibility study draws workloads of $n=1,\dots,20$ jobs on branches sampled uniformly from all 120, with geometric durations of mean $\mu\in\{1,3,6,\dots,30\}$ days and, with probability $x\in\{15,30,45\}\%$, a seasonal 90-day window instead of the whole year. Two crews per area serve one job each. The $20\times11\times3=660$ cells with 100 seeds each give 66,000 workloads. The generator never filters or resamples, so some workloads are impossible by construction.
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.95\textwidth]{representative_week.pdf}
+\caption{Net load in week 16 (source-local time). Each hour takes the color of the representative hour nearest to it in net load; the weights (27, 119 and 22 hours) sum to 168. Source: \texttt{data/processed/representative\_hours.csv}.}\label{fig:repweek}
+\end{figure}
+
+\paragraph{Weekly instances (Q1).} A \emph{job} is the maintenance of one branch, a line or a transformer, which stays out of service for the whole job. The dataset has no job list, so we generate one. For each random seed we draw a list of 30 jobs that includes parallel circuits, transformers and inter-area ties; the 10- and 20-job instances take the first 10 and 20 jobs of that list, so each smaller instance is nested in the larger ones. Transformer jobs last 3 weeks and other jobs 1 or 2. A job's \emph{window} is the range of weeks in which it may run, from its release week to its deadline. To build the windows, we first lay out a \emph{reference calendar}: in each area, the jobs run back to back from a common start week, so a single crew per area could do them all. We then open each job's window 1 to 3 weeks (drawn at random) before its reference start and 1 to 3 weeks after its reference finish; wide windows add 8 more weeks on each side. The reference calendar fits every window, so every instance has at least one feasible calendar. The generator picks only branches whose joint removal keeps the network connected. Three seeds, three sizes, one or two crews per area and narrow or wide windows give 36 instances. We report the two-crew, narrow-window instances of seed 42; the 10-job core case has no conflict pairs.
+
+\paragraph{Daily workloads (Q2).} The feasibility study draws workloads of $n=1,\dots,20$ jobs on branches sampled uniformly without replacement from all 120, with geometric durations of mean $\mu\in\{1,3,6,9,\dots,30\}$ days and, with probability $x\in\{15,30,45\}\%$, a seasonal 90-day window instead of the whole year. Two crews per area serve one job each. The $20\times11\times3=660$ cells with 100 seeds each give 66,000 workloads. A seed fixes its branch draws, which are nested across job counts and shared by all 33 duration and seasonality cells. The generator never filters or resamples, so some workloads are impossible by construction.
 
 \section{Mathematical models}\label{sec:models}
 
-Four weekly models share the scheduling constraints and differ in how they price the network. A fifth, daily model decides feasibility.
+Figure~\ref{fig:flow} shows how the models fit together. For Q1, the configuration and separable MILPs differ only in how they price a week with several outages, and the big-M MILP checks the configuration model; for Q2, a daily model checks existence under preventive N-1, and a weekly N-1 variant prices the secure calendar.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[font=\footnotesize,
+  box/.style={draw,rounded corners,align=center,inner sep=2pt,minimum height=0.75cm},
+  sbox/.style={box,fill=gray!10},
+  arr/.style={-latex,thick}]
+\node[sbox,text width=15.2cm] (data) at (7.6,0) {\textbf{Shared:} data and jobs (\S\ref{sec:data}), S1--S4 (\S\ref{sec:sched}), DC dispatch LP (\S\ref{sec:bigm})};
+% Q1: two MILPs, one yardstick
+\node[box,text width=9.8cm] (q1) at (5.0,-1.15) {\textbf{Q1} (weeks, cost): same jobs, two MILPs (\S\ref{sec:bigm}--\ref{sec:separable})};
+\node[box,text width=4.6cm] (l1) at (2.4,-2.3) {\textbf{Priced together:} list outage sets $\mathcal F_t$ (\S\ref{sec:config})};
+\node[box,text width=4.6cm] (l2) at (2.4,-3.45) {price each set (\S\ref{sec:config})};
+\node[box,text width=4.6cm] (l3) at (2.4,-4.6) {configuration MILP (\S\ref{sec:config})\\ = big-M MILP (\S\ref{sec:bigm})};
+\node[box,text width=4.6cm] (r1) at (7.6,-2.3) {\textbf{Added up:} price each job alone (\S\ref{sec:separable})};
+\node[box,text width=4.6cm] (r2) at (7.6,-3.45) {sum per week (\S\ref{sec:separable})};
+\node[box,text width=4.6cm] (r3) at (7.6,-4.6) {separable MILP (\S\ref{sec:separable}),\\ heuristics (\S\ref{sec:approach})};
+\node[sbox,text width=9.8cm] (yard) at (5.0,-5.8) {\textbf{Same yardstick:} replay on 8,736 h $\rightarrow$ coupling saving (\S\ref{sec:coupling}--\ref{sec:variants})};
+% Q2
+\node[box,text width=4.3cm] (wl) at (13.0,-1.15) {\textbf{Q2} (days, existence):\\ random workload (\S\ref{sec:data})};
+\node[box,text width=4.3cm] (master) at (13.0,-2.3) {master MILP proposes\\ a calendar (\S\ref{sec:daily-model})};
+\node[box,text width=4.3cm] (check) at (13.0,-3.45) {N-1 check, every hour (\S\ref{sec:daily-model})};
+\node[box,text width=4.3cm] (verd) at (13.0,-4.6) {feasible (witness) or infeasible (\S\ref{sec:security}--\ref{sec:daily})};
+\draw[arr] (data.south -| q1) -- (q1); \draw[arr] (data.south -| wl) -- (wl);
+\draw[arr] (q1.south -| l1) -- (l1); \draw[arr] (q1.south -| r1) -- (r1);
+\draw[arr] (l1)--(l2); \draw[arr] (l2)--(l3); \draw[arr] (r1)--(r2); \draw[arr] (r2)--(r3);
+\draw[arr] (l3.south) -- (l3.south |- yard.north); \draw[arr] (r3.south) -- (r3.south |- yard.north);
+\draw[arr] (wl)--(master); \draw[arr] (master)--(check); \draw[arr] (check)--(verd);
+\draw[arr] (check.east) -- ++(0.3,0) |- node[pos=0.25,right]{cut} (master.east);
+\end{tikzpicture}
+\caption{How the models answer the two questions; \S\ numbers point to sections. Q1 compares two MILPs that see the same jobs and differ only in how they price a week with several outages: the configuration MILP prices each outage set with all its branches out at once, while the separable MILP adds up single-outage prices. Both price 3 representative hours per week, or all 168 (the configuration MILP then prices lazily, \S\ref{sec:exact}). The big-M MILP reaches the same optimum as the configuration MILP and serves as a check. We then replay both calendars on all 8,736 hours with overlapping outages priced together. Shaded boxes are shared inputs and the common yardstick.}\label{fig:flow}
+\end{figure}
 
 \subsection{Notation}
 \begin{itemize}
 \item Job $j$ maintains branch $\ell(j)$ for $p_j$ weeks in area $a(j)$ with $b_j$ crews; its start set is $S_j=\{r_j,\dots,d_j-p_j+1\}$.
 \item Weeks $t=1,\dots,52$; crews $K_{at}$; conflict pairs $\mathcal C$.
-\item Representative hours $h\in H_t$ with weight $\pi_h$; demand $D_{nh}$; availability $\overline G_{gh}$; unit cost $c_g$ in \$/MWh.
+\item Buses $n$, generators $g$, with $G_n$ the generators at bus $n$; representative hours $h\in H_t$ of week $t$, with weight $\pi_h$, and $t(h)$ the week of hour $h$; demand $D_{nh}$ at bus $n$ in hour $h$; availability $\overline G_{gh}$; unit cost $c_g$ in \$/MWh; $\mathrm{DCnet}_{nh}$, the HVDC injection at bus $n$.
 \item Branch $\ell$ runs from bus $o(\ell)$ to $r(\ell)$ with susceptance $B_\ell$ (MW/rad), rating $F_\ell$ (MW) and big-M $M_\ell$.
-\item Decisions: start $x_{js}\in\{0,1\}$, activity $y_{jt}$, generation $G_{gh}\ge0$, flows $f_{\ell h}$, angles $\theta_{nh}$, HVDC transfer $q_h$.
+\item Outage sets: $\mathcal F_t$, the outage sets week $t$ can hold; $Q_t(S)$, the dispatch cost of week $t$ with set $S$ out; $Q_t(\varnothing)$, the intact-network cost.
+\item Decisions: start $x_{js}=1$ if job $j$ starts in week $s$; activity $y_{jt}=1$ if job $j$ is in progress (its branch out) in week $t$; generation $G_{gh}\ge0$, flows $f_{\ell h}$, angles $\theta_{nh}$, HVDC transfer $q_h$.
 \end{itemize}
 
-\subsection{Scheduling constraints (all weekly models)}
+\subsection{Scheduling constraints (all models)}\label{sec:sched}
 \begin{align}
 &\textstyle\sum_{s\in S_j} x_{js}=1 && \forall j \tag{S1}\\
 &\textstyle y_{jt}=\sum_{s\in S_j:\,s\le t<s+p_j} x_{js} && \forall j,t \tag{S2}\\
@@ -105,8 +165,8 @@ Four weekly models share the scheduling constraints and differ in how they price
 \end{align}
 Each job starts once in its window (S1), runs without a break (S2), fits the area's crews (S3) and never overlaps a conflicting job (S4).
 
-\subsection{Direct big-M MILP}
-The direct model embeds a DC dispatch in every representative hour and minimizes weighted generation cost, $\min \sum_t\sum_{h\in H_t}\pi_h\sum_g c_g G_{gh}$, subject to (S1)--(S4) and
+\subsection{Q1: Direct big-M MILP}\label{sec:bigm}
+The direct model solves the scheduling and the dispatch in one MILP. It embeds a DC dispatch in every representative hour and minimizes weighted generation cost, $\min \sum_t\sum_{h\in H_t}\pi_h\sum_g c_g G_{gh}$, subject to the scheduling constraints (S1)--(S4) together with the network constraints
 \begin{align}
 &\textstyle\sum_{g\in G_n}G_{gh}+\sum_{\ell:r(\ell)=n}f_{\ell h}-\sum_{\ell:o(\ell)=n}f_{\ell h}+\mathrm{DCnet}_{nh}=D_{nh} && \forall n,h \tag{N1}\\
 &0\le G_{gh}\le \overline G_{gh} && \forall g,h \tag{N2}\\
@@ -116,8 +176,8 @@ The direct model embeds a DC dispatch in every representative hour and minimizes
 \end{align}
 (N1) balances power at each bus with zero shedding, and (N2) caps each unit at its hourly availability. (N3) applies the DC flow law and the rating to branches that no job touches. For a maintained branch, (N4) and (N5) act as a switch. In service ($y=0$) the flow law holds; out of service ($y=1$) the flow drops to zero and the endpoint angles may separate. The HVDC transfer stays within $\pm100$~MW and bus 0 sets the angle reference (N6). The shortest path from the reference over never-maintained branches, with weights $F_\ell/B_\ell$, bounds each angle (N7) and sets $M_\ell=B_\ell\cdot\mathrm{dist}(o(\ell),r(\ell))$. Each never-maintained branch caps its own angle difference at $F_\ell/B_\ell$, so these bounds cut off no feasible point. They need the never-maintained network to stay connected, which the instance generator guarantees.
 
-\subsection{Configuration MILP (exact reformulation)}
-Dispatch has no coupling across hours, so each weekly outage set $S$ has its own cost $Q_t(S)$: the weighted optimum of a fixed-topology DC OPF with (N1)--(N6). For each week we enumerate every subset of the jobs eligible that week, keep those that crews and conflicts allow, price each with one LP per representative hour, and drop the electrically infeasible ones. The surviving sets form $\mathcal F_t$. The model keeps (S1)--(S4) and replaces all network rows with a weight $z_{tS}\ge0$ per set:
+\subsection{Q1: Configuration MILP (exact reformulation)}\label{sec:config}
+The configuration model separates pricing from scheduling. Think of each week as a menu: every row is a group of jobs that could be out together that week, with its price. The MILP picks one row per week, and the rows it picks must agree with one start per job. Dispatch has no coupling across hours, so each weekly outage set $S$ has its own cost $Q_t(S)$: the weighted optimum of a fixed-topology DC OPF with (N1)--(N6). For each week we enumerate every subset of the jobs eligible that week, keep those that crews and conflicts allow, price each with one LP per representative hour, and drop the electrically infeasible ones. The surviving sets form $\mathcal F_t$. The model keeps (S1)--(S4) and replaces all network rows with a weight $z_{tS}\ge0$ per set:
 \begin{align}
 \min\ &\textstyle\sum_t\sum_{S\in\mathcal F_t}\big[Q_t(S)-Q_t(\varnothing)\big]\,z_{tS} \notag\\
 \text{s.t. }&\textstyle\sum_{S\in\mathcal F_t} z_{tS}=1 && \forall t \tag{C1}\\
@@ -125,22 +185,22 @@ Dispatch has no coupling across hours, so each weekly outage set $S$ has its own
 \end{align}
 With $x$ binary, $y_{\cdot t}$ is a 0/1 vector that one subset alone reproduces, so (C2) puts all weight on that subset and $z$ can stay continuous. The reformulation is exact for the representative-hour model whenever hours are independent, which holds here because the model has no commitment, ramping or storage. Its price is the enumeration, which grows as $2^{|\text{eligible jobs in week } t|}$.
 
-\subsection{Separable baseline}
-The separable model keeps only (S1)--(S4) and charges each start the sum of its single-outage increments, each priced against the intact network:
+\subsection{Q1: Separable baseline}\label{sec:separable}
+The separable model is what a planner gets by ignoring interactions: each job is priced as if its branch were the only one out, and the prices add up. It keeps only (S1)--(S4) and charges each start the sum of its single-outage increments, each priced against the intact network:
 \[
 c_{js}=\textstyle\sum_{t=s}^{s+p_j-1}\big[Q_t(\{j\})-Q_t(\varnothing)\big],\qquad \min \sum_{j,s} c_{js}x_{js}.
 \]
 We then price its calendar jointly. That calendar could prove infeasible on the real network; in our instances it never did.
 
-\subsection{Preventive N-1 variant}
-The secure cost $Q^{N-1}_t(S)$ replaces $Q_t(S)$ in the configuration model. One dispatch must satisfy (N1)--(N6) on the planned topology and survive every further failure $k\in E(S)\setminus X$, where $E(S)$ holds the in-service AC branches. Generation and HVDC stay fixed through the contingency, and the LODF matrix $L^S$ of topology $S$ moves the flow:
+\subsection{Q2: Preventive N-1 variant}\label{sec:n1-model}
+This weekly model prices a calendar that meets the Q2 security rule. The secure cost $Q^{N-1}_t(S)$ replaces $Q_t(S)$ in the configuration model. One dispatch must satisfy (N1)--(N6) on the planned topology and survive every further failure $k\in E(S)\setminus X$, where $E(S)$ holds the in-service AC branches. Generation and HVDC stay fixed through the contingency, and the LODF matrix $L^S$ of topology $S$ moves the flow:
 \begin{align}
 &-\bar F_\ell\le f_{\ell h}+L^S_{\ell k}\,f_{kh}\le \bar F_\ell && \forall \ell\in E(S)\setminus\{k\} \tag{P1}\\
 &f_{kh}=0 && \text{if } k \text{ is a bridge of } S \tag{P2}
 \end{align}
-$\bar F_\ell$ is the post-contingency rating: the continuous rating $F_\ell$ in the base study and the long-term emergency (LTE) rating in Section~\ref{sec:rating}. A bridge is a branch whose loss splits the network. Its flow has no other route, so (P2) forces it to zero and each side must balance its own load. We add (P1) rows by constraint generation until no overload exceeds $10^{-6}$~MW, which yields the exact preventive optimum. The big-M model has no N-1 mode, because a further failure can break the paths its angle bounds rely on.
+$\bar F_\ell$ is the post-contingency rating: the continuous rating $F_\ell$ in the base study and the long-term emergency (LTE) rating in Section~\ref{sec:rating}. The LTE rating is a higher flow limit that operators may use for a limited time after a failure. A bridge is a branch whose loss splits the network. Its flow has no other route, so (P2) forces it to zero and each side must balance its own load. We add (P1) rows by constraint generation until no overload exceeds $10^{-6}$~MW, which yields the exact preventive optimum. The big-M model has no N-1 mode, because a further failure can break the paths its angle bounds rely on.
 
-\subsection{Daily feasibility model}
+\subsection{Q2: Daily feasibility model}\label{sec:daily-model}
 The daily model asks whether some calendar meets the windows and crews and passes preventive N-1 in all 8,736 hours, with durations and starts in days. Its master MILP keeps (S1), limits each area to two active jobs per day (D1), and minimizes a steering objective that spreads jobs apart. We check each proposed calendar by solving the secure LP in every hour of every day under that day's outage set, and two cut families return failures to the master.
 \begin{itemize}
 \item \emph{Capacity cuts (K).} Take a connected bus group $C$ of at most 9 buses with at most 4 boundary lines, and let $R$ be the boundary lines in service when set $U$ is out. A secure dispatch imports at most
@@ -154,89 +214,74 @@ A calendar whose days all pass is a witness, and the workload is feasible. A mas
 
 \section{Solution approach}\label{sec:approach}
 
-\paragraph{Exact methods.} We implement every model in Python and solve it with HiGHS \cite{huangfu2018} through SciPy \cite{virtanen2020}, with a 120~s limit per MILP solve and a $10^{-6}$ relative gap. The configuration MILP spends most of its time pricing outage sets; each price is one dispatch LP per representative hour, cached by hour and topology. The N-1 LP recomputes PTDFs and LODFs for each topology, finds bridges by graph connectivity, and adds violated (P1) rows until none remain.
+\paragraph{Exact methods (both questions).} We implemented every model in Python, with coding assistance from Claude (Anthropic), and solve it with HiGHS \cite{huangfu2018} through SciPy \cite{virtanen2020}, with a 120~s limit per MILP solve and a $10^{-6}$ relative gap, on an Apple M4 Max (14 cores) with Python 3.12.8, SciPy 1.17.0 and NumPy 2.3.5. Our code, the hashes of the pinned data and the commands that regenerate every table and figure are at \url{https://github.com/ChinhTranKaizen/INDU6231_TX_outage/tree/final-submission} (see its \texttt{README.md}). The configuration MILP spends most of its time pricing outage sets; each price is one dispatch LP per representative hour, cached by hour and topology. The N-1 LP recomputes the power transfer distribution factors (PTDFs, the sensitivity of branch flows to bus injections) and the LODFs for each topology, finds bridges by graph connectivity, and adds violated (P1) rows until none remain.
 
-\paragraph{Heuristics.} The course covers dispatching rules and constructive heuristics, so we compare the exact optimum with three one-pass rules that place jobs without backtracking:
+\paragraph{Q1: lazy exact pricing.} Pricing every outage set on all 168 hours of its week is exact but needs 32k to 184k LPs per narrow 10-job instance. The lazy scheme keeps for every pair of hour and outage set either an exact cost or a valid lower bound. Copper-plate zero certificates (a copper plate ignores network limits) show that a set changes an hour's cost by at most $\varepsilon=\$10^{-3}$ when the intact network is uncongested and its injections respect every rating without the set, and cross-hour dual bounds follow from weak duality, because the equality duals of any LP solved for a topology bound its cost in every other hour. The configuration MILP on these lower prices returns a calendar and a bound; we solve LPs for the sets that calendar uses, 8 unknown hours at a time, until the calendar is priced exactly and its cost lies within \$1 of the bound, which certifies the full-year optimum.
+\paragraph{Q1: heuristics and local search.} The course covers dispatching rules and constructive heuristics, so we compare the exact optimum with two one-pass rules that place jobs without backtracking:
 \begin{enumerate}
-\item \textbf{EDD.} Sort jobs by deadline and start each at the earliest week that crews and conflicts allow. This rule ignores cost.
+\item \textbf{Earliest due date (EDD).} Sort jobs by deadline and start each at the earliest week that crews and conflicts allow. This rule ignores cost.
 \item \textbf{Separable greedy.} Sort jobs by least slack (fewest feasible starts), then pick the start with the lowest separable cost $c_{js}$ among those that crews and conflicts allow.
-\item \textbf{Network greedy.} Use the same order, but pick the start with the lowest \emph{marginal joint} cost $\sum_{t}[Q_t(S_t\cup\{j\})-Q_t(S_t)]$ given the jobs already placed, read from the exact configuration table. A start qualifies only if every week it touches stays a priced configuration.
 \end{enumerate}
 
-\paragraph{Validation.} We check every calendar, exact or heuristic, against windows, crews and conflicts, re-price it with independently rebuilt fixed-topology LPs, and replay it on all 8,736 hours with flow audits. The code raises an error on any AC, HVDC or open-branch violation above $10^{-5}$~MW. The replay proves feasibility and realized cost. It cannot prove full-year optimality, because the optimizers see 156 representative hours.
+The rules never revisit a choice, so we add an improvement step: first-improvement descent from each rule's calendar, with simulated annealing (3 million iterations, capped at 10~s) as a check. A calendar's cost $\sum_t[Q_t(A_t)-Q_t(\varnothing)]$ is a table lookup, where $A_t$ is the active set of week $t$, and a calendar is feasible when every $A_t\in\mathcal F_t$. A move shifts one job, swaps two starts, or moves two jobs at once (joint). Descent is instant, but it reads the exhaustively enumerated cost table, so it is not a standalone heuristic at scale: building the table takes 74~s at 30 jobs on representative hours and 98,448 LPs at 10 jobs on all hours.
 
-\paragraph{Daily classifier.} The sweep first builds a single-outage table: the secure LP for the intact network and for each one-branch outage in every hour, 1,057,056 LPs. It then enumerates capacity cuts, checks each single-branch cut against the table, and runs the Benders loop of Section~\ref{sec:models} for each workload, in parallel over 13 processes, with 600~s per workload and an 1,800~s retry for unresolved ones.
+\paragraph{Validation (both questions).} We check every calendar, exact or heuristic, against windows, crews and conflicts, re-price it with independently rebuilt fixed-topology LPs, and replay it on all 8,736 hours with flow audits. The code raises an error on any AC, HVDC or open-branch violation above $10^{-5}$~MW. The replay proves feasibility and realized cost. It cannot prove full-year optimality for the representative-hour optimizers, which see 156 hours.
+
+\paragraph{Q2: daily classifier.} The sweep first builds a single-outage table: the secure LP for the intact network and for each one-branch outage in every hour, 1,057,056 LPs. It then enumerates capacity cuts, checks each single-branch cut against the table, and runs the Benders loop of Section~\ref{sec:daily-model} for each workload, in parallel over 13 processes, with 600~s per workload and a 1,800~s retry for unresolved ones.
 
 \section{Computational results and analysis}\label{sec:results}
 
-\subsection{Exact models: size and solve time}
+Sections~\ref{sec:milpresults} to~\ref{sec:variants} answer Q1 with weekly cost models. Sections~\ref{sec:security} to~\ref{sec:daily} answer Q2: Section~\ref{sec:security} sets the security policy that the daily study uses, Section~\ref{sec:rating} tests its rating convention, and Section~\ref{sec:daily} reports the random-workload sweep.
 
-Table~\ref{tab:milp} lists every weekly MILP; all reached proven optimality within their time limit. For 10 jobs the big-M and configuration models return the same calendar and objective to the cent. The big-M model needs 5,196 branch-and-bound nodes and 109~s. The configuration model closes at the root in 0.01~s after 7~s of LP pricing. At 30 jobs pricing takes 74~s for 5,809 outage sets and the MILP 0.1~s, so pricing sets the run time. The separable models solve in milliseconds but optimize the wrong objective (Section~\ref{sec:coupling}).
+\subsection{Q1: Exact models, size and solve time}\label{sec:milpresults}
+
+Table~\ref{tab:milp} lists the core-family MILPs; all reached proven optimality within their time limit. For 10 jobs the big-M and configuration models return the same calendar and objective to the cent. The big-M model needs 5,196 branch-and-bound nodes and 109~s. The configuration model closes at the root in 0.01~s after 7~s of LP pricing. At 30 jobs pricing takes 74~s for 5,809 outage sets and the MILP 0.1~s, so pricing sets the run time. The separable models solve in milliseconds but optimize the wrong objective (Section~\ref{sec:coupling}).
 
 \begin{table}[ht]
 \centering\small
-\caption{Weekly MILPs, seed 42, two crews per area, narrow windows. Objective: representative-hour cost above the intact network (USD). Source: \texttt{results/core*/}.}\label{tab:milp}
-\begin{tabular}{llrrrrrr}
+\caption{Size and solve time of the weekly MILPs, seed 42, two crews per area, narrow windows. All reached proven optimality. Nodes: branch-and-bound nodes (1 means solved at the root). Binaries: start variables $x_{js}$. Continuous: all other variables, namely the activities $y_{jt}$ (continuous in the solver, since binary starts force them to 0 or 1) plus the dispatch variables of every representative hour in the big-M model, or the set weights $z_{tS}$ in the configuration and N-1 models. Rows: constraints. Sources: \texttt{results/core*/} and \texttt{results/n\_minus\_one\_pocket\_exceptions/core10/}.}\label{tab:milp}
+\begin{tabular}{llrrrrr}
 \toprule
-Jobs & Model & Objective & Nodes & Binaries & Continuous & Rows & Time (s)\\
+Jobs & Model & Nodes & Binaries & Continuous & Rows & Time (s)\\
 \midrule
-10 & Separable & $-84{,}370$ & 1 & 46 & 130 & 179 & 0.006\\
-10 & Direct big-M & $-147{,}706$ & 5,196 & 46 & 16,706 & 8,915 & 109.21\\
-10 & Configuration & $-147{,}706$ & 1 & 46 & 716 & 322 & 7.01 + 0.010\\
-20 & Separable & $-132{,}264$ & 1 & 99 & 380 & 495 & 0.006\\
-20 & Configuration & $-206{,}513$ & 1 & 99 & 3,506 & 894 & 38.62 + 0.054\\
-30 & Separable & $-110{,}050$ & 1 & 147 & 750 & 930 & 0.007\\
-30 & Configuration & $-189{,}162$ & 1 & 147 & 6,559 & 1,705 & 73.94 + 0.105\\
-10 & N-1, four exceptions & $25{,}334{,}107$ & 1 & 46 & 591 & 322 & 9.28 + 0.006\\
+10 & Direct big-M & 5,196 & 46 & 16,706 & 8,915 & 109.21\\
+10 & Configuration & 1 & 46 & 716 & 322 & 7.01 + 0.010\\
+20 & Configuration & 1 & 99 & 3,506 & 894 & 38.62 + 0.054\\
+30 & Configuration & 1 & 147 & 6,559 & 1,705 & 73.94 + 0.105\\
+10 & N-1, four exceptions & 1 & 46 & 591 & 322 & 9.28 + 0.006\\
 \bottomrule
 \end{tabular}\\[2pt]
-{\footnotesize Configuration times are pricing + MILP. Pricing used 1,758, 9,378 and 17,427 LPs for 586, 3,126 and 5,809 outage sets.}
+{\footnotesize Configuration and N-1 times are pricing + MILP; pricing used 1,758, 9,378 and 17,427 LPs for 586, 3,126 and 5,809 outage sets at 10, 20 and 30 jobs. The separable models (46, 99 and 147 binaries; 130, 380 and 750 continuous variables) solve at the root in at most 0.007~s.}
 \end{table}
 
-\subsection{Network coupling, heuristics and the value of the exact model}\label{sec:coupling}
+\subsection{Q1: Network coupling, heuristics and local search}\label{sec:coupling}
 
-Table~\ref{tab:calendars} prices every calendar on the representative hours and on all 8,736 hours.
-
-\begin{table}[ht]
-\centering\footnotesize
-\setlength{\tabcolsep}{4pt}
-\caption{Cost above the intact network (USD) of each calendar. ``Rep.'': the 156 representative hours. ``Year'': all 8,736 hours. ``Gap'': year cost minus the network-aware MILP's. Sources: \texttt{results/core*/comparison.json}, \texttt{results/heuristics/summary.json}.}\label{tab:calendars}
-\begin{tabular}{lrrrrrrrrr}
-\toprule
-& \multicolumn{3}{c}{10 jobs} & \multicolumn{3}{c}{20 jobs} & \multicolumn{3}{c}{30 jobs}\\
-\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}
-Calendar & Rep. & Year & Gap & Rep. & Year & Gap & Rep. & Year & Gap\\
-\midrule
-EDD rule & 216,579 & 180,650 & 90,939 & 174,159 & 128,752 & 104,176 & 397,310 & 381,560 & 131,224\\
-Network greedy & $-131{,}268$ & 125,331 & 35,619 & $-188{,}478$ & 61,346 & 36,769 & $-171{,}247$ & 294,334 & 43,997\\
-Separable greedy & $-139{,}096$ & 97,946 & 8,234 & $-196{,}305$ & 34,205 & 9,628 & $-175{,}215$ & 267,343 & 17,006\\
-Separable MILP & $-140{,}618$ & 97,474 & 7,762 & $-178{,}907$ & 48,094 & 23,518 & $-161{,}275$ & 284,488 & 34,151\\
-Network-aware MILP & $-147{,}706$ & 89,712 & 0 & $-206{,}513$ & 24,577 & 0 & $-189{,}162$ & 250,337 & 0\\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\paragraph{Coupling saves 8 to 49\% of the maintenance increment.} Over the full year the network-aware calendar costs \$7,762 (8.0\%), \$23,518 (48.9\%) and \$34,151 (12.0\%) less than the separable one at 10, 20 and 30 jobs, with no shedding and no overloads. The separable model misprices its own calendar by \$46k to \$56k, the value of the interactions it ignores. Against the \$432.8M annual operating cost these savings stay below 0.01\%, so they matter for ranking calendars more than for the operating budget. Both calendars face the same windows, crews, baseline and full-year replay, and the replay is out of sample for both optimizers. These three nested instances share one seed, and Section~\ref{sec:sensitivity} shows that the full-year advantage does not hold across seeds until we price on all hours.
-
-\paragraph{Cost-blind dispatching is expensive.} The EDD rule packs jobs at the start of their windows and costs \$91k to \$131k more than the optimum over the year, 1.5 to 5 times the optimal maintenance increment. Any cost information recovers most of that gap. Each heuristic builds its calendar in under 3~ms, and none failed to place a job.
-
-\paragraph{The greedy heuristics reverse the expected order.} The separable greedy finishes \$8.2k, \$9.6k and \$17.0k above the optimum at 10, 20 and 30 jobs, and at 20 and 30 jobs it beats the separable \emph{MILP} by \$13.9k and \$17.1k. The network greedy sees the exact joint cost of each placement and still finishes \$35.6k to \$44.0k above the optimum, behind both. Joint costs are non-additive: one outage often lowers cost and two raise it. A myopic rule locks early jobs into weeks that look cheap given what it has placed, and later jobs inherit the expensive overlaps. The separable rule ignores interactions and spreads jobs out, which suits this network. Exact joint prices pay off inside an optimizer that can trade placements against each other, and mislead a one-pass rule.
-
-Figure~\ref{fig:gantt} shows four 10-job calendars. The network-aware MILP moves B33-1, A15 and AB2 relative to the separable MILP. The N-1 secure calendar spreads the area-2 and area-3 jobs further apart, and EDD starts every job as early as it can. Figure~\ref{fig:crews} shows crew use for the 30-job network-aware calendar. Both crews of an area work in 14 of the 156 area-weeks, so the crew limit binds in a few weeks and network cost places the rest.
+We replay every calendar on all 8,736 hours. On the 156 representative hours every cost-aware calendar shows a negative increment ($-\$206.5$k to $-\$139.1$k), yet over the full year each costs \$24.6k to \$284.5k more than the intact network, because representative hours overstate the intact baseline (Section~\ref{sec:sensitivity}). Figure~\ref{fig:calgaps} therefore compares the calendars on the full year.
 
 \begin{figure}[ht]
 \centering
-\includegraphics[width=\textwidth]{gantt_core10.pdf}
+\includegraphics[width=0.75\textwidth]{calendar_gaps.pdf}
+\caption{Full-year cost of each calendar above the network-aware MILP's, core family (seed 42, two crews, narrow windows). The network-aware MILP itself costs \$89,712, \$24,577 and \$250,337 above the intact network at 10, 20 and 30 jobs. Sources: \texttt{results/core*/comparison.json}, \texttt{results/heuristics/summary.json}.}\label{fig:calgaps}
+\end{figure}
+
+\paragraph{The coupling saving is small and does not generalize.} Across the 12 ten-job instances of Section~\ref{sec:sensitivity}, the mean full-year saving of the network-aware calendar over the separable one is \$3.1k and the median \$60. The core family looks better: the network-aware calendar costs \$7,762 (8.0\%), \$23,518 (48.9\%) and \$34,151 (12.0\%) less over the full year at 10, 20 and 30 jobs, with no shedding and no overloads, but these three instances are nested prefixes of one seed. The separable model misprices its own calendar by \$46k to \$56k. Against the \$432.8M annual operating cost these savings stay below 0.01\%, so they matter for ranking calendars more than for the operating budget. Both calendars face the same windows, crews, baseline and full-year replay, and the replay is out of sample for both optimizers.
+
+\paragraph{Cost-blind EDD is expensive.} The EDD rule packs jobs at the start of their windows and costs \$91k to \$131k more than the optimum over the year; its increment is 1.5 to 5.2 times the optimal one. Any cost information recovers most of that gap. Each heuristic builds its calendar in under 6~ms, and on the core family none failed to place a job.
+
+\paragraph{A simple cost-aware rule comes close to the representative-hour optimum.} Figure~\ref{fig:calgaps} measures each gap against the calendar that is optimal on representative hours, replayed over the year. The separable greedy finishes \$8.2k, \$9.6k and \$17.0k above the optimum at 10, 20 and 30 jobs, and at 20 and 30 jobs it beats the separable \emph{MILP} by \$13.9k and \$17.1k.
+
+\paragraph{Local search reaches the table optimum from every start.} We ran descent from the EDD and separable-greedy calendars on four tables: core 10, 20 and 30 jobs on representative hours, and core 10 jobs on all hours. All 8 starts reach the table optimum in at most 0.06~s, and annealing does too. Shift-only descent stalls \$3.7k to \$8.7k above the optimum on the representative-hour tables, so the pair moves matter. On all hours of the core 10-job case the start gaps are \$123.6k (EDD) and \$40.9k (separable greedy). At 30 jobs the descent calendars tie the MILP on the table yet cost \$5.0k to \$6.7k more over the year, a difference the representative-hour table cannot see. On the other eleven 10-job instances, descent from the rule calendars reaches the optimum in 17 of 19 runs and stops at most \$2,257 above it. Because descent reads the table, these runs show that pair moves repair the one-pass rules, not that local search replaces the exact model.
+
+Figure~\ref{fig:gantt} shows four 10-job calendars. The network-aware MILP moves B33-1, A15 and AB2 relative to the separable MILP. The N-1 secure calendar spreads the area-2 and area-3 jobs further apart, and EDD starts every job as early as it can. In the 30-job network-aware calendar, both crews of an area work in only 14 of the 156 area-weeks, so the crew limit binds in a few weeks and network cost places the rest.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.92\textwidth]{gantt_core10.pdf}
 \caption{Gantt charts of four 10-job calendars, colored by crew area.}\label{fig:gantt}
 \end{figure}
 
-\begin{figure}[ht]
-\centering
-\includegraphics[width=0.85\textwidth]{crew_use_core30.pdf}
-\caption{Crews busy per week and area, 30-job network-aware calendar.}\label{fig:crews}
-\end{figure}
 
-\subsection{Robustness across seeds, crews and windows}\label{sec:sensitivity}
+\subsection{Q1: Robustness across seeds, crews and windows}\label{sec:sensitivity}
 
 The results above come from one instance family. To test them, we solved all 12 ten-job instances of the suite: three seeds, one or two crews per area, and narrow or wide windows. Table~\ref{tab:sens} reports the saving of the network-aware MILP over the separable MILP on both pricings, and how far each heuristic lands from the network-aware MILP over the full year.
 
@@ -244,66 +289,106 @@ The results above come from one instance family. To test them, we solved all 12 
 \centering\footnotesize
 \setlength{\tabcolsep}{4.5pt}
 \caption{Ten-job sensitivity grid. ``Saving'': separable MILP cost minus network-aware MILP cost (USD). ``Gap'': heuristic full-year cost minus network-aware MILP full-year cost (USD); negative means the heuristic did better over the year. ``fail'': the one-pass rule could not place a job. Source: \texttt{results/sensitivity/summary.json}.}\label{tab:sens}
-\begin{tabular}{rclrrrrrrr}
+\begin{tabular}{rclrrrrrr}
 \toprule
-& & & & & \multicolumn{2}{c}{Saving} & \multicolumn{3}{c}{Full-year gap}\\
-\cmidrule(lr){6-7}\cmidrule(lr){8-10}
-Seed & Crews & Windows & Sets & Pricing (s) & Rep. & Year & EDD & Sep.\ greedy & Net.\ greedy\\
+& & & & & \multicolumn{2}{c}{Saving} & \multicolumn{2}{c}{Full-year gap}\\
+\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+Seed & Crews & Windows & Sets & Pricing (s) & Rep. & Year & EDD & Sep.\ greedy\\
 \midrule
-42 & 1 & narrow & 230 & 2 & 443 & $-4{,}707$ & 46,284 & fail & $-4{,}707$\\
-42 & 1 & wide & 1,432 & 13 & 157 & 2,803 & 132,524 & 2,563 & 2,563\\
-42 & 2 & narrow & 586 & 5 & 7,088 & 7,762 & 90,939 & 8,234 & 35,619\\
-42 & 2 & wide & 8,936 & 72 & 80,591 & 20,371 & 393,791 & 20,371 & $-13{,}704$\\
-43 & 1 & narrow & 191 & 1 & 0 & 0 & $-52{,}507$ & fail & fail\\
-43 & 1 & wide & 1,385 & 10 & 1,227 & 121 & 432,570 & 187,890 & 187,890\\
-43 & 2 & narrow & 570 & 5 & 145,733 & 32,526 & $-17{,}875$ & 32,526 & $-13{,}068$\\
-43 & 2 & wide & 8,158 & 57 & 41,889 & $-4{,}417$ & 279,947 & $-4{,}705$ & 187,435\\
-44 & 1 & narrow & 306 & 2 & 194 & 443 & 44,320 & fail & fail\\
-44 & 1 & wide & 1,580 & 11 & 1,368 & $-3{,}116$ & 96,965 & 66,601 & $-34{,}729$\\
-44 & 2 & narrow & 1,097 & 10 & 6,128 & $-10{,}734$ & 160,621 & $-10{,}734$ & $-31{,}064$\\
-44 & 2 & wide & 9,617 & 68 & 91,691 & $-3{,}600$ & 275,923 & $-3{,}600$ & $-22{,}204$\\
+42 & 1 & narrow & 230 & 2 & 443 & $-4{,}707$ & 46,284 & fail\\
+42 & 1 & wide & 1,432 & 13 & 157 & 2,803 & 132,524 & 2,563\\
+42 & 2 & narrow & 586 & 5 & 7,088 & 7,762 & 90,939 & 8,234\\
+42 & 2 & wide & 8,936 & 72 & 80,591 & 20,371 & 393,791 & 20,371\\
+43 & 1 & narrow & 191 & 1 & 0 & 0 & $-52{,}507$ & fail\\
+43 & 1 & wide & 1,385 & 10 & 1,227 & 121 & 432,570 & 187,890\\
+43 & 2 & narrow & 570 & 5 & 145,733 & 32,526 & $-17{,}875$ & 32,526\\
+43 & 2 & wide & 8,158 & 57 & 41,889 & $-4{,}417$ & 279,947 & $-4{,}705$\\
+44 & 1 & narrow & 306 & 2 & 194 & 443 & 44,320 & fail\\
+44 & 1 & wide & 1,580 & 11 & 1,368 & $-3{,}116$ & 96,965 & 66,601\\
+44 & 2 & narrow & 1,097 & 10 & 6,128 & $-10{,}734$ & 160,621 & $-10{,}734$\\
+44 & 2 & wide & 9,617 & 68 & 91,691 & $-3{,}600$ & 275,923 & $-3{,}600$\\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\paragraph{The full-year advantage does not generalize.} On representative hours the network-aware MILP beats or ties the separable MILP in all 12 instances, by \$31k on average, as its optimality guarantees. Over the full year it wins in 6, ties in 1 and loses in 5, by \$3.1k to \$10.7k. The mean full-year saving is \$3.1k and the median \$60. The core case of Section~\ref{sec:coupling} (seed 42, two crews, narrow windows) sits among the favorable instances. With three representative hours per week, the pricing error matches the coupling effect it is meant to capture.
 
-\paragraph{The representative-hour optimum is often beaten.} Representative hours overstate the intact baseline by \$19.6M, so on the core family both MILP calendars show increments of $-\$207$k to $-\$140$k on those hours and \$25k to \$284k over the year, and the network greedy and the separable MILP swap order at 20 and 30 jobs (Table~\ref{tab:calendars}). Across the grid, some heuristic beats the network-aware MILP over the full year in 8 of 12 instances, and in 2 of them (seed 43) the cost-blind EDD rule does. We chose representative hours by net load alone, which ignores where congestion occurs. Wider windows multiply the number of priced sets by 5 to 15 and pricing time to at most 72~s, while every MILP still closes in under 0.5~s. One crew per area leaves little freedom: in three single-crew narrow instances the separable greedy hits a dead end, and in one the two MILPs pick the same calendar.
+\paragraph{The full-year advantage does not generalize.} On representative hours the network-aware MILP beats or ties the separable MILP in all 12 instances (Table~\ref{tab:sens}), by \$31k on average, as its optimality guarantees. Over the full year it wins in 6, ties in 1 and loses in 5, by \$3.1k to \$10.7k. The core case of Section~\ref{sec:coupling} (seed 42, two crews, narrow windows) sits among the favorable instances. With three representative hours per week, the pricing error matches the coupling effect it is meant to capture. This overturns the progress-report finding that representative hours rank the calendars correctly.
 
-\paragraph{Exact full-year pricing.} Dispatch separates by hour, so the configuration MILP becomes exact on the full year if we price every set on all 168 hours of its week instead of three. We ran this full-hour model on the six narrow-window instances, together with a separable model priced on the same full-hour table (a weekly set costs the sum of its single-outage increments). Table~\ref{tab:fullhour} compares them with the representative-hour MILP calendar, all priced on the full year.
+\paragraph{The representative-hour optimum is often beaten.} Across the grid, a one-pass rule beats the network-aware MILP over the full year in 5 of 12 instances, and in 2 of them (seed 43) the cost-blind EDD rule does. We chose representative hours by net load alone, which ignores where congestion occurs. Wider windows multiply the number of priced sets by 5 to 15 and raise pricing time to at most 72~s, while every MILP still closes in under 0.5~s. One crew per area leaves little freedom: in three single-crew narrow instances the separable greedy hits a dead end, and in one the two MILPs pick the same calendar.
+
+\subsection{Q1: Exact full-year pricing}\label{sec:exact}
+
+Dispatch separates by hour, so the configuration MILP becomes exact on the full year if we price every set on all 168 hours of its week instead of three. We ran this full-hour model on the six narrow-window instances, together with a separable model priced on the same full-hour table (a weekly set costs the sum of its single-outage increments), and solved the network model again with the lazy scheme of Section~\ref{sec:approach}. Table~\ref{tab:fullhour} compares the calendars, all priced on the full year.
 
 \begin{table}[ht]
 \centering\footnotesize
-\setlength{\tabcolsep}{4.5pt}
-\caption{Full-year cost above the intact network (USD) of three calendars on the six narrow-window instances. All MILPs reached proven optimality. Source: \texttt{results/sensitivity\_full\_hour/summary.json}.}\label{tab:fullhour}
+\setlength{\tabcolsep}{3.5pt}
+\caption{Full-year cost above the intact network (USD), 10 jobs, all MILPs proven optimal. ``Exhaustive'': LPs of full-hour pricing ($^\dagger$ outage-hour pairs for the wide case, never run). ``Lazy'': LPs of the certified lazy scheme, with its share of the exhaustive count. ``Sampling'': a heuristic that adds badly fitted hours and has no bound. ``Coupling saving'': full-hour separable minus full-hour network. ``Pricing gain'': representative-hour network MILP minus full-hour network MILP. Wide row: seed 42, two crews, windows that contain the narrow ones. Sources: \texttt{results/sensitivity\_full\_hour/summary.json}, \texttt{results/extensions/hour\_generation/summary.json}.}\label{tab:fullhour}
 \begin{tabular}{rcrrrrrrrr}
 \toprule
-& & & & & Rep.-hour & \multicolumn{2}{c}{Full-hour MILP} & Coupling & Pricing\\
-\cmidrule(lr){7-8}
-Seed & Crews & Sets & LPs & Pricing (s) & network MILP & separable & network & saving & gain\\
+& & Exhaustive & Rep.-hour & \multicolumn{2}{c}{Full-hour MILP} & Coupling & Pricing & Lazy LPs & Sampling\\
+\cmidrule(lr){5-6}
+Seed & Crews & LPs & network & separable & network & saving & gain & (\% exh.) & heuristic\\
 \midrule
-42 & 1 & 230 & 38,640 & 102 & 86,527 & 62,739 & 62,739 & 0 & 23,788\\
-42 & 2 & 586 & 98,448 & 245 & 89,712 & 59,060 & 57,071 & 1,990 & 32,641\\
-43 & 1 & 191 & 32,088 & 84 & 188,602 & 109,915 & 109,912 & 3 & 78,690\\
-43 & 2 & 570 & 95,760 & 235 & 201,412 & 110,124 & 105,545 & 4,579 & 95,867\\
-44 & 1 & 306 & 51,408 & 132 & 131,628 & 129,611 & 126,716 & 2,896 & 4,912\\
-44 & 2 & 1,097 & 184,296 & 459 & 118,421 & 84,357 & 76,577 & 7,780 & 41,844\\
+42 & 1 & 38,640 & 86,527 & 62,739 & 62,739 & 0 & 23,788 & 7,848 (20.3) & 68,839\\
+42 & 2 & 98,448 & 89,712 & 59,060 & 57,071 & 1,990 & 32,641 & 12,386 (12.6) & 60,756\\
+43 & 1 & 32,088 & 188,602 & 109,915 & 109,912 & 3 & 78,690 & 7,378 (23.0) & 120,012\\
+43 & 2 & 95,760 & 201,412 & 110,124 & 105,545 & 4,579 & 95,867 & 13,051 (13.6) & 106,822\\
+44 & 1 & 51,408 & 131,628 & 129,611 & 126,716 & 2,896 & 4,912 & 8,664 (16.9) & 127,255\\
+44 & 2 & 184,296 & 118,421 & 84,357 & 76,577 & 7,780 & 41,844 & 11,435 (6.2) & 79,576\\
+42, wide & 2 & 1,501,248$^\dagger$ & 76,376 & -- & $-33{,}302$ & -- & 109,678 & 43,052 (2.9) & --\\
 \bottomrule
-\end{tabular}\\[2pt]
-{\footnotesize ``Coupling saving'': full-hour separable minus full-hour network. ``Pricing gain'': representative-hour network MILP minus full-hour network MILP.}
+\end{tabular}
 \end{table}
-
-Exact pricing restores the expected order. The full-hour network-aware calendar beats or ties the full-hour separable one in all six instances, by \$0 to \$7,780 (up to 9.2\% of the separable increment), as its optimality now guarantees on the true objective. Pricing on the right hours matters far more than pricing interactions, though. Moving from three representative hours to all 168 lowers the cost of the network-aware calendar by \$4.9k to \$95.9k (\$46k on average, 4 to 48\%), and even the full-hour \emph{separable} calendar beats the representative-hour network-aware calendar in all six instances. Full-hour pricing needs 32k to 184k LPs and 84 to 459~s per instance on a shared machine, and the MILP itself still solves at the root. Section~\ref{sec:ext-hourgen} certifies the same six optima with 6 to 23\% of these LPs and extends exact pricing to a wide-window instance.
-
-\subsection{Preventive N-1 security}\label{sec:security}
-
-\paragraph{Strict N-1 fails before maintenance.} With all 120 branches as contingencies, the intact network has no secure dispatch in 172 of 8,736 hours. B11 alone connects bus 207 and C11 alone connects bus 307. Each of those buses holds two 55~MW combustion turbines (110~MW) and up to 125~MW of load, so losing the link strands load: B11 in 162 hours, C11 in 39, with 29 shared. Some of these hours fall in weeks 29, 30 and 33, outside every job window, which makes the weekly N-1 MILPs infeasible for every job set.
-
-\paragraph{Exceptions.} With B11 and C11 excepted, 20 summer hours (18 July to 26 August, source-local time) still fail. The 207/208 pocket needs up to 296~MW, holds 110~MW of local generation, and imports over two 175~MW lines, B12-1 and B13-2. Losing either line leaves $110+175=285<296$~MW whatever the calendar, so a single capacity cut proves all 66,000 daily workloads infeasible. Excepting B12-1 and B13-2 as well, the ``four-exception'' policy, yields a 10-job secure calendar that passes all 1,009,848 hour-contingency checks of the year. Its full-year increment is \$29,974,989, against \$89,712 for the same job set without N-1, so preventive dispatch accounts for nearly all of it. Figure~\ref{fig:pocket} shows the pocket and Table~\ref{tab:policies} compares the policies.
 
 \begin{figure}[ht]
 \centering
-\begin{tikzpicture}[bus/.style={draw,thick,minimum width=1.4cm,minimum height=0.7cm,font=\small},
+\includegraphics[width=\textwidth]{pricing_and_levers.pdf}
+\caption{What is worth more than pricing outages together, full-year savings with all hours priced. (a) Pricing gain (representative-hour minus full-hour network-aware calendar) against coupling saving (full-hour separable minus full-hour network-aware calendar), six narrow 10-job instances. (b) Value of each scheduling lever on the core 10-job case against the hard-deadline calendar (\$57,071); generator co-scheduling shows the co-located placement. Sources: \texttt{results/sensitivity\_full\_hour/summary.json}, \texttt{results/sensitivity/summary.json}, Table~\ref{tab:variants}.}\label{fig:pricingcoupling}
+\end{figure}
+
+Exact pricing restores the expected order. The full-hour network-aware calendar beats or ties the full-hour separable one in all six narrow instances, by \$0 to \$7,780 (up to 9.2\% of the separable increment), as its optimality now guarantees on the hourly DC objective. Pricing on the right hours matters far more than pricing interactions, though (Figure~\ref{fig:pricingcoupling}a). Moving from three representative hours to all 168 lowers the cost of the network-aware calendar by \$4.9k to \$95.9k (\$46k on average, 4 to 48\%), and even the full-hour \emph{separable} calendar beats the representative-hour network-aware calendar in all six instances. Exhaustive full-hour pricing needs 84 to 459~s per instance on a shared machine, and the MILP itself still solves at the root.
+
+The lazy scheme certifies the same six optima (within \$$10^{-7}$) with 7.4k to 13.1k LPs, 6 to 23\% of exhaustive pricing, and a replay with fresh LPs reproduces each cost. Zero certificates settle 45 to 55\% of the hour-set pairs with a non-empty set on the narrow instances, and a dual from one hour bounds the rest of its topology's week. The sampling heuristic spends 5.0k to 18.7k LPs and stops \$540 to \$10,100 above the optimum with no way to detect the gap. On the wide-window core instance the lazy scheme certifies the optimum with 43,052 LPs (2.9\%) in 608~s, where exhaustive pricing would need 1.5M. That optimum is below the intact network (Section~\ref{sec:variants} explains why), and it beats the three-hour calendar by \$109,678. At 20 or 30 jobs, enumerating the crew-feasible sets per week becomes the limit. Column generation (price-and-branch with big-M pricing MILPs) reproduces three enumerated optima to the cent but runs slower: on the core instance with all hours it needs 52,752 LPs and about 1,090~s, against 98,448 LPs (245~s) for exhaustive pricing and 12,386 LPs (92~s) for lazy pricing, and on the wide all-hour case it stops uncertified, \$6,312 above the optimum.
+
+\subsection{Q1: Scheduling variants, flexibility and policy constraints}\label{sec:variants}
+
+The base model fixes hard deadlines, narrow windows, non-preemption and a branch-only job set. We relax or add one assumption at a time and price every variant on all 8,736 hours. Table~\ref{tab:variants} states each change in the notation of Section~\ref{sec:problem}. Soft deadlines give $P\mid r_j,d_j,M_j,\text{conflicts}\mid\sum_tQ_t(S_t)+\lambda\sum_jT_j$, where $T_j$ is the tardiness of job $j$ in weeks (the hard limit moves to $d_j+4$) and $\lambda$ a price in USD per job-week. Preemption gives $P\mid r_j,\bar d_j,M_j,\text{conflicts},\text{prmp}\mid\sum_tQ_t(S_t)+\sigma\sum_jw_j$, where $w_j=1$ if job $j$ splits into two blocks and $\sigma$ is a setup penalty.
+
+\begin{table}[ht]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.1}
+\caption{Scheduling variants, core 10-job case (seed 42, two crews, narrow windows) unless stated, all 8,736 hours priced. Costs in USD above the intact network. Sources: \texttt{results/extensions/<name>/summary.json} for preemption, operating\_rules and generator\_maintenance, and \texttt{summary\_full.json} for tardiness; \texttt{results/extensions/hour\_generation/} for the wide case.}\label{tab:variants}
+\begin{tabular}{>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{3.8cm}>{\raggedright\arraybackslash}p{5.9cm}>{\raggedright\arraybackslash}p{3.0cm}}
+\toprule
+Variant & Change to the classification & All-hour cost or value (USD) & Instances with exact results\\
+\midrule
+Hard-deadline baseline & none & 57,071 & six narrow instances (Table~\ref{tab:fullhour})\\
+Soft deadlines & $\bar d_j\to d_j$, objective $+\lambda\sum_jT_j$, 4 weeks of slack & $\lambda=0$ saves 24,522 (43.0\%) on seed 42 and 65,146 (61.7\%) on seed 43; on seed 42 no job is late from $\lambda=5{,}000$ & 2 (seeds 42 and 43, two crews)\\
+Preemption with setup penalty & $+\,$prmp, objective $+\sigma\sum_jw_j$ & free split saves 9,316 (16.3\%); $\sigma=5{,}000$ leaves one split, $\sigma=20{,}000$ none & 4 (core and three one-crew instances)\\
+Operating rules & $+$ rule rows on $y_{jt}$: precedence, spacing, cap, blackout & parallel circuits apart cost 5,103; all four rules together cost 11,451 & 1 (core)\\
+Wide windows & $r_j,\bar d_j$ widened by 8 weeks on each side & certified optimum $-33{,}302$, against 57,071 for narrow windows & 1 (seed 42, two crews)\\
+Generator co-scheduling & six unit overhauls join the jobs with their own crew pool; $Q_t$ prices branch and unit sets & joint plan saves 234 (random units) and 4,092 (co-located units, 0.12\% of their \$3.45M increment): a near-null result & 1 (core, two unit placements)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Slack and splits are worth more than coordination.} Four weeks of deadline slack save \$24,522 on the core case (Figure~\ref{fig:pricingcoupling}b), and a free split saves \$9,316, both more than the \$1,990 that network coordination saves (Table~\ref{tab:fullhour}). On seed 42 most of the value comes early in the $\lambda$ sweep: at $\lambda=\$1{,}000$ the calendar keeps 88\% of the saving with 8 job-weeks of tardiness. Representative-hour pricing hides this value: its $\lambda=0$ calendar on seed 42 costs \$22,386 more over the year than its hard-deadline calendar. Charging an extra crew-week per split raises the core-case value of preemption from \$9,316 to \$13,227. Negative outage increments make this possible, because a longer outage can lower dispatch cost; we did not trace the exact mechanism. The wide-window optimum is negative for the same reason: in DC flow, removing a branch can lower dispatch cost, a Braess-type effect.
+
+
+\paragraph{Caveat.} Most rows rest on the core instance alone. Only soft deadlines (seeds 42 and 43) and preemption (three further one-crew instances) have exact results on more than one instance. Operating rules, wide windows and generator co-scheduling cover one instance each. In operating rules, preemption, soft deadlines and generator co-scheduling, the representative-hour model misprices calendars by as much as the effect under study, and it gets the sign wrong for the parallel-circuit rule, a free split and four weeks of slack.
+
+
+\subsection{Q2: Preventive N-1 security}\label{sec:security}
+
+\paragraph{Strict N-1 fails before maintenance.} With all 120 branches as contingencies, the intact network has no secure dispatch in 172 of 8,736 hours. B11 alone connects bus 207 and C11 alone connects bus 307. Each of those buses holds two 55~MW combustion turbines (110~MW) and up to 125~MW of load, so losing the link strands load: B11 in 162 hours, C11 in 39, with 29 shared. Some of these hours fall in weeks 29, 30 and 33, outside every job window, which makes the weekly N-1 MILPs infeasible for every job set.
+
+\paragraph{Exceptions.} With B11 and C11 excepted, 20 summer hours (18 July to 26 August, source-local time) still fail. The 207/208 pocket needs up to 296~MW, holds 110~MW of local generation, and imports over two 175~MW lines, B12-1 and B13-2. Losing either line leaves $110+175=285<296$~MW whatever the calendar, so a single capacity cut proves all 66,000 daily workloads infeasible. Excepting B12-1 and B13-2 as well, the ``four-exception'' policy, yields a 10-job secure calendar that passes all 1,009,848 hour-contingency checks of the year. Its full-year increment under zero-shedding preventive N-1 is \$29,974,989, against \$89,712 for the same job set without N-1, so preventive dispatch accounts for nearly all of it. Figure~\ref{fig:pocket} shows the pocket.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.85,transform shape,bus/.style={draw,thick,minimum width=1.4cm,minimum height=0.7cm,font=\small},
   lbl/.style={font=\footnotesize,align=center}]
 \node[bus] (b207) at (0,0) {Bus 207};
 \node[bus] (b208) at (4.4,0) {Bus 208};
@@ -321,30 +406,14 @@ Exact pricing restores the expected order. The full-hour network-aware calendar 
 \caption{The 207/208 pocket. Bus 207 hangs on B11 alone, and the pocket imports over B12-1 and B13-2. With one import line lost, 175~MW of continuous rating plus 110~MW of local supply falls 11~MW short of the 296~MW peak; the 208~MW LTE rating covers it.}\label{fig:pocket}
 \end{figure}
 
-\begin{table}[ht]
-\centering\footnotesize
-\setlength{\tabcolsep}{4pt}
-\caption{Preventive N-1 policies. Hours are out of 8,736. ``Secure calendar'': full-year increment of the 10-job secure calendar (USD). Sources: the \texttt{n\_minus\_one*} and \texttt{feasibility\_sweep*} folders under \texttt{results/}.}\label{tab:policies}
-\begin{tabular}{lcrrr}
-\toprule
-Policy & Contingencies & Intact hours failing & Secure calendar & Workloads feasible\\
-\midrule
-Strict, continuous & 120 & 172 & infeasible & not run\\
-B11/C11 excepted, continuous & 118 & 20 & fails 20 hours & 0 of 66,000\\
-Four exceptions, continuous & 116 & 0 & 29,974,989 & 18.9\%\\
-B11/C11 excepted, LTE & 118 & 0 & 15,550,560$^{*}$ & 18.3\%\\
-\bottomrule
-\end{tabular}\\[2pt]
-{\footnotesize $^{*}$Replay of the four-exception calendar under the LTE policy; we did not re-optimize it.}
-\end{table}
 
-\subsection{Rating-policy sensitivity}\label{sec:rating}
+\subsection{Q2: Rating-policy sensitivity}\label{sec:rating}
 
-The base study limits post-contingency flow to the continuous rating, 175~MW on the pocket lines. RTS-GMLC also gives a long-term emergency (LTE) rating, 208~MW on B12-1 and B13-2, and operators allow emergency ratings in the minutes after a failure. We reran the N-1 checks with LTE ratings after the contingency, continuous ratings before it, and only B11 and C11 excepted. Table~\ref{tab:lte} compares the single-outage tables over all 8,736 hours.
+The base study limits post-contingency flow to the continuous rating, 175~MW on the pocket lines. RTS-GMLC also gives an LTE rating, 208~MW on B12-1 and B13-2, which operators allow for a few hours after a failure. We reran the N-1 checks with LTE ratings after the contingency, continuous ratings before it, and only B11 and C11 excepted. Table~\ref{tab:lte} compares the single-outage tables over all 8,736 hours.
 
 \begin{table}[ht]
 \centering\small
-\caption{Hours, out of 8,736, in which a planned outage has no secure dispatch. Sources: \texttt{results/feasibility\_sweep\_pocket\_exceptions/} and \texttt{results/feasibility\_sweep\_lte/}.}\label{tab:lte}
+\caption{Hours, out of 8,736, in which a planned outage has no secure dispatch (selected outages; B11 and C11, excepted as contingencies, fail 162 and 39 hours as planned outages). Sources: \texttt{results/feasibility\_sweep\_pocket\_exceptions/} and \texttt{results/feasibility\_sweep\_lte/}.}\label{tab:lte}
 \begin{tabular}{lrr}
 \toprule
 Planned outage & Continuous, four exceptions & LTE, B11/C11 only\\
@@ -355,20 +424,21 @@ C12-1 or C13-2 & 7,284 & 7,284\\
 B16 or B17 & 333 & 64\\
 C2, C6, C7 or C26 & 1 & 0\\
 C16 or C17 & 20 & 0\\
+C19 or C23 & 5,513 & 5,513\\
 22 radial-feeding branches (A3--A5, A8--A10, \dots) & 8,736 & 8,736\\
 \bottomrule
 \end{tabular}
 \end{table}
 
-With LTE ratings the intact network passes N-1 in every hour without excepting B12-1 and B13-2: one surviving line carries the 186~MW the pocket must import. The rating convention alone created two of the four exceptions. A planned outage of one pocket line now fails in 7,346 hours, though, because the other line becomes a bridge and (P2) forces its flow to zero. Area C's mirror pair, C12-1 and C13-2, which we never excepted, fails in 7,284 hours under both policies. The LTE policy treats the two areas alike and trades two exceptions for two lines that crews can maintain in 16\% of hours. The four-exception 10-job secure calendar does not maintain either pocket line and passes all 8,736 hours under the LTE policy, where its security increment falls from \$30.0M to \$15.6M.
+With LTE ratings the intact network passes N-1 in every hour without excepting B12-1 and B13-2: one surviving line carries the 186~MW the pocket must import. The rating convention alone created two of the four exceptions. A planned outage of one pocket line now fails in 7,346 hours, though, because the other line becomes a bridge and (P2) forces its flow to zero. Area C's mirror pair, C12-1 and C13-2, which we never excepted, fails in 7,284 hours under both policies. The LTE policy treats the two areas alike and trades two exceptions for two lines that pass in only 16\% of hours and fail in at least one hour of every day, so the daily study can never maintain them. The four-exception 10-job secure calendar does not maintain either pocket line and passes all 8,736 hours under the LTE policy, where, under zero-shedding preventive N-1, its security increment falls from \$30.0M to \$15.6M.
 
-\subsection{Daily feasibility of random workloads}
+\subsection{Q2: Daily feasibility of random workloads}\label{sec:daily}
 
-Table~\ref{tab:sweep} and Figure~\ref{fig:sweep} summarize the 66,000-workload sweep.
+Table~\ref{tab:sweep} and Figure~\ref{fig:sweep} summarize the 66,000-workload sweep under zero-shedding preventive N-1.
 
 \begin{table}[ht]
 \centering\small
-\caption{Daily feasibility sweep, 66,000 workloads. Source: \texttt{summary.json} in each \texttt{results/feasibility\_sweep*} folder.}\label{tab:sweep}
+\caption{Daily feasibility sweep under zero-shedding preventive N-1, 66,000 workloads. Source: \texttt{summary.json} in each \texttt{results/feasibility\_sweep*} folder.}\label{tab:sweep}
 \begin{tabular}{lrr}
 \toprule
 Outcome & Continuous, four exceptions & LTE, B11/C11 only\\
@@ -385,192 +455,36 @@ Capacity cuts kept & 113 & 98\\
 
 \begin{figure}[ht]
 \centering
-\includegraphics[width=0.62\textwidth]{sweep_rates.pdf}
-\caption{Share of feasible workloads by job count, pooled over 33 duration and seasonality cells (3,300 workloads per point). The dashed curve gives the probability that a workload draws none of the 22 always-blocked branches.}\label{fig:sweep}
+\includegraphics[width=0.48\textwidth]{sweep_rates.pdf}
+\caption{Share of feasible workloads by job count, pooled over 33 duration and seasonality cells (3,300 workloads per point). The dashed curve gives the probability that a workload draws none of the 26 always-blocked branches. Sources: \texttt{results/feasibility\_sweep\_pocket\_exceptions/} (\texttt{workloads.jsonl}, \texttt{cells.csv}).}\label{fig:sweep}
 \end{figure}
 
-Job count drives the result, and duration and seasonality move it by a few points. Twenty-two branches fail N-1 in all 8,736 hours when planned out alone. Removing any of them leaves a load-heavy bus group on one line, and the loss of that line must strand no load. The feasible share tracks the probability of drawing none of the 22, $\binom{98}{n}/\binom{120}{n}$: 80.9\% against 81.7\% at $n=1$, 8.6\% against 12.1\% at $n=10$, 1.0\% against 1.2\% at $n=20$. That probability is an upper bound; crews, windows and the partly blocked branches account for the gap.
+Job count drives the result, and duration and seasonality move it by a few points. Twenty-two radial-feeding branches fail N-1 in all 8,736 hours when planned out alone: removing any of them leaves a load-heavy bus group on one line, whose loss would strand load, which the zero-shedding rule forbids. Four more, C12-1, C13-2, C19 and C23, fail in 7,284 or 5,513 hours but in at least one hour of every day, so a day-long outage of any of these 26 \emph{always-blocked} branches never passes, and no feasible workload in the sweep contains one. The feasible share tracks the probability of drawing none of the 26, $\binom{94}{n}/\binom{120}{n}$: 80.9\% against 78.3\% at $n=1$, 8.6\% against 7.8\% at $n=10$, 1.0\% against 0.5\% at $n=20$. The sampled rates sit slightly above this upper bound because the 100 shared branch draws per job count avoided the 26 a little more often than chance (81\%, 9\% and 1\%).
 
-Under the LTE policy the pooled rate falls from 18.9\% to 18.3\%. The drop sits at small job counts (80.9\% to 78.9\% at $n=1$, 59.9\% to 57.9\% at $n=2$), where drawing B12-1 or B13-2 now blocks a workload in 84\% of hours; from $n=10$ upward the two policies give the same rates to one decimal, because the 22 always-blocked branches dominate. The LTE run keeps 98 capacity cuts instead of 113, needs 12,230 master MILPs and 508,964 classifier LPs, and took 54 minutes on 12 processes. So the rating convention halves the cost of security for a given calendar and leaves the feasibility picture unchanged.
+Under the LTE policy the pooled rate falls from 18.9\% to 18.3\%. The drop sits at small job counts (80.9\% to 78.9\% at $n=1$, 59.9\% to 57.9\% at $n=2$), where B12-1 and B13-2 join the always-blocked set (they now fail in 84\% of hours and in at least one hour of every day); from $n=10$ upward the two policies differ by at most three of 3,300 workloads, because the other 26 always-blocked branches dominate. The LTE run keeps 98 capacity cuts instead of 113, needs 12,230 master MILPs and 508,964 classifier LPs, and took 54 minutes on 12 processes. So the rating convention halves the zero-shedding cost of security for a given calendar and barely changes the feasibility picture.
 
-\paragraph{Statistical caveats.} The 2,106 window failures match their closed-form probability, which confirms the sampling. The 41 unresolved workloads move the pooled rate by at most 0.06 points, from 18.93\% to 18.99\%. Each seed's branch draws are shared across all 33 cells, though, so each job count rests on 100 branch sequences and the pooled 18.9\% is less precise than 66,000 independent draws would make it. A bootstrap over seeds gives a 95\% interval of about 15\% to 23\%. The decline with job count holds because the draws are nested.
+\paragraph{Statistical caveats.} The 2,106 window failures are close to the 2,170 that their closed-form probability predicts, which supports the sampling. The 41 unresolved workloads move the pooled rate by at most 0.06 points, from 18.93\% to 18.99\%. Each seed's branch draws are shared across all 33 cells, though, so each job count rests on 100 branch sequences and the pooled 18.9\% is less precise than 66,000 independent draws would make it. A bootstrap over seeds gives a 95\% interval of about 15\% to 23\%. The decline with job count holds because the draws are nested.
 
 Every feasible verdict carries a witness calendar. We replayed 200 sampled witnesses (100 at random, 100 that needed multi-outage LPs) on all 8,736 hours with fresh LPs, and all passed with up to six simultaneous outages.
 
-\section{Extensions}\label{sec:extensions}
-
-We ran eleven extensions on the 10-job instances of Section~\ref{sec:sensitivity}, most on the core case (seed 42, two crews, narrow windows), and replayed every calendar on all 8,736 hours. We report three in full and summarize eight in Table~\ref{tab:ext-summary}. Sources are the \code{summary.json} files under \code{results/extensions/<name>/}.
-
-\subsection{Exact full-year pricing with lazy LPs and dual bounds}\label{sec:ext-hourgen}
-
-Section~\ref{sec:sensitivity} exposed the main weakness of the base study: three representative hours per week misprice calendars by as much as the coupling effect, and exhaustive full-hour pricing costs 32k to 184k LPs per narrow instance. We reach the full-hour optimum with a certificate and solve LPs only where the MILP needs them. Let $\Delta_h(S)=c_h(S)-c_h(\varnothing)$ be the dispatch cost increment of outage set $S$ in hour $h$. For every pair $(h,S)$ we hold the exact value or a valid lower bound from two sources. If the intact network is uncongested in hour $h$ (within $\varepsilon=\$10^{-3}$ of the copper-plate cost $\underline c_h$) and the intact injections respect every rating without $S$, a power flow certifies $-\varepsilon\le\Delta_h(S)\le0$ (H1). Otherwise, for a fixed topology only demand $D_h$ and availability $\overline G_h$ change with the hour, so the equality duals $u$ of any LP solved for $S$, with reduced costs $r=c-A_S^\top u$, bound every hour by weak duality:
-\begin{equation}
-c_h(S)\ \ge\ D_h^\top u_{\text{KCL}}+\textstyle\sum_g\min(0,\,r_g\overline G_{gh})+\kappa_S(u)\qquad\forall h, \tag{H2}
-\end{equation}
-where $\kappa_S(u)$ collects the hour-independent box terms. The configuration MILP on these lower prices returns a calendar and a bound $z_{\text{LB}}$. We solve LPs for the sets that calendar uses, 8 unknown hours at a time, farthest in net load from those already solved, and stop when the calendar is priced exactly and its cost $z_{\text{UB}}$ satisfies $z_{\text{UB}}-z_{\text{LB}}\le\$1$. Each iteration adds an exact pair, so the loop terminates.
-
-\begin{table}[ht]
-\centering\footnotesize
-\setlength{\tabcolsep}{4pt}
-\caption{Lazy exact pricing, 10 jobs. Costs: USD above the intact network, all 8,736 hours. ``Exhaustive'': LPs of full-hour pricing (outage-hour pairs for the wide case, never run). ``Zero'': pairs settled by (H1). ``Sampling'': a heuristic that adds badly fitted hours and has no bound. Source: \texttt{results/extensions/hour\_generation/summary.json}.}\label{tab:ext-hourgen}
-\begin{tabular}{rcrrrrrrr}
-\toprule
-& & & Exhaustive & Zero & Lazy LPs & Certified & & 3-hour\\
-Seed & Crews & Sets & LPs & (\%) & (iterations) & optimum & Sampling & calendar\\
-\midrule
-42 & 1 & 230 & 38,640 & 52.3 & 7,848 (112) & 62,739 & 68,839 & 86,527\\
-42 & 2 & 586 & 98,448 & 49.6 & 12,386 (210) & 57,071 & 60,756 & 89,712\\
-43 & 1 & 191 & 32,088 & 55.1 & 7,378 (160) & 109,912 & 120,012 & 188,602\\
-43 & 2 & 570 & 95,760 & 46.4 & 13,051 (326) & 105,545 & 106,822 & 201,412\\
-44 & 1 & 306 & 51,408 & 52.5 & 8,664 (118) & 126,716 & 127,255 & 131,628\\
-44 & 2 & 1,097 & 184,296 & 45.2 & 11,435 (133) & 76,577 & 79,576 & 118,421\\
-42, wide & 2 & 8,936 & 1,501,248 & 43.0 & 43,052 (285) & $-33{,}302$ & -- & 76,376\\
-\bottomrule
-\end{tabular}
-\end{table}
-
-The lazy method certifies the exhaustive optimum of Table~\ref{tab:fullhour} on all six narrow instances (within \$$10^{-7}$) with 7.4k to 13.1k LPs, 6 to 23\% of exhaustive pricing, and a replay with fresh LPs reproduces each cost (Table~\ref{tab:ext-hourgen}). Zero certificates settle 45 to 55\% of all pairs, and a dual from one hour bounds the rest of its topology's week. The sampling heuristic spends 5.0k to 18.7k LPs and stops \$540 to \$10,100 above the optimum with no way to detect the gap. On the wide-window core instance the method certifies the optimum with 43,052 LPs (2.9\%) in 608~s. That calendar costs $-\$33{,}302$ over the year, because its outages lower dispatch cost below the intact network, and it beats the three-hour calendar by \$109,678. Lazy pricing thus removes the representative-hour error of Section~\ref{sec:sensitivity} from every 10-job instance we priced exactly. At 20 or 30 jobs, enumerating the crew-feasible sets per week becomes the limit.
-
-\subsection{Local search on the configuration table}\label{sec:ext-ls}
-
-The one-pass rules never revisit a choice. We add first-improvement descent and simulated annealing (3 million iterations, capped at 10~s) that read a calendar's cost $\sum_t[Q_t(A_t)-Q_t(\varnothing)]$ from the configuration table, where $A_t$ is the active set of week $t$ and a calendar is feasible when every $A_t\in\mathcal F_t$. Moves shift one job, swap two starts, or move two jobs at once (joint). Table~\ref{tab:ext-ls} starts from the three one-pass calendars.
-
-\begin{table}[ht]
-\centering\footnotesize
-\setlength{\tabcolsep}{4pt}
-\caption{Descent from the EDD, separable-greedy and network-greedy calendars; it ends at the table optimum from every start. ``Start gap'': table cost above the optimum (kUSD). ``Year'': full-year cost after descent and of the MILP calendar (kUSD, all 8,736 hours). Source: \texttt{results/extensions/local\_search/summary.json}.}\label{tab:ext-ls}
-\begin{tabular}{lrrrrrrrrrr}
-\toprule
-& \multicolumn{3}{c}{Start gap} & \multicolumn{3}{c}{Descent moves} & \multicolumn{3}{c}{Year after descent} & MILP\\
-\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}
-Table & EDD & Sep. & Net. & EDD & Sep. & Net. & EDD & Sep. & Net. & year\\
-\midrule
-Core 10, rep.\ hours & 364.3 & 8.6 & 16.4 & 22 & 7 & 6 & 89.7 & 89.7 & 89.7 & 89.7\\
-Core 20, rep.\ hours & 380.7 & 10.2 & 18.0 & 45 & 24 & 16 & 24.6 & 24.6 & 24.6 & 24.6\\
-Core 30, rep.\ hours & 586.5 & 13.9 & 17.9 & 50 & 20 & 12 & 255.3 & 257.0 & 257.3 & 250.3\\
-Core 10, all hours & 123.6 & 40.9 & 2.0 & 14 & 11 & 1 & 57.1 & 57.1 & 57.1 & 57.1\\
-\bottomrule
-\end{tabular}
-\end{table}
-
-Descent reaches the table optimum from all twelve starts in at most 0.06~s, and so does annealing. Shift-only descent stalls 3.2 to 8.7 kUSD above it on the representative-hour tables, so the pair moves matter. Descent erases the network greedy's full-year shortfall of \$35.6k to \$44.0k (Table~\ref{tab:calendars}) at 10 and 20 jobs. At 30 jobs the descent calendars tie the MILP on the table and still cost \$5.0k to \$7.0k more over the year, a difference the representative-hour table cannot see. On the other eleven 10-job instances, descent from the rule calendars reaches the optimum in 26 of 28 runs and stops at most \$2,257 above it.
-
-\subsection{Soft deadlines and tardiness}\label{sec:ext-tard}
-
-We extend each deadline $d_j$ to $d_j+4$ weeks and add $\lambda\sum_j T_j$ to the configuration objective, with tardiness $T_j=\sum_s\max(0,s+p_j-1-d_j)\,x_{js}$ in weeks and $\lambda$ in USD per job-week. $T_j$ is linear in the start variables, so the model keeps (S1)--(S4) and (C1)--(C2) over longer windows; on the core case the priced sets grow from 586 to 2,630.
-
-\begin{table}[ht]
-\centering\footnotesize
-\setlength{\tabcolsep}{4pt}
-\caption{Soft deadlines, two crews, narrow windows. ``Year'': full-year cost of the chosen calendar (USD above the intact network, all 8,736 hours); $T$: total tardiness (job-weeks). The pricing basis names the hours the MILP optimizes; $\lambda=10{,}000$ and $50{,}000$ repeat their neighbors. Source: \texttt{results/extensions/tardiness/table.json}.}\label{tab:tardiness}
-\begin{tabular}{rrrrrrrrr}
-\toprule
-& \multicolumn{4}{c}{Seed 42 (core case)} & \multicolumn{4}{c}{Seed 43}\\
-\cmidrule(lr){2-5}\cmidrule(lr){6-9}
-& \multicolumn{2}{c}{Rep.-hour pricing} & \multicolumn{2}{c}{All-hour pricing} & \multicolumn{2}{c}{Rep.-hour pricing} & \multicolumn{2}{c}{All-hour pricing}\\
-\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
-$\lambda$ (USD/job-week) & Year & $T$ & Year & $T$ & Year & $T$ & Year & $T$\\
-\midrule
-hard deadlines & 89,712 & 0 & 57,071 & 0 & 201,412 & 0 & 105,545 & 0\\
-0 & 112,098 & 12 & 32,549 & 19 & 178,755 & 12 & 40,399 & 17\\
-1,000 & 77,191 & 6 & 35,562 & 8 & 191,281 & 3 & 43,893 & 2\\
-5,000 & 83,696 & 1 & 57,071 & 0 & 191,729 & 1 & 47,652 & 1\\
-25,000 & 89,712 & 0 & 57,071 & 0 & 201,412 & 0 & 47,652 & 1\\
-100,000 & 89,712 & 0 & 57,071 & 0 & 201,412 & 0 & 105,545 & 0\\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\begin{figure}[ht]
-\centering
-\includegraphics[width=0.46\textwidth]{tardiness_pareto.pdf}
-\caption{Cost against total tardiness for the distinct calendars of the $\lambda$ grid. Top: representative-hour pricing, optimized objective and full-year replay. Bottom: all-hour pricing. Source: \texttt{results/extensions/tardiness/}.}\label{fig:tardiness}
-\end{figure}
-
-Under all-hour pricing at $\lambda=0$, four extra weeks cut the core-case full-year cost from \$57,071 to \$32,549 (43.0\%) for 19 job-weeks of tardiness, and the seed-43 cost from \$105,545 to \$40,399 (61.7\%) for 17 job-weeks (Table~\ref{tab:tardiness}, Figure~\ref{fig:tardiness}). The seed-42 frontier is convex: at $\lambda=\$1{,}000$ the calendar keeps 88\% of the saving with 8 job-weeks, and from $\lambda=\$5{,}000$ no job is late. Representative-hour pricing hides this value. Its $\lambda=0$ calendar on seed 42 improves the optimized objective by \$18,673 and costs \$22,386 more over the year than its hard-deadline calendar, and its replayed cost is not monotone in $\lambda$.
-
-\subsection{Other extensions}\label{sec:ext-others}
-
-Table~\ref{tab:ext-summary} covers the other eight extensions. In operating rules, preemption, soft deadlines, generator co-scheduling and local search, the representative-hour model misprices or misranks calendars by an amount as large as the effect under study. In three cases it gets the sign wrong: the parallel-circuit rule, a free job split and four weeks of deadline slack each look costly or profitable on three hours per week and do the opposite in the full-year replay. Exact all-hour pricing removes this error, and lazy pricing makes it affordable at 10 jobs.
-
-\begin{table}[ht]
-\centering\footnotesize
-\setlength{\tabcolsep}{4pt}
-\renewcommand{\arraystretch}{1.1}
-\caption{The other eight extensions, core 10-job case unless stated. Costs in USD; ``all hours'': MILP priced on all 8,736 hours; ``rep.'': on the 156 representative hours. Sources: \texttt{results/extensions/<name>/summary.json}.}\label{tab:ext-summary}
-\begin{tabular}{>{\raggedright\arraybackslash}p{1.8cm}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}p{7.0cm}}
-\toprule
-Extension & Question & Method & Key result\\
-\midrule
-Operating rules & What do operator calendar rules cost? & Precedence, spacing, cap and blackout rows & All hours: parallel circuits apart cost 5,103 (8.9\% of the increment), four rules combined 11,451 (20\%). Rep.: the same rule prices at 68,031 and replays at $-13{,}198$.\\
-Preemption & Does splitting a job into two blocks pay? & Block-start binaries, setup penalty $\sigma$ & All hours, $\sigma=0$: saves 9,316 (16.3\%), and 70,084 (63.8\%) on seed 43 with one crew. Rep.: an expected saving of 14,565 replays as a loss of 8,287.\\
-Duration uncertainty & How do 1--2 week overruns hurt a fixed calendar? & 500 sampled scenarios, buffer-week rows & All hours: mean cost rises 12,489 (21.9\%), and 70.6\% of scenarios miss a deadline; a window buffer cuts misses to 16.4\% for 30,178 (43.4\%) more mean cost.\\
-Corrective N-1 & Can priced exposure replace preventive N-1? & Post-contingency shedding at 10,000~USD/MWh times outage rate & Rep.: the 22 blocked branches carry 12 to 69 per hour of expected exposure (2.0k to 11.6k per outage week); all 22 fit a budget of 500 per hour.\\
-Generator co-scheduling & Is joint generator and branch planning worth it? & Configurations of branch and unit sets, lazy exact pricing & All hours: the joint plan saves 234 (random units) and 4,092 (co-located units, 7.2\% of the branch increment) over transmission first.\\
-Column generation & Can we avoid enumerating outage sets? & Price-and-branch, big-M pricing MILPs & Reproduces three enumerated optima to the cent; core all hours with 52,752 LPs instead of 98,448. Wide all hours: $-26{,}990$, uncertified.\\
-Unit commitment & Does hour independence change the ranking? & 168-hour UC per set, LP relaxation and held commitment, weeks 9--10 & All hours: week-9 mean increment falls from 28,658 to 303 or 7,213; the week-10 ranking reverses (Spearman $-0.96$).\\
-AC check & Are the DC operating points AC-feasible? & Newton--Raphson power flow at the DC dispatch & Rep.: 0 of 283 cases meet voltage and thermal limits, intact network included.\\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\paragraph{Caveats.} The unit-commitment MILP stops at a 1.4 to 1.5\% gap (about \$95k per week), so both UC pricings are approximations whose error exceeds the individual increments; we trust only the shrinkage and the week-10 reversal that both share. The AC check fails on the intact network as often as on the calendars: the DC dispatch itself is not AC-feasible, so a verdict on the calendars needs an AC-aware dispatch. In preemption, charging an extra crew-week per split raises the core-case value from \$9,316 to \$13,227, and we did not trace why. Corrective N-1 charges one hour of shedding per failure; charging until repair (10 to 35~h) scales every exposure figure by that factor. Column generation inherits the weak big-M relaxation and runs slower than enumeration at these sizes (526~s against 71.5~s on the wide representative-hour case).
-
-\paragraph{Cross-check of two exact methods.} On the wide-window core instance under all-hour pricing, column generation avoids enumerating sets and lazy pricing avoids pricing every hour. Column generation stopped after one exact round, with 15 of 25 pricing MILPs at their 60~s limit. Its calendar costs $-\$26{,}990$ over all 8,736 hours, and its Lagrangian bound of $-\$736{,}453$ cannot certify it. Lazy pricing certified $-\$33{,}302$, so the column-generation calendar sits \$6,312 above the optimum.
+\paragraph{Corrective alternative.} Preventive N-1 forbids every post-contingency shed. A corrective variant prices it instead: every in-service AC branch may fail with no exceptions, and after a failure only load shedding, at 10,000~\$/MWh and weighted by the branch's outage rate, and free generator runback (generators lowering their output) balance the grid. We charge one hour of shedding per failure and use LTE post-contingency ratings. Planning out one of the 22 radial-feeding branches then adds \$12 to \$69 per hour of expected shedding on the annual average, but our test bounds the exposure in each of 157 sampled hours, where it reaches \$359 per hour (A19). All 22 branches pass only at a budget of \$500 per hour (10 pass at \$50), and only with the one-hour charge: charging until repair (10 to 35~h) scales every exposure by that factor. On the intact network the corrective criterion adds \$1.33M per year (\$1.10M expected shedding plus \$0.23M redispatch, representative hours), against a \$29.97M zero-shedding security increment for the four-exception calendar. On the core 10-job instance the corrective calendar beats the ordinary one by \$5,715 on representative hours and loses by \$4,166 on all hours of the outage weeks. Source: \texttt{results/extensions/corrective\_n1/summary.json}.
 
 \section{Conclusions}\label{sec:conclusion}
 
-We scheduled transmission maintenance on RTS-GMLC with five exact models, three heuristics and eleven extensions, and reached six conclusions.
+We scheduled transmission maintenance on RTS-GMLC with five exact models, two dispatching rules with local search, and eleven extensions, and reached five conclusions.
 \begin{enumerate}
-\item \textbf{Which hours a model prices matters more than whether it prices interactions.} Priced exactly on all 8,736 hours, the network-aware calendar beats the separable one by up to \$7.8k, and full-hour pricing beats three-hour pricing by \$4.9k to \$95.9k per instance (\$109.7k on the wide case). On three representative hours per week the network-aware advantage holds in only 6 of 12 instances, and the same error misranks calendars under operating rules, preemption, soft deadlines, generator co-scheduling and local search.
-\item \textbf{Exact full-year pricing is cheap at 10 jobs.} The configuration reformulation solves the coupled problem at the root node, 15 times faster than the big-M model. Lazy pricing with zero certificates and dual bounds certifies the full-hour optimum with 6 to 23\% of the LPs on narrow windows and 2.9\% on the wide case. Column generation with big-M pricing reproduces the optima more slowly and leaves the wide all-hour case uncertified, \$6,312 above the certified optimum.
-\item \textbf{One-pass rules need an improvement step.} The separable greedy lands within \$17k of the representative-hour optimum, the network greedy 2.6 to 4.3 times further away, and cost-blind EDD at 1.5 to 5 times the optimal increment. On the four core tables, descent with pair moves reaches the table optimum from every start in under 0.1~s.
-\item \textbf{Under preventive N-1, topology decides feasibility.} Twenty-two radial-feeding branches can never come out, and the feasible share of random workloads follows the odds of avoiding them. Priced corrective shedding at 10,000~USD/MWh makes all 22 maintainable at an annual-average exposure of \$12 to \$69 per hour (representative hours, one hour of shedding per failure).
-\item \textbf{The rating convention is a first-order modeling choice.} LTE post-contingency ratings halve the cost of security and remove two contingency exceptions, and leave the pocket lines maintainable in 16\% of hours.
-\item \textbf{Schedule flexibility is worth more than coordination.} On the core case under all-hour pricing, four weeks of deadline slack save \$24,522 (43.0\%) and free job splits \$9,316 (16.3\%), while coordinating six generator overhauls with the branch jobs saves at most \$4,092 and keeping parallel circuits apart costs \$5,103.
+\item \textbf{Q1: which hours a model prices matters more than whether it prices interactions.} Priced exactly on all 8,736 hours (within the hourly DC dispatch model), the network-aware calendar beats or ties the separable one, by \$0 to \$7.8k per instance, under 0.01\% of the annual cost, and full-hour pricing beats three-hour pricing by \$4.9k to \$95.9k (\$109.7k on the wide case). Optimized on three representative hours per week and replayed over the full year, the network-aware calendar wins in only 6 of 12 instances, and the same error misranks calendars under operating rules, preemption, soft deadlines and generator co-scheduling.
+\item \textbf{Q1: exact full-year pricing is cheap at 10 jobs (within the hourly DC dispatch model).} The configuration reformulation solves the coupled problem at the root node, about 16 times faster than the big-M model. Lazy pricing with zero certificates and dual bounds certifies the full-hour optimum with 6 to 23\% of the LPs on narrow windows and 2.9\% on the wide case, and column generation reproduces the narrow-window optima more slowly and stops \$6,312 short on the wide case. At 20 to 30 jobs, enumerating crew-feasible sets is the limit.
+\item \textbf{Q1: one-pass rules need an improvement step.} Against the representative-hour optimum replayed over the year, the separable greedy lands within \$17k and cost-blind EDD at 1.5 to 5.2 times the optimal increment. Descent with pair moves reaches the table optimum from every start in under 0.1~s on the four core tables, but it reads the exhaustively enumerated table and is not a standalone heuristic at scale.
+\item \textbf{Q1: schedule flexibility is worth more than coordination.} All numbers here come from the core instance (seed 42, two crews, narrow windows; the wide-window case keeps the seed and crews). Under all-hour pricing, four weeks of deadline slack save \$24,522 (43.0\%), free job splits \$9,316 (16.3\%), and wide windows lower the optimum from \$57,071 to $-\$33{,}302$, while network coordination saves \$1,990, coordinating six generator overhauls with the branch jobs saves at most \$4,092 (about 0.12\% of the co-located increment), and keeping parallel circuits apart costs \$5,103.
+\item \textbf{Q2: under zero-shedding preventive N-1, topology decides feasibility.} Twenty-six branches can never come out for a day (22 radial-feeding branches fail in every hour, four more in some hour of every day), so only 18.9\% of 66,000 random workloads admit a secure calendar, no feasible workload contains one of them, and the feasible share follows the odds of avoiding them. The four-exception secure calendar costs about \$30M over the year. Priced corrective shedding at 10,000~\$/MWh makes all 22 radial-feeding branches maintainable only under a \$500/h exposure budget that we chose: the \$12 to \$69 per hour figures are annual averages, while the test uses the worst sampled hour, up to \$359/h for A19. The rating convention is also a first-order choice: LTE post-contingency ratings halve the security cost (\$30.0M to \$15.6M) and remove two contingency exceptions.
 \end{enumerate}
 
-\paragraph{Limitations.} Exact full-year optima cover seven 10-job instances; the 20- and 30-job results and several extensions still rest on representative hours, and most extensions use the core instance alone. Dispatch is lossless DC with linear costs and no commitment, ramping or reserves. The unit-commitment extension shows that commitment shrinks outage increments and reverses the week-10 ranking, though its approximations carry errors larger than the increments. The AC check finds that the DC dispatch itself violates AC voltage or thermal limits in every hour we tested, intact network included, so our calendars carry no AC guarantee. Zero minimum output lets the model back units down freely, which understates the cost of security. The weekly instance generator excludes branches whose removal islands load, so the weekly study never meets the 22 blocked branches. The corrective N-1 extension charges one hour of shedding per failure, and the overrun probabilities and setup penalties are uncalibrated inputs.
+\paragraph{Limitations.} Exact full-year optima cover seven 10-job instances; the 20- and 30-job results rest on representative hours, and most variants use the core instance alone (Table~\ref{tab:variants}). Dispatch is lossless DC with linear costs and no commitment, ramping or reserves. A unit-commitment check on weeks 9 and 10 shows that commitment shrinks outage increments, flips the sign of some, and reverses the week-10 ranking, but its MILP stops at a 1.4 to 1.5\% gap (about \$95k per week), so its approximations carry errors larger than the increments. The AC check finds that the DC dispatch itself fails to converge or violates AC limits in every case we tested (95 of 283 cases do not converge, and the other 188 violate voltage or thermal limits), intact network included, so our calendars carry no AC guarantee. Zero minimum output lets the model back units down freely, which understates the cost of security. The 20- and 30-job core instances maintain always-blocked branches (B3, B23, C10 and C12-1 at 20 jobs, plus A8 and C23 at 30), so they admit no zero-shedding N-1 calendar; we ran the weekly N-1 model only on the 10-job core case, which contains none of them. The corrective N-1 study charges one hour of shedding per failure, and the setup penalties are uncalibrated inputs.
 
-\paragraph{Future work.} Four directions follow. First, lazy pricing at 20 to 30 jobs, where enumerating crew-feasible sets becomes the limit; combining it with column generation needs a pricing formulation stronger than big-M. Second, a full unit-commitment MILP closed to about $10^{-5}$ relative gap per configuration, or a decomposition that prices increments directly. Third, an AC-OPF dispatch with commitment, reactor switching and transformer taps in place of the DC dispatch. Fourth, more seeds under exact pricing, and corrective exposure charged until repair (10 to 35~h per failure).
+\paragraph{Future work.} Four directions follow. First, lazy pricing at 20 to 30 jobs, where enumerating crew-feasible sets becomes the limit. Second, a full unit-commitment MILP closed to about $10^{-5}$ relative gap per configuration, or a decomposition that prices increments directly. Third, an AC-OPF dispatch with commitment, reactor switching and transformer taps in place of the DC dispatch. Fourth, more seeds under exact pricing, and corrective exposure charged until repair (10 to 35~h per failure).
 
 \bibliographystyle{unsrt}
-{\small\bibliography{references}}
-
-\appendix
-\section{Reproducibility}\label{app:repro}
-
-We ran every experiment with Python 3.12.8, SciPy 1.17.0 (HiGHS) and NumPy 2.3.5 on an Apple M4 Max with 14 cores. The code lives in the package \texttt{rts\_maintenance}; each command below writes its results under \texttt{results/}, and the tables in this report cite the folder they come from.
-
-\begin{footnotesize}
-\begin{verbatim}
-python -m rts_maintenance fetch | prepare | suite | screen   # data, instances, screening
-python -m rts_maintenance optimize --full-hours                 # big-M vs separable
-python -m rts_maintenance optimize-configurations --full-hours  # configuration MILP
-python -m rts_maintenance benchmark-sizes --jobs 20 30 ; heuristics ; sensitivity
-python -m rts_maintenance full-hour s42_j10_k1_narrow ...       # six narrow instances
-python -m rts_maintenance optimize-configurations --n-minus-one --full-hours
-python -m rts_maintenance sweep [--config configs/feasibility_study_lte.json] --output DIR
-\end{verbatim}
-\end{footnotesize}
-
-\noindent Each extension writes to \texttt{results/extensions/<name>/}:
-\begin{small}
-\begin{verbatim}
-python -m rts_maintenance.ext_hour_generation
-python -m rts_maintenance.ext_local_search rep | full | grid | summary
-python -m rts_maintenance.ext_tardiness [--full]
-python -m rts_maintenance.ext_operating_rules --full-hour-core
-python -m rts_maintenance.ext_preemption [--full-hour-core | --full-hour | --summarize]
-python -m rts_maintenance.ext_stochastic robust_full ; ... all
-python -m rts_maintenance.ext_corrective_n1 all
-python -m rts_maintenance.ext_generator_maintenance --full-hour-pricing
-python -m rts_maintenance.ext_column_generation
-python -m rts_maintenance.ext_unit_commitment --weeks 9 10
-python -m rts_maintenance.ext_ac_check
-\end{verbatim}
-\end{small}
-
-\noindent Each instance stores SHA-256 hashes of its files and of the processed data, so the validator rejects hand edits. The sweep logs every verdict and resumes from the log. A test suite (\texttt{python -m unittest discover -s tests}, 41 tests) checks data preparation, instance validity, the dispatch and N-1 LPs, the capacity cuts and the classifier.
+{\footnotesize\let\oldbib\thebibliography\renewcommand{\thebibliography}[1]{\oldbib{#1}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}\bibliography{references}}
 
 \end{document}

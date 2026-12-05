@@ -12,8 +12,11 @@ Robust variant: the configuration MILP gets one buffer week after every job. The
 job's crew stays reserved in the buffer week, and a job on a parallel circuit
 (same bus pair) cannot start in that week.
 
-Run:  python -m rts_maintenance.ext_stochastic [stage]
-stages: scenarios (count sets), robust_rep, price, robust_full, report
+Run:  python -m rts_maintenance.ext_stochastic robust_full   (full-hour buffered MILPs, slow)
+      python -m rts_maintenance.ext_stochastic               (scenarios, pricing, summary.json)
+      python -m rts_maintenance.ext_stochastic scenarios     (only count the distinct weekly sets)
+The default run reads the robust_full calendars from robust_full_solver.json when present.
+Priced weeks are cached in data/cache/stochastic/price_cache.pkl.
 """
 import json
 import pickle
@@ -32,8 +35,7 @@ INSTANCE = "data/instances/s42_j10_k2_narrow"
 SCREENING = "data/screening/core10"
 PROCESSED = "data/processed"
 OUT = Path("results/extensions/stochastic")
-SCRATCH = Path("/private/tmp/claude-503/-Users-chinhtran-src-INDU6231-TX-outage/"
-               "5c11f7ac-80e0-473d-a540-c330013cec2a/scratchpad/stochastic")
+CACHE = Path("data/cache/stochastic")
 P_OVERRUN = {1: 0.20, 2: 0.05}
 N_SCENARIOS, SEED = 500, 20261201
 HOURS_PER_WEEK = 168
@@ -232,7 +234,7 @@ def load_context():
 
 def run(stage="all"):
     OUT.mkdir(parents=True, exist_ok=True)
-    SCRATCH.mkdir(parents=True, exist_ok=True)
+    CACHE.mkdir(parents=True, exist_ok=True)
     started = time.perf_counter()
     model = load_context()
     jobs, crews, conflicts = model.jobs, model.crews, model.conflicts
@@ -255,19 +257,19 @@ def run(stage="all"):
     if window_starts is not None:
         calendars["robust_window_rep"] = window_starts
         robust_pairs["window_buffer_rep_minus_nominal_objective_usd"] = window_report["incumbent_incremental_usd"] - nominal_report["incumbent_incremental_usd"]
-    extra = SCRATCH / "robust_full_calendar.json"
+    extra = OUT / "robust_full_solver.json"
     if extra.exists():
         saved = json.loads(extra.read_text())
-        calendars["robust_buffer_full"] = saved["buffer"]
-        if saved.get("window"):
-            calendars["robust_window_full"] = saved["window"]
+        calendars["robust_buffer_full"] = saved["buffer_calendar"]
+        if saved.get("window_calendar"):
+            calendars["robust_window_full"] = saved["window_calendar"]
     scen = draw_scenarios(len(jobs))
     cells = distinct_sets(calendars, scen, jobs, crews, conflicts)
     union = set().union(*cells.values())
     print("distinct (week,set) cells per calendar:", {k: len(v) for k, v in cells.items()}, "union", len(union), flush=True)
     if stage == "scenarios":
         return
-    pricer = Pricer(Dispatch(PROCESSED), {j["job_id"]: j["branch_id"] for j in jobs}, SCRATCH / "price_cache.pkl")
+    pricer = Pricer(Dispatch(PROCESSED), {j["job_id"]: j["branch_id"] for j in jobs}, CACHE / "price_cache.pkl")
     todo = sorted(union - set(pricer.cache))
     print("to price:", len(todo), flush=True)
     for n, (t, s) in enumerate(todo, 1):
@@ -295,7 +297,6 @@ def robust_full():
     assert buffer_ok(model, s1)
     tighten_deadlines(model, 1)
     rep2, s2 = model.solve(time_limit=600)
-    (SCRATCH / "robust_full_calendar.json").write_text(json.dumps({"buffer": s1, "window": s2}))
     write_json(OUT / "robust_full_solver.json", {"nominal_calendar": s0, "buffer_calendar": s1,
                "nominal_objective_usd": rep0["incumbent_incremental_usd"], "buffer_objective_usd": rep1["incumbent_incremental_usd"],
                "nominal_gap": rep0["reported_mip_gap"], "buffer_gap": rep1["reported_mip_gap"],
@@ -305,4 +306,7 @@ def robust_full():
 
 if __name__ == "__main__":
     stage = sys.argv[1] if len(sys.argv) > 1 else "all"
-    robust_full() if stage == "robust_full" else run(stage)
+    if stage == "robust_full":
+        robust_full()
+    else:
+        run(stage)

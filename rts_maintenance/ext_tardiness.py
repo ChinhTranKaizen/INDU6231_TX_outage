@@ -12,7 +12,8 @@ copied logic is the non-network, non-N-1 path of ``ScheduleModel.__init__`` and
 the enumeration loop of ``ConfigurationModel.__init__``. With ``slack = 0`` the
 model reproduces ``ConfigurationModel`` (checked in ``verify_reproduction``).
 
-Run: python -m rts_maintenance.ext_tardiness
+Run: python -m rts_maintenance.ext_tardiness [--full]
+(--full prices every configuration on all 8,736 hours.)
 """
 import itertools
 import json
@@ -26,7 +27,7 @@ import numpy as np
 from .configuration import ConfigurationModel
 from .io import read_csv, write_csv
 from .power import Dispatch
-from .scheduling import Rows, ScheduleModel
+from .scheduling import Rows
 from .synthesize import validate_instance
 
 OUT = Path("results/extensions/tardiness")
@@ -145,7 +146,7 @@ class TardyModel(ConfigurationModel):
         self.objective = self.network_objective + lam * w * self.tardiness / self.scale
 
     def solve_with(self, lam, weighting="unit", max_start_week=None, time_limit=300):
-        """Solve; returns (report, starts). ``hard=True`` style restrictions use fix_hard."""
+        """Solve with tardiness weight ``lam``; returns (report, starts)."""
         self.set_objective(lam, weighting)
         return self.solve(time_limit, 1e-9)
 
